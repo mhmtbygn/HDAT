@@ -1,0 +1,18 @@
+S16 full done
+S16 frozen done
+S16 hashfree done
+S16 chaosfree done
+S16 hashonly done
+S16 frozen_chaosfree done
+S16 constant done
+S16 random done
+S16 counterhash done
+E1 finished in 34.5 s
+S16 64 E4 done
+S16 128 E4 done
+S16 256 E4 done
+S16 512 E4 done
+S16 1024 E4 done
+E4 finished in 39.1 s
+S16 E5 done
+E5 finished in 15.4 s

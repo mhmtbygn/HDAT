@@ -1,0 +1,18 @@
+source,certificate,facts
+E1 ablation,HDC,3
+E1 ablation,SCC,1
+E10 round trips,RVC,7
+E20 generator replacement,EAC,4
+E4 size sweep,LC,3
+E5 dependency graphs,GDC,3
+E7 entropy tests,EAC,4
+E9 state bounds,RSC,1
+Implementation attributes,HDC,1
+Mechanism and attack records,RVC,3
+Mechanism and attack records,TMC,4
+Publication facts,EAC,2
+Publication facts,RPC,5
+Publication facts,RSC,11
+Publication facts,RVC,3
+Publication facts,SCC,9
+Publication facts,TMC,1

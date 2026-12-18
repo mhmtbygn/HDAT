@@ -1,0 +1,42 @@
+{
+ "S6": {
+  "_provenance": {
+   "collision_exhibited": "E10_reversibility.json: S6_collision_8x8 (frozen digest, 8 x 8)"
+  },
+  "collision_exhibited": true
+ },
+ "S5": {
+  "_provenance": {
+   "attack_recovered_fraction": "E12_s5_cpa.json: minimum over sizes",
+   "attack_chosen_plaintexts_max": "E12_s5_cpa.json",
+   "attack_name": "E12_s5_cpa.json"
+  },
+  "attack_recovered_fraction": 1.0,
+  "attack_chosen_plaintexts_max": 19,
+  "attack_name": "chosen-plaintext attack (E12)"
+ },
+ "S9": {
+  "_provenance": {
+   "attack_recovered_fraction": "E15_s9_cpa.json: minimum over sizes",
+   "attack_chosen_plaintexts_max": "E15_s9_cpa.json",
+   "attack_name": "E15_s9_cpa.json"
+  },
+  "attack_recovered_fraction": 1.0,
+  "attack_chosen_plaintexts_max": 5,
+  "attack_name": "chosen-plaintext attack (E15)"
+ },
+ "S13": {
+  "_provenance": {
+   "printed_step_noninjective": "E19_s11_s14.json: S13_arnold (labels lost by the in-place update)",
+   "printed_step_labels_lost": "E19_s11_s14.json: S13_arnold"
+  },
+  "printed_step_noninjective": true,
+  "printed_step_labels_lost": 2079
+ },
+ "S14": {
+  "_provenance": {
+   "ciphertext_only_relation": "E19_s11_s14.json: S14_channels"
+  },
+  "ciphertext_only_relation": true
+ }
+}

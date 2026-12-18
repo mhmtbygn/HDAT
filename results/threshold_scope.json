@@ -1,0 +1,15 @@
+{
+ "tau": 0.9952924506334734,
+ "n_decisions": 28,
+ "changed_single": 0,
+ "changed_mean": 0,
+ "reference_correct_of_19": {
+  "HDC_pass_fixed": 19,
+  "HDC_pass_single": 19,
+  "HDC_pass_mean": 19,
+  "LC_pass_fixed": 19,
+  "LC_pass_single": 19,
+  "LC_pass_mean": 18
+ },
+ "changed": []
+}

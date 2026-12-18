@@ -1,0 +1,458 @@
+{
+ "_about": "HDAT knowledge base. Nine certificates, each an ordered list of premises. The inference engine (hdat/inference.py) evaluates the premises in order on the facts of one scheme; the first premise whose condition holds fixes the status. A premise whose required facts are missing stops the evaluation with Insufficient evidence. No rule refers to a scheme identifier. Thresholds are decision constants of the screening system, not statistical critical values for every image size or analysis unit.",
+ "version": "REV9-1",
+ "statuses": [
+  "Verified",
+  "Conditionally verified",
+  "Contradicted",
+  "Insufficient evidence",
+  "Not applicable"
+ ],
+ "thresholds": {
+  "T_tau_npcr": {
+   "value": 0.9952924506334734,
+   "meaning": "fixed NPCR decision constant (Wu et al. alpha = 0.05 critical value for one 128 x 128 plane of 256 levels), applied to means and to every image size"
+  },
+  "T_uaci_lo": {
+   "value": 0.33101233337046426,
+   "meaning": "lower UACI decision bound (Wu et al. alpha = 0.05 interval for one 128 x 128 plane)"
+  },
+  "T_uaci_hi": {
+   "value": 0.33825901560268445,
+   "meaning": "upper UACI decision bound (same interval)"
+  },
+  "T_gdc_density": {
+   "value": 0.99,
+   "meaning": "edge-coverage cut-off of the empirical frozen-derivation envelope DDG"
+  },
+  "T_scc_p": {
+   "value": 0.01,
+   "meaning": "binomial p below which published or re-implemented values fail the Wu criteria more often than alpha = 0.05 allows"
+  },
+  "T_scc_z": {
+   "value": 5.0,
+   "meaning": "absolute standardised distance of one published value from the random-cipher expectation"
+  },
+  "T_scc_msb": {
+   "value": 0.75,
+   "meaning": "most-significant-bit disagreement that a published UACI requires by Lemma 2 (0.5 for independent uniform ciphertexts)"
+  },
+  "T_attack_success": {
+   "value": 0.99,
+   "meaning": "fraction of plaintext units an executed attack must recover"
+  }
+ },
+ "certificates": [
+  {
+   "id": "HDC",
+   "name": "Hash dependency",
+   "question": "Is the plaintext sensitivity produced by the cipher structure when every plaintext-dependent derivation is frozen?",
+   "premises": [
+    {
+     "id": "HDC.1",
+     "role": "applicability",
+     "requires": [
+      "has_plaintext_derivation"
+     ],
+     "if": "not has_plaintext_derivation",
+     "status": "Not applicable",
+     "explain": "no plaintext-dependent derivation enters the key schedule, so there is no digest to freeze; intrinsic diffusion is assessed by LC and GDC"
+    },
+    {
+     "id": "HDC.2",
+     "role": "decision",
+     "requires": [
+      "frozen_npcr_mean",
+      "frozen_uaci_mean"
+     ],
+     "if": "frozen_npcr_mean >= T_tau_npcr and T_uaci_lo <= frozen_uaci_mean <= T_uaci_hi",
+     "status": "Verified",
+     "explain": "with the derivation frozen, mean NPCR {frozen_npcr_mean:.4%} reached the decision constant {T_tau_npcr:.4%} and mean UACI {frozen_uaci_mean:.4%} lay inside [{T_uaci_lo:.4%}, {T_uaci_hi:.4%}]"
+    },
+    {
+     "id": "HDC.3",
+     "role": "decision",
+     "requires": [
+      "frozen_npcr_mean"
+     ],
+     "if": "frozen_npcr_mean >= T_tau_npcr",
+     "status": "Conditionally verified",
+     "explain": "with the derivation frozen, mean NPCR {frozen_npcr_mean:.4%} reached the decision constant, but mean UACI {frozen_uaci_mean:.4%} lay outside the interval (non-uniform differences)"
+    },
+    {
+     "id": "HDC.4",
+     "role": "decision",
+     "requires": [
+      "frozen_npcr_mean"
+     ],
+     "if": "frozen_npcr_mean < T_tau_npcr",
+     "status": "Contradicted",
+     "explain": "with the derivation frozen, mean NPCR fell from {full_npcr_mean:.4%} to {frozen_npcr_mean:.4%}, below the decision constant {T_tau_npcr:.4%}"
+    }
+   ]
+  },
+  {
+   "id": "RSC",
+   "name": "Reachable state",
+   "question": "Does the reachable state support the key space claimed for the scheme?",
+   "premises": [
+    {
+     "id": "RSC.1",
+     "role": "applicability",
+     "requires": [
+      "key_space_claim_state"
+     ],
+     "if": "key_space_claim_state == 'absent'",
+     "status": "Not applicable",
+     "explain": "the publication states no key space ({key_space_note})"
+    },
+    {
+     "id": "RSC.2",
+     "role": "applicability",
+     "requires": [
+      "key_space_claim_state"
+     ],
+     "if": "key_space_claim_state == 'underspecified'",
+     "status": "Insufficient evidence",
+     "explain": "a key space is claimed but its size is not stated ({key_space_claim_statement}), so no bound can be compared with it"
+    },
+    {
+     "id": "RSC.3",
+     "role": "decision",
+     "requires": [],
+     "if": "has('key_space_claim_bits') and has('state_bound_bits') and state_bound_covers_claim and state_bound_bits < key_space_claim_bits",
+     "status": "Contradicted",
+     "explain": "the {state_bound_kind} of {state_bound_bits:.1f} bits on the {state_bound_variable} is below the claimed {key_space_claim_bits:.0f} bits on the {key_space_claim_variable}; {state_bound_reason}"
+    },
+    {
+     "id": "RSC.4",
+     "role": "decision",
+     "requires": [],
+     "if": "has('key_space_claim_bits') and has('state_lower_bound_bits') and state_lower_bound_bits >= key_space_claim_bits",
+     "status": "Verified",
+     "explain": "a lower bound of {state_lower_bound_bits:.1f} bits on the reachable state reaches the claimed {key_space_claim_bits:.0f} bits"
+    },
+    {
+     "id": "RSC.5",
+     "role": "decision",
+     "requires": [],
+     "if": "True",
+     "status": "Insufficient evidence",
+     "explain": "no lower bound on the claimed variable is established; {state_bound_summary}"
+    }
+   ]
+  },
+  {
+   "id": "LC",
+   "name": "Locality",
+   "question": "Does a one-bit plaintext change reach the whole ciphertext through the structure alone, at every tested image size?",
+   "premises": [
+    {
+     "id": "LC.1",
+     "role": "decision",
+     "requires": [
+      "lc_min_size_mean"
+     ],
+     "if": "lc_min_size_mean >= T_tau_npcr",
+     "status": "Verified",
+     "explain": "with the derivation frozen, the smallest per-size mean changed fraction ({lc_min_size_mean:.4%} over sizes {lc_sizes}) reached the decision constant"
+    },
+    {
+     "id": "LC.2",
+     "role": "decision",
+     "requires": [
+      "lc_min_size_mean"
+     ],
+     "if": "lc_min_size_mean < T_tau_npcr",
+     "status": "Contradicted",
+     "explain": "with the derivation frozen, the smallest per-size mean changed fraction was {lc_min_size_mean:.4%} (sizes {lc_sizes}; diffusion exponent {beta:.2f}), below the decision constant"
+    }
+   ]
+  },
+  {
+   "id": "EAC",
+   "name": "Entropy attribution",
+   "question": "Are the ciphertext statistics attributable to the chaotic source rather than to hashing, conditioning or key expansion?",
+   "premises": [
+    {
+     "id": "EAC.1",
+     "role": "decision",
+     "requires": [],
+     "if": "get('physical_entropy_source', False) and has('raw_tests_passed') and raw_tests_passed * 2 < raw_tests_applicable and conditioned_tests_passed == conditioned_tests_applicable",
+     "status": "Contradicted",
+     "explain": "the raw source stream passed {raw_tests_passed} of {raw_tests_applicable} multi-sequence NIST tests while the conditioned stream passed {conditioned_tests_passed} of {conditioned_tests_applicable}; the tested statistics were reached only after conditioning (simulated source; {entropy_estimator_note})"
+    },
+    {
+     "id": "EAC.2",
+     "role": "decision",
+     "requires": [
+      "eac_superior_any",
+      "eac_noninferior_all"
+     ],
+     "if": "eac_superior_any",
+     "status": "Conditionally verified",
+     "explain": "replacing the chaotic generator by PCG64 degraded {eac_superior_metrics} beyond the margin (one-sided test, Holm); part of the statistics depends on the generator, which does not identify it as the entropy source"
+    },
+    {
+     "id": "EAC.3",
+     "role": "decision",
+     "requires": [
+      "eac_noninferior_all"
+     ],
+     "if": "eac_noninferior_all",
+     "status": "Contradicted",
+     "explain": "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol"
+    },
+    {
+     "id": "EAC.4",
+     "role": "decision",
+     "requires": [],
+     "if": "True",
+     "status": "Insufficient evidence",
+     "explain": "neither non-inferiority of PCG64 nor a degradation beyond the margins was established ({eac_unresolved_metrics} unresolved)"
+    }
+   ]
+  },
+  {
+   "id": "RVC",
+   "name": "Reversibility",
+   "question": "Is decryption exact for every plaintext under the stated operations, number formats and transmitted information?",
+   "premises": [
+    {
+     "id": "RVC.1",
+     "role": "decision",
+     "requires": [],
+     "if": "get('collision_exhibited', False)",
+     "status": "Contradicted",
+     "explain": "two plaintexts with the same frozen digest gave identical ciphertexts (collision exhibited); round trips exact in {roundtrip_exact_fraction:.0%} of images"
+    },
+    {
+     "id": "RVC.2",
+     "role": "decision",
+     "requires": [],
+     "if": "get('printed_step_noninjective', False)",
+     "status": "Contradicted",
+     "explain": "the step as printed is not injective ({printed_step_labels_lost} of the labelled pixels overwritten); round trips exact in {roundtrip_exact_fraction:.0%} of images as printed, {roundtrip_exact_fraction_corrected:.0%} with the corrected step and no side information, and {roundtrip_exact_fraction_side_information:.0%} with the true side information"
+    },
+    {
+     "id": "RVC.3",
+     "role": "decision",
+     "requires": [],
+     "if": "has('stored_format_exact_fraction') and stored_format_exact_fraction < 1",
+     "status": "Contradicted",
+     "explain": "decryption from the stored 8-bit ciphertext was exact in {stored_format_exact_fraction:.0%} of images (mean pixel error {stored_format_error_rate:.1%})"
+    },
+    {
+     "id": "RVC.4",
+     "role": "decision",
+     "requires": [],
+     "if": "get('decryption_reimplemented', False) and roundtrip_exact_fraction == 1 and not has('unspecified_information')",
+     "status": "Verified",
+     "explain": "exact decryption on all {roundtrip_n} tested images"
+    },
+    {
+     "id": "RVC.5",
+     "role": "decision",
+     "requires": [],
+     "if": "get('decryption_reimplemented', False) and roundtrip_exact_fraction == 1 and has('unspecified_information')",
+     "status": "Conditionally verified",
+     "explain": "exact on all {roundtrip_n} tested images only with information the publication does not provide: {unspecified_information}"
+    },
+    {
+     "id": "RVC.6",
+     "role": "decision",
+     "requires": [],
+     "if": "get('decryption_reimplemented', False) and roundtrip_exact_fraction < 1",
+     "status": "Contradicted",
+     "explain": "decryption exact in {roundtrip_exact_fraction:.0%} of images"
+    },
+    {
+     "id": "RVC.7",
+     "role": "decision",
+     "requires": [],
+     "if": "not get('decryption_reimplemented', False) and get('components_bijective', False)",
+     "status": "Conditionally verified",
+     "explain": "every component operation is a bijection in its plaintext argument (operation catalogue, Lemma 5); end-to-end decryption not re-implemented"
+    },
+    {
+     "id": "RVC.8",
+     "role": "decision",
+     "requires": [],
+     "if": "True",
+     "status": "Insufficient evidence",
+     "explain": "no round-trip or component evidence"
+    }
+   ]
+  },
+  {
+   "id": "SCC",
+   "name": "Statistical consistency",
+   "question": "Are the reported differential statistics consistent with their sampling distributions under the random-cipher hypothesis?",
+   "premises": [
+    {
+     "id": "SCC.1",
+     "role": "decision",
+     "requires": [],
+     "if": "has('published_excess_failure_p') and published_excess_failure_p < T_scc_p",
+     "status": "Contradicted",
+     "explain": "{published_uaci_outside} of {published_n} published UACI values lie outside the size-specific Wu interval (binomial p = {published_excess_failure_p:.1e})"
+    },
+    {
+     "id": "SCC.2",
+     "role": "decision",
+     "requires": [],
+     "if": "has('published_max_abs_z') and published_max_abs_z >= T_scc_z",
+     "status": "Contradicted",
+     "explain": "a published value lies {published_max_abs_z:.0f} standard deviations from the random-cipher expectation for its image size"
+    },
+    {
+     "id": "SCC.3",
+     "role": "decision",
+     "requires": [],
+     "if": "has('published_required_msb_disagreement') and published_required_msb_disagreement >= T_scc_msb",
+     "status": "Contradicted",
+     "explain": "under the uniform-marginal assumption of Lemma 2, the published UACI {published_ablation_uaci:.4f}% would require the most significant bits to disagree with probability at least {published_required_msb_disagreement:.1%}, against 50% for independent uniform ciphertexts"
+    },
+    {
+     "id": "SCC.4",
+     "role": "decision",
+     "requires": [],
+     "if": "get('reading_dependent_statistics', False)",
+     "status": "Insufficient evidence",
+     "explain": "the re-implemented statistics depend on a reading the publication does not settle ({reading_note})"
+    },
+    {
+     "id": "SCC.5",
+     "role": "decision",
+     "requires": [
+      "reimpl_full_fail_p"
+     ],
+     "if": "reimpl_full_fail_p > T_scc_p",
+     "status": "Verified",
+     "explain": "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = {reimpl_full_fail_p:.3f})"
+    },
+    {
+     "id": "SCC.6",
+     "role": "decision",
+     "requires": [
+      "reimpl_full_fail_p"
+     ],
+     "if": "reimpl_full_fail_p <= T_scc_p",
+     "status": "Contradicted",
+     "explain": "the re-implemented full scheme failed the Wu criteria more often than alpha = 0.05 allows (binomial p = {reimpl_full_fail_p:.1e}), so the described algorithm does not produce the published statistics"
+    }
+   ]
+  },
+  {
+   "id": "GDC",
+   "name": "Graph dependency coverage",
+   "question": "Does the empirical frozen-derivation envelope DDG cover at least 99% of the possible edges on the tested bases and bits?",
+   "premises": [
+    {
+     "id": "GDC.1",
+     "role": "decision",
+     "requires": [
+      "gdc_envelope_density"
+     ],
+     "if": "gdc_envelope_density >= T_gdc_density",
+     "status": "Verified",
+     "explain": "the empirical envelope covered {gdc_envelope_density:.4f} of the possible edges (closure depth {gdc_closure_depth}); this is observed coverage, not full functional dependency"
+    },
+    {
+     "id": "GDC.2",
+     "role": "decision",
+     "requires": [
+      "gdc_envelope_density"
+     ],
+     "if": "gdc_envelope_density < T_gdc_density",
+     "status": "Contradicted",
+     "explain": "the empirical envelope covered {gdc_envelope_density:.4f} of the possible edges (full configuration {gdc_full_density:.4f})"
+    }
+   ]
+  },
+  {
+   "id": "RPC",
+   "name": "Reproducibility",
+   "question": "Can the algorithm be re-implemented from the publication without unstated choices?",
+   "premises": [
+    {
+     "id": "RPC.1",
+     "role": "decision",
+     "requires": [
+      "source_code_bitexact"
+     ],
+     "if": "source_code_bitexact",
+     "status": "Verified",
+     "explain": "the re-implementation reproduces the authors' code bit for bit"
+    },
+    {
+     "id": "RPC.2",
+     "role": "decision",
+     "requires": [
+      "n_missing_or_inconsistent"
+     ],
+     "if": "n_missing_or_inconsistent > 0",
+     "status": "Contradicted",
+     "explain": "missing, illegible or inconsistent specification: {missing_or_inconsistent}"
+    },
+    {
+     "id": "RPC.3",
+     "role": "decision",
+     "requires": [
+      "n_assumed"
+     ],
+     "if": "n_assumed > 0",
+     "status": "Conditionally verified",
+     "explain": "choices had to be assumed: {assumed}"
+    },
+    {
+     "id": "RPC.4",
+     "role": "decision",
+     "requires": [],
+     "if": "True",
+     "status": "Verified",
+     "explain": "every equation and parameter needed for the re-implementation is given"
+    }
+   ]
+  },
+  {
+   "id": "TMC",
+   "name": "Threat-model consistency",
+   "question": "Do the security claims hold under the threat model that the scheme adopts?",
+   "premises": [
+    {
+     "id": "TMC.1",
+     "role": "decision",
+     "requires": [],
+     "if": "has('attack_recovered_fraction') and attack_recovered_fraction > T_attack_success",
+     "status": "Contradicted",
+     "explain": "{attack_name} recovered {attack_recovered_fraction:.1%} of an unseen plaintext with at most {attack_chosen_plaintexts_max} chosen plaintexts"
+    },
+    {
+     "id": "TMC.2",
+     "role": "decision",
+     "requires": [],
+     "if": "get('ciphertext_only_relation', False)",
+     "status": "Contradicted",
+     "explain": "a key-independent relation between cipher channels exposes plaintext structure from one ciphertext"
+    },
+    {
+     "id": "TMC.3",
+     "role": "decision",
+     "requires": [],
+     "if": "True",
+     "status": "Insufficient evidence",
+     "explain": "no attack was tested; untested conditions are not verification ({threat_conditions})"
+    }
+   ]
+  }
+ ],
+ "constraints": [
+  {
+   "id": "G1",
+   "if": "certificate in ('RSC', 'TMC') and status == 'Conditionally verified'",
+   "then": "Insufficient evidence",
+   "explain": "an upper bound or an untested security condition cannot verify a key-space or threat-model claim"
+  }
+ ]
+}

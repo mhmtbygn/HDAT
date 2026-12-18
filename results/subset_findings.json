@@ -1,0 +1,84 @@
+{
+ "all": {
+  "schemes": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14"
+  ],
+  "with_plaintext_derivation": 11,
+  "frozen_npcr_below_0_5_percent": 9,
+  "fraction": 0.8181818181818182,
+  "HDC_contradicted": 11,
+  "retained": [
+   "S8",
+   "S10"
+  ]
+ },
+ "without_S6": {
+  "schemes": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S7",
+   "S8",
+   "S9",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14"
+  ],
+  "with_plaintext_derivation": 10,
+  "frozen_npcr_below_0_5_percent": 8,
+  "fraction": 0.8,
+  "HDC_contradicted": 10,
+  "retained": [
+   "S8",
+   "S10"
+  ]
+ },
+ "levels_A_B": {
+  "schemes": [
+   "S3",
+   "S7",
+   "S8",
+   "S11",
+   "S14"
+  ],
+  "with_plaintext_derivation": 5,
+  "frozen_npcr_below_0_5_percent": 4,
+  "fraction": 0.8,
+  "HDC_contradicted": 5,
+  "retained": [
+   "S8"
+  ]
+ },
+ "levels_A_B_numerical_agreement": {
+  "schemes": [
+   "S3",
+   "S7",
+   "S8",
+   "S11"
+  ],
+  "with_plaintext_derivation": 4,
+  "frozen_npcr_below_0_5_percent": 3,
+  "fraction": 0.75,
+  "HDC_contradicted": 4,
+  "retained": [
+   "S8"
+  ]
+ }
+}

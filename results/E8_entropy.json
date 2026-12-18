@@ -1,0 +1,48 @@
+{
+ "baseline_counts": {
+  "red": 109156,
+  "green": 71532,
+  "coords": 361376
+ },
+ "baseline_estimates_mod256": {
+  "MCV": 6.347739482373981,
+  "t-tuple": 1.548484446097861,
+  "Lag": 1.3577445251573306,
+  "MultiMCW": 5.069868569718514,
+  "min": 1.3577445251573306
+ },
+ "baseline_marginal_mcv_raw_coords": 6.491918950435043,
+ "baseline_diff_mcv": 1.0519560200157778,
+ "iid_screen": {
+  "excursion": {
+   "below": 200,
+   "above": 0,
+   "reject": true
+  },
+  "directional_runs": {
+   "below": 200,
+   "above": 0,
+   "reject": true
+  },
+  "longest_directional_run": {
+   "below": 0,
+   "above": 200,
+   "reject": true
+  },
+  "increases_decreases": {
+   "below": 0,
+   "above": 200,
+   "reject": true
+  },
+  "covariance": {
+   "below": 0,
+   "above": 200,
+   "reject": true
+  },
+  "compression": {
+   "below": 0,
+   "above": 200,
+   "reject": true
+  }
+ }
+}

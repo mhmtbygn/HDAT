@@ -1,0 +1,20 @@
+{
+ "S10": {
+  "per_value_bits": [
+   62.000704269011244,
+   62.00176002832722,
+   62.00246343889253,
+   62.00299077184055,
+   62.00334222008611,
+   62.003693582737846
+  ],
+  "digest_sum_bits": 8,
+  "upper_bits": 380.0149543108955,
+  "note": "six initial values x_j in [0, 3 + 2j) as doubles, plus sum(digest) mod 256"
+ },
+ "S12": {
+  "per_value_bits": 62.99859042974533,
+  "upper_bits": 314.99295214872666,
+  "note": "five tanh initial values in (-1, 1) as doubles"
+ }
+}

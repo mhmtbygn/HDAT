@@ -1,0 +1,183 @@
+{
+ "S3": {
+  "per_parameter": {
+   "alpha": {
+    "count": 1024,
+    "H0_bits": 10.0,
+    "H_shannon_bits": 9.623124582781443,
+    "H2_bits": 9.447529512507742,
+    "Hmin_bits": 9.1163604717504
+   },
+   "beta": {
+    "count": 511,
+    "H0_bits": 8.997179480937621,
+    "H_shannon_bits": 7.361619363472685,
+    "H2_bits": 6.33442851221208,
+    "Hmin_bits": 4.151981601987986
+   },
+   "epsilon": {
+    "count": 1024,
+    "H0_bits": 10.0,
+    "H_shannon_bits": 9.623124582781443,
+    "H2_bits": 9.447529512507742,
+    "Hmin_bits": 9.1163604717504
+   },
+   "x1": {
+    "count": 511,
+    "H0_bits": 8.997179480937621,
+    "H_shannon_bits": 7.361619363472685,
+    "H2_bits": 6.33442851221208,
+    "Hmin_bits": 4.151981601987986
+   },
+   "x2": {
+    "count": 1024,
+    "H0_bits": 10.0,
+    "H_shannon_bits": 9.67994365155192,
+    "H2_bits": 9.498084837439748,
+    "Hmin_bits": 8.862486469899297
+   },
+   "x3": {
+    "count": 1024,
+    "H0_bits": 10.0,
+    "H_shannon_bits": 9.67994365155192,
+    "H2_bits": 9.498084837439748,
+    "Hmin_bits": 8.862486469899297
+   }
+  },
+  "total": {
+   "H0_bits": 57.99435896187524,
+   "H_shannon_bits": 53.329375195612094,
+   "H2_bits": 50.56008572431914,
+   "Hmin_bits": 44.26165708727537,
+   "birthday_images_50pct": 47971016.53591083,
+   "birthday_images_50pct_if_uniform_H0": 630882588.6940542
+  }
+ },
+ "S4": {
+  "nominal_bits": 384,
+  "state_bits_initial_values": 24.0,
+  "Hmin_bits_initial_values": 24.0,
+  "upper_bits_with_map_selection": 53.89735285398626
+ },
+ "S5": {
+  "nominal_bits": 384,
+  "per_value_bits_upper": 53.971879377152476,
+  "three_values_bits_upper": 161.91563813145743,
+  "double_precision_bits_upper": 192.0,
+  "note": "every value is a multiple of 1e-15 in [0, 17.6667)"
+ },
+ "S6": {
+  "per_value": {
+   "x0": {
+    "count": 1499,
+    "H0_bits": 10.54978466794786,
+    "H_shannon_bits": 9.78807998016472,
+    "H2_bits": 9.622223878944093,
+    "Hmin_bits": 9.206828111416632
+   },
+   "y0": {
+    "count": 496400,
+    "H0_bits": 18.921143589905082,
+    "H_shannon_bits": 18.172534120909184,
+    "H2_bits": 17.94627009874152,
+    "Hmin_bits": 16.121296052947947
+   },
+   "z0": {
+    "count": 1000,
+    "H0_bits": 9.965784284662087,
+    "H_shannon_bits": 9.41461220396769,
+    "H2_bits": 9.304620238372012,
+    "Hmin_bits": 9.00483258161922
+   },
+   "w0": {
+    "count": 250045,
+    "H0_bits": 17.931828231062678,
+    "H_shannon_bits": 17.172679853695236,
+    "H2_bits": 16.31080465184327,
+    "Hmin_bits": 8.876082698598042
+   }
+  },
+  "total": {
+   "H0_bits": 57.368540773577706,
+   "H_shannon_bits": 54.54790615873683,
+   "H2_bits": 53.18391886790089,
+   "Hmin_bits": 43.20903944458184
+  }
+ },
+ "S7": {
+  "nominal_bits": 256,
+  "claimed_bits": 266,
+  "hash_state_bits": 24.0,
+  "Hmin_bits_hash_to_state": 24.0,
+  "offsets_per_value": 256,
+  "mask_period_bytes": 32
+ },
+ "S9": {
+  "claimed_bits": 1140,
+  "map_state": {
+   "count": 447464821,
+   "H0_bits": 28.737199023456046,
+   "H_shannon_bits": 24.834279849000637,
+   "H2_bits": 24.402624563905707,
+   "Hmin_bits": 23.41351714970314
+  },
+  "map_state_bits_Hmin": 23.41351714970314,
+  "key_image_bits": 512
+ },
+ "S10": {
+  "claimed_bits": 555,
+  "x1": {
+   "count": 5101,
+   "H0_bits": 12.316564385396942,
+   "H_shannon_bits": 11.559512947642169,
+   "H2_bits": 11.479163126873914,
+   "Hmin_bits": 11.321928094887362
+  },
+  "total_hash_to_state": {
+   "H0_bits": 52.316564385396944,
+   "H_shannon_bits": 51.55951294764217,
+   "H2_bits": 51.479163126873914,
+   "Hmin_bits": 51.32192809488736
+  }
+ },
+ "S11": {
+  "per_offset": {
+   "count": 541,
+   "H0_bits": 9.079484783826816,
+   "H_shannon_bits": 7.669778573962252,
+   "H2_bits": 7.276247155192847,
+   "Hmin_bits": 6.334298737110651
+  },
+  "six_offsets": {
+   "H0_bits": 54.4769087029609,
+   "H_shannon_bits": 46.01867144377351,
+   "H2_bits": 43.65748293115708,
+   "Hmin_bits": 38.00579242266391
+  },
+  "flip_bits": 1,
+  "offset_range": [
+   4.8e-05,
+   0.000102
+  ]
+ },
+ "S14": {
+  "claimed_bits_initial_values": 159,
+  "claimed_total_bits": 228,
+  "hash_state_bits": 24.0,
+  "Hmin_bits": 24.0
+ },
+ "lemma2_couplings": {
+  "bound": 128.0,
+  "complement": 128.0,
+  "shift_half": 128.0,
+  "random_cross_half": 128.0,
+  "random_same_half": 39.71875,
+  "uaci_max": 0.5019607843137255
+ },
+ "lemma4_permutation_only_counterexample": {
+  "npcr_measured": 0.98974609375,
+  "npcr_predicted": 0.9896261170506477,
+  "uaci_measured": 0.3126299689797794,
+  "npcr_random_cipher": 0.99609375
+ }
+}

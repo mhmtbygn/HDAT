@@ -1,0 +1,17 @@
+{
+ "_note": "Expected verdicts fixed from the designs before any experiment was run on S15 or S16. Positive = near-global diffusion expected under a frozen digest (design label L1 of E23).",
+ "S15": {
+  "L1_intrinsic_diffusion": 0,
+  "HDC": "Contradicted",
+  "LC": "Contradicted",
+  "GDC": "Contradicted",
+  "reason": "single forward chain: a change at position l cannot reach positions before l"
+ },
+ "S16": {
+  "L1_intrinsic_diffusion": 1,
+  "HDC": "Verified",
+  "LC": "Verified",
+  "GDC": "Verified",
+  "reason": "bijective chain run in both directions: a change reaches every position"
+ }
+}

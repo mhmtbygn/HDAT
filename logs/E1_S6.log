@@ -1,0 +1,10 @@
+S6 full done
+S6 frozen done
+S6 hashfree done
+S6 chaosfree done
+S6 hashonly done
+S6 frozen_chaosfree done
+S6 constant done
+S6 random done
+S6 counterhash done
+E1 finished in 142.7 s

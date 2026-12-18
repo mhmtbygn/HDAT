@@ -1,0 +1,331 @@
+{
+ "10.1038/s41598-026-76120-9": {
+  "ok": true,
+  "title": "A SHA-256 driven multi-PWLCM image encryption scheme with adaptive image-dependent permutation-diffusion",
+  "author_names": [
+   "Pratyush Nagarad",
+   "K. Abhimanyu Kumar Patro",
+   "Soumya Ranjan Das"
+  ],
+  "year": 2026,
+  "journal": "Scientific Reports",
+  "volume": "16",
+  "issue": "1",
+  "page": "39921",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1186/s42400-026-00638-8": {
+  "ok": true,
+  "title": "Semantically conditioned hyperchaotic encryption for medical images: U-Net and SHA-256 key binding against chosen plaintext attacks",
+  "author_names": [
+   "Imane Arioua",
+   "Said Hraoui",
+   "Hakim El Fadili"
+  ],
+  "year": 2026,
+  "journal": "Cybersecurity",
+  "volume": "9",
+  "issue": "1",
+  "page": "203",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1080/09540091.2026.2658952": {
+  "ok": true,
+  "title": "SMLIE: a SHA-512 seeded multi-layer image encryption algorithm for medical image security",
+  "author_names": [
+   "Mahalakshmi K.",
+   "Sivakumar Nagarajan"
+  ],
+  "year": 2026,
+  "journal": "Connection Science",
+  "volume": "38",
+  "issue": "1",
+  "page": "2658952",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.3390/cryptography10060081": {
+  "ok": true,
+  "title": "Authenticated Content-Aware Image Encryption Using HMAC-SHA-256, Dynamic DNA Coding, and a 2D-LSCM Hyperchaotic Map",
+  "author_names": [
+   "Mua\u2019ad Alfarajat",
+   "Abeer Al-Hyari",
+   "Ismail Altaharwa",
+   "Orabe Almanaseer",
+   "Malik Al-Essa"
+  ],
+  "year": 2026,
+  "journal": "Cryptography",
+  "volume": "10",
+  "issue": "6",
+  "page": "81",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.32604/cmc.2026.082352": {
+  "ok": true,
+  "title": "SHA-512 Based Key Generation and Two-Dimensional Logistic Permutation with a Median Filter for Enhanced Grayscale Image Encryption",
+  "author_names": [
+   "Ibtisam A. Taqi"
+  ],
+  "year": 2026,
+  "journal": "Computers, Materials &amp; Continua",
+  "volume": "89",
+  "issue": "2",
+  "page": "1-10",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/s00224-026-10274-x": {
+  "ok": true,
+  "title": "Algebraically Enhanced 3D Chaotic Map with Hash-Based Initialization for Secure Image Encryption",
+  "author_names": [
+   "Shadman Rahman Kareem",
+   "Mardan Ameen Pirdawood"
+  ],
+  "year": 2026,
+  "journal": "Theory of Computing Systems",
+  "volume": "70",
+  "issue": "2",
+  "page": "30",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1504/ijsnet.2026.152037": {
+  "ok": true,
+  "title": "A new hyperchaotic image encryption scheme based on DNA computing and SHA-512",
+  "author_names": [
+   "Shuliang Sun",
+   "Xiping Wang",
+   "Zihua Zhao"
+  ],
+  "year": 2026,
+  "journal": "International Journal of Sensor Networks",
+  "volume": "50",
+  "issue": "2",
+  "page": "85-95",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/s11071-025-11582-6": {
+  "ok": true,
+  "title": "Cryptanalysis on chaotic image cryptosystem of plaintext-related from multiple perspectives",
+  "author_names": [
+   "Rong Zhou",
+   "Simin Yu"
+  ],
+  "year": 2025,
+  "journal": "Nonlinear Dynamics",
+  "volume": "113",
+  "issue": "20",
+  "page": "28397-28412",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1142/s0218127427500325": {
+  "ok": true,
+  "title": "Cryptanalysis for Chaotic Image Encryption Schemes",
+  "author_names": [
+   "Quang-Duc Nguyen",
+   "Thang Manh Hoang"
+  ],
+  "year": 2026,
+  "journal": "International Journal of Bifurcation and Chaos",
+  "volume": "37",
+  "issue": "03",
+  "page": "2750032",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1109/tc.1979.1675242": {
+  "ok": true,
+  "title": "Structured Design of Substitution-Permutation Encryption Networks",
+  "author_names": [
+   "Kam",
+   "Davida"
+  ],
+  "year": 1979,
+  "journal": "IEEE Transactions on Computers",
+  "volume": "C-28",
+  "issue": "10",
+  "page": "747-753",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/3-540-39799-x_41": {
+  "ok": true,
+  "title": "On the Design of S-Boxes",
+  "author_names": [
+   "A. F. Webster",
+   "S. E. Tavares"
+  ],
+  "year": null,
+  "journal": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "page": "523-534",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/978-3-642-13858-4_2": {
+  "ok": true,
+  "title": "Improving the Generalized Feistel",
+  "author_names": [
+   "Tomoyasu Suzaki",
+   "Kazuhiko Minematsu"
+  ],
+  "year": 2010,
+  "journal": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "page": "19-39",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1016/j.sigpro.2015.07.008": {
+  "ok": true,
+  "title": "Cracking a hierarchical chaotic image encryption algorithm based on permutation",
+  "author_names": [
+   "Chengqing Li"
+  ],
+  "year": 2016,
+  "journal": "Signal Processing",
+  "volume": "118",
+  "issue": null,
+  "page": "203-210",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1016/j.jisa.2019.102361": {
+  "ok": true,
+  "title": "When an attacker meets a cipher-image in 2018: A year in review",
+  "author_names": [
+   "Chengqing Li",
+   "Yun Zhang",
+   "Eric Yong Xie"
+  ],
+  "year": 2019,
+  "journal": "Journal of Information Security and Applications",
+  "volume": "48",
+  "issue": null,
+  "page": "102361",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1109/7384.963463": {
+  "ok": true,
+  "title": "Chaos-based cryptography: a brief overview",
+  "author_names": [
+   "L. Kocarev"
+  ],
+  "year": 2001,
+  "journal": "IEEE Circuits and Systems Magazine",
+  "volume": "1",
+  "issue": "3",
+  "page": "6-21",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1016/j.ins.2012.07.049": {
+  "ok": true,
+  "title": "Local Shannon entropy measure with statistical tests for image randomness",
+  "author_names": [
+   "Yue Wu",
+   "Yicong Zhou",
+   "George Saveriades",
+   "Sos Agaian",
+   "Joseph P. Noonan",
+   "Premkumar Natarajan"
+  ],
+  "year": 2013,
+  "journal": "Information Sciences",
+  "volume": "222",
+  "issue": null,
+  "page": "323-342",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/978-3-662-04722-4_9": {
+  "ok": true,
+  "title": "The Wide Trail Strategy",
+  "author_names": [
+   "Joan Daemen",
+   "Vincent Rijmen"
+  ],
+  "year": 2002,
+  "journal": "Information Security and Cryptography",
+  "volume": null,
+  "issue": null,
+  "page": "123-147",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1145/168588.168596": {
+  "ok": true,
+  "title": "Random oracles are practical",
+  "author_names": [
+   "Mihir Bellare",
+   "Phillip Rogaway"
+  ],
+  "year": 1993,
+  "journal": "Proceedings of the 1st ACM conference on Computer and communications security  - CCS '93",
+  "volume": null,
+  "issue": null,
+  "page": "62-73",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.1007/s11042-017-5437-8": {
+  "ok": true,
+  "title": "Cryptanalysis of a plaintext-related chaotic RGB image encryption scheme using total plain image characteristics",
+  "author_names": [
+   "Haiju Fan",
+   "Ming Li",
+   "Dong Liu",
+   "Kang An"
+  ],
+  "year": 2017,
+  "journal": "Multimedia Tools and Applications",
+  "volume": "77",
+  "issue": "15",
+  "page": "20103-20127",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ },
+ "10.5220/0013218900003899": {
+  "ok": true,
+  "title": "Security Analysis of a Color Image Encryption Scheme Based on a Fractional-Order Hyperchaotic System",
+  "author_names": [
+   "George Te\u015feleanu"
+  ],
+  "year": 2025,
+  "journal": "Proceedings of the 11th International Conference on Information Systems Security and Privacy",
+  "volume": null,
+  "issue": null,
+  "page": "564-570",
+  "retracted": false,
+  "other_notices": [],
+  "error": null
+ }
+}

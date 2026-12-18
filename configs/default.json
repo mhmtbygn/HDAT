@@ -1,0 +1,13 @@
+{
+  "seed_master": 20261217,
+  "E1": {"size": 128, "images": 30, "keys": 2, "perturbations_per_key": 2, "configs": ["full", "frozen", "hashfree", "chaosfree", "hashonly", "frozen_chaosfree", "constant", "random", "counterhash"]},
+  "E2": {"size": 128, "seeds": 5, "perturbations_per_seed": 20, "configs": ["full", "frozen"]},
+  "E3": {"size": 128, "keys": 30, "flip": "one key bit"},
+  "E4": {"sizes": [64, 128, 256, 512, 1024], "sizes_S1_S6": [64, 128, 256], "images": 3, "perturbations": 5, "config": "frozen"},
+  "E5": {"size": 16, "bits": [0, 7], "base_images": 3},
+  "E6": {"size": 128, "images": 30, "perturbations": 2},
+  "E7": {"sequences": 30, "bits_per_sequence": 262144, "alpha": 0.01},
+  "E8": {"camera_releases": 8, "iid_permutations": 200},
+  "E10": {"size": 64},
+  "E12": {"sizes": [64, 128, 256]}
+}

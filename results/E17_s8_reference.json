@@ -1,0 +1,32 @@
+[
+ {
+  "image": "astronaut",
+  "accelerator": true,
+  "identical": true,
+  "reference_roundtrip": true
+ },
+ {
+  "image": "camera",
+  "accelerator": true,
+  "identical": true,
+  "reference_roundtrip": true
+ },
+ {
+  "image": "coffee",
+  "accelerator": true,
+  "identical": true,
+  "reference_roundtrip": true
+ },
+ {
+  "image": "chelsea",
+  "accelerator": true,
+  "identical": true,
+  "reference_roundtrip": true
+ },
+ {
+  "image": "camera_grey_64",
+  "accelerator": true,
+  "identical": true,
+  "reference_roundtrip": true
+ }
+]

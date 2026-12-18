@@ -1,0 +1,10 @@
+certificate,S15,S16
+HDC,Contradicted,Verified
+RSC,Insufficient evidence,Insufficient evidence
+LC,Contradicted,Verified
+EAC,Contradicted,Contradicted
+RVC,Verified,Verified
+SCC,Verified,Verified
+GDC,Contradicted,Verified
+RPC,Verified,Verified
+TMC,Insufficient evidence,Insufficient evidence

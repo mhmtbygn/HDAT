@@ -1,0 +1,655 @@
+{
+ "_about": "Facts transcribed from the audited publications and from the reconstruction record (Table 2 of the manuscript). They are data for the inference engine; no decision rule is stored here. Published numbers are quoted as printed. reconstruction_level grades the specification and its implementation only: A, reproduced bit for bit against the authors’ code; B, complete description whose remaining ambiguities concern notation or parameter values; C, algorithmic elements unspecified, illegible or inconsistent and filled by stated assumptions; D, as C, and a mechanism-level result reported by the authors for their own scheme (a published ablation) contradicts the reconstruction. numerical_agreement records separately whether the reproduced mean full-scheme NPCR lies within the published range widened by 0.05 percentage points. decryption.unspecified_information names information that decryption needs and that the publication neither transmits nor describes.",
+ "S1": {
+  "publication": "Eroz et al. (2026)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "image-cipher key schedule unspecified; pendulum source simulated",
+  "key_space_claim": {
+   "bits": 512,
+   "variable": "complete secret-key space",
+   "statement": "SHA-512 key from the pendulum pool"
+  },
+  "state_bound": null,
+  "physical_entropy_source": true,
+  "physical_source_streams": {
+   "raw": "Camera: 11-bit coordinates",
+   "conditioned": "Camera: SHA-512 conditioned"
+  },
+  "entropy_estimator_note": "SP 800-90B estimators are exploratory: the lag estimate exceeded the official reference by up to 0.567 bits per sample on one file (E22)",
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "image-cipher key schedule",
+    "bit extraction",
+    "cited S-box construction"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "secure only if each SHA-512 key is used once and kept secret",
+  "numerical_agreement": "agrees"
+ },
+ "S2": {
+  "publication": "Chai et al. (2017)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "Eq. (4) mapping the digest to the initial values is illegible",
+  "key_space_claim": {
+   "bits": null,
+   "variable": "complete secret-key space",
+   "statement": "key space claimed; the digest-to-state map (Eq. 4) is illegible"
+  },
+  "state_bound": null,
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [
+    "Eq. (4) illegible"
+   ],
+   "assumed": [
+    "digest-to-initial-value map"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": true,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S3": {
+  "publication": "Wu et al. (2018)",
+  "reconstruction_level": "B",
+  "reconstruction_note": "full reconstruction with two corrections (NCA parentheses, Eq. 25 index)",
+  "key_space_claim": {
+   "bits": 203,
+   "variable": "complete secret-key space",
+   "statement": "key space 2^203"
+  },
+  "state_bound": {
+   "source": "E9:S3.total.H0_bits",
+   "kind": "exact count",
+   "variable": "digest-to-state space",
+   "covers_claim": false,
+   "reason": "the six user-key parameters also enter the state, so the digest-to-state count does not bound the complete key space"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "DNA operation tables (isomorphic Z4 arithmetic)",
+    "one equation typo"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": true,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S4": {
+  "publication": "El Ghouate et al. (2025)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "optimiser-based map selection and wavelet normalisation assumed",
+  "key_space_claim": {
+   "bits": 256,
+   "variable": "complete secret-key space",
+   "statement": "key space 2^256"
+  },
+  "state_bound": {
+   "source": "E9:S4.upper_bits_with_map_selection",
+   "kind": "upper bound",
+   "variable": "initial-condition space with map selection",
+   "covers_claim": true,
+   "reason": "the key reaches the generator only through the digest, three initial values and the map selection"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "optimiser-based map selection",
+    "wavelet normalisation"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [
+   {
+    "table": "UACI, 24 rows",
+    "size": 512,
+    "n": 24,
+    "uaci_outside": 16,
+    "alpha": 0.05
+   }
+  ],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "differs"
+ },
+ "S5": {
+  "publication": "Jiang and Yan (2025)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "the construction of the traversal and rule matrices is not specified and was assumed",
+  "key_space_claim": {
+   "bits": 384,
+   "variable": "complete secret-key space",
+   "statement": "key space 2^384"
+  },
+  "state_bound": {
+   "source": "E9:S5.three_values_bits_upper",
+   "kind": "upper bound",
+   "variable": "initial-condition space",
+   "covers_claim": true,
+   "reason": "the key enters only through SHA-384 and three initial values quantised to multiples of 1e-15"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "traversal and rule matrices"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "chosen-plaintext resistance claimed",
+  "numerical_agreement": "differs"
+ },
+ "S6": {
+  "publication": "Zou et al. (2026)",
+  "reconstruction_level": "D",
+  "reconstruction_note": "operation codes, fractal sorting matrix and step assumed; the published hash-free ablation (NPCR 100%) disagrees with the frozen reconstruction (0.0048%) without an analytical explanation",
+  "key_space_claim": {
+   "bits": 249,
+   "variable": "initial-condition space",
+   "statement": "key space 2^249 from the four initial values"
+  },
+  "state_bound": {
+   "source": "E9:S6.total.H0_bits",
+   "kind": "exact count",
+   "variable": "initial-condition space",
+   "covers_claim": true,
+   "reason": "the scheme has no user key; the four initial values are derived from the digest alone"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "operation-code mapping",
+    "fractal sorting matrix",
+    "integration step"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": {
+   "label": "chaotic network without the hash",
+   "size": 512,
+   "npcr": 100.0,
+   "uaci": 50.1439
+  },
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": false,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S7": {
+  "publication": "Guesmi et al. (2016)",
+  "reconstruction_level": "B",
+  "reconstruction_note": "full reconstruction; Lorenz integrator and encoding rules assumed",
+  "key_space_claim": {
+   "bits": 266,
+   "variable": "complete secret-key space",
+   "statement": "2^128 x 10^42"
+  },
+  "state_bound": {
+   "source": "E9:S7.hash_state_bits",
+   "kind": "exact count",
+   "variable": "digest-to-state space",
+   "covers_claim": false,
+   "reason": "the user-set initial values and the 256-bit digest mask are separate secret paths"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "Lorenz integrator and step",
+    "per-image encoding rules"
+   ]
+  },
+  "published_values": [
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.5926,
+    "uaci": 33.3386
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6216,
+    "uaci": 33.3595
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6323,
+    "uaci": 33.125
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6216,
+    "uaci": 34.2633
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6307,
+    "uaci": 34.0188
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6017,
+    "uaci": 34.1718
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.5956,
+    "uaci": 33.7037
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.6017,
+    "uaci": 33.9495
+   },
+   {
+    "table": "Table 6",
+    "size": 256,
+    "npcr": 99.5712,
+    "uaci": 33.8044
+   }
+  ],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S8": {
+  "publication": "Alfarajat et al. (2026)",
+  "reconstruction_level": "A",
+  "reconstruction_note": "aligned with the authors' code archive (Zenodo v6) and reproduced bit for bit",
+  "key_space_claim": {
+   "bits": 256,
+   "variable": "complete secret-key space",
+   "statement": "256-bit HMAC key"
+  },
+  "state_bound": null,
+  "specification": {
+   "source_code_bitexact": true,
+   "missing_or_inconsistent": [],
+   "assumed": []
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "nonce-based; ciphertexts are distinct per message only while the nonce or the image digest differs",
+  "numerical_agreement": "agrees"
+ },
+ "S9": {
+  "publication": "Taqi (2026)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "map of Eq. (2) as printed; source of k1-k64, duplicate rule and diffusion indices assumed",
+  "key_space_claim": {
+   "bits": 116,
+   "variable": "initial-condition space",
+   "statement": "the 2^1140 count assigns 2^63 and 2^53 to the two initial values"
+  },
+  "state_bound": {
+   "source": "E9:S9.map_state.H0_bits",
+   "kind": "exact count",
+   "variable": "initial-condition space",
+   "covers_claim": true,
+   "reason": "the printed equations fix both initial values by three byte sums of the key"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [
+    "map of Eq. (2) not chaotic as printed",
+    "source of k1-k64 not given",
+    "diffusion equations mutually inconsistent"
+   ],
+   "assumed": [
+    "duplicate rule",
+    "diffusion indices"
+   ]
+  },
+  "published_values": [
+   {
+    "table": "abstract",
+    "size": 2048,
+    "npcr": 99.86,
+    "uaci": 39.31
+   },
+   {
+    "table": "Table 8",
+    "size": 2048,
+    "npcr": 99.6095,
+    "uaci": 33.45
+   },
+   {
+    "table": "Table 8",
+    "size": 2048,
+    "npcr": 99.861,
+    "uaci": 39.3147
+   },
+   {
+    "table": "Table 8",
+    "size": 1024,
+    "npcr": 99.692,
+    "uaci": 36.8885
+   },
+   {
+    "table": "Table 8",
+    "size": 1024,
+    "npcr": 99.6493,
+    "uaci": 34.786
+   },
+   {
+    "table": "Table 8",
+    "size": 512,
+    "npcr": 99.7601,
+    "uaci": 38.0586
+   },
+   {
+    "table": "Table 8",
+    "size": 512,
+    "npcr": 99.6296,
+    "uaci": 34.1451
+   },
+   {
+    "table": "Table 8",
+    "size": 512,
+    "npcr": 99.6098,
+    "uaci": 33.4669
+   },
+   {
+    "table": "Table 8",
+    "size": 256,
+    "npcr": 99.6094,
+    "uaci": 33.4586
+   },
+   {
+    "table": "Table 8",
+    "size": 256,
+    "npcr": 99.707,
+    "uaci": 35.3329
+   },
+   {
+    "table": "Table 8",
+    "size": 256,
+    "npcr": 99.6979,
+    "uaci": 36.8697
+   },
+   {
+    "table": "Table 8",
+    "size": 256,
+    "npcr": 99.6994,
+    "uaci": 34.8045
+   },
+   {
+    "table": "Table 8",
+    "size": 256,
+    "npcr": 99.6948,
+    "uaci": 35.1047
+   }
+  ],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "chosen-plaintext resistance claimed",
+  "numerical_agreement": "differs"
+ },
+ "S10": {
+  "publication": "Sun et al. (2026); Sun and Wang (2024)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "read from the preprint; two keystream definitions, integration step and decryption assumed",
+  "key_space_claim": {
+   "bits": 555,
+   "variable": "complete secret-key space",
+   "statement": "key space 2^555"
+  },
+  "state_bound": {
+   "source": "E9b:S10.upper_bits",
+   "kind": "upper bound",
+   "variable": "initial-condition space with the digest-sum constant",
+   "covers_claim": true,
+   "reason": "the key and the digest reach the generator only through six double-precision initial values and one byte sum of the digest"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "two keystream definitions",
+    "integration step",
+    "decryption procedure"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": "the pixel sum of the plain image modulo 256, recovered only by a search against the transmitted digest"
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "not available"
+ },
+ "S11": {
+  "publication": "Nagarad et al. (2026)",
+  "reconstruction_level": "B",
+  "reconstruction_note": "full reconstruction; base-key values and transient assumed",
+  "key_space_claim": {
+   "bits": null,
+   "variable": "complete secret-key space",
+   "statement": "six secret base parameters"
+  },
+  "state_bound": {
+   "source": "E9:S11.six_offsets.H0_bits",
+   "kind": "exact count",
+   "variable": "digest-to-state space",
+   "covers_claim": false,
+   "reason": "the six secret base parameters enter the state separately from the digest offsets"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "base-key values",
+    "transient"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S12": {
+  "publication": "Arioua et al. (2026)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "U-Net mask replaced by Otsu; normalisation and DNA flip assumed",
+  "key_space_claim": {
+   "bits": 256,
+   "variable": "complete secret-key space",
+   "statement": "256-bit HMAC key"
+  },
+  "state_bound": {
+   "source": "E9b:S12.upper_bits",
+   "kind": "upper bound",
+   "variable": "initial-condition space",
+   "covers_claim": true,
+   "reason": "the key reaches the generator only through five double-precision initial values in (-1, 1)"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": [
+    "U-Net mask",
+    "normalisation of the statistics",
+    "DNA flip operation"
+   ]
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": true,
+  "reading_note": "Eq. (2) draws one key base per pixel; one key base per nucleotide would remove the gap to the published entropy and UACI",
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "the plaintext digest and mask statistics must reach the receiver as secret side information for each image",
+  "numerical_agreement": "differs"
+ },
+ "S13": {
+  "publication": "Mahalakshmi and Nagarajan (2026)",
+  "reconstruction_level": "C",
+  "reconstruction_note": "Algorithm A1, Arnold update, salt and permutation generators assumed",
+  "key_space_claim": null,
+  "key_space_note": "no fixed key space is claimed; the reachable keys are bounded by the entropy of the user password",
+  "state_bound": null,
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [
+    "Algorithm A1 not printed",
+    "Arnold update of Algorithm 1 not a permutation as written"
+   ],
+   "assumed": [
+    "salt and permutation generators"
+   ]
+  },
+  "published_values": [
+   {
+    "table": "Table 4",
+    "size": 225,
+    "npcr": 99.63,
+    "uaci": 37.18
+   },
+   {
+    "table": "Table 4",
+    "size": 225,
+    "npcr": 99.6,
+    "uaci": 39.79
+   },
+   {
+    "table": "Table 4",
+    "size": 225,
+    "npcr": 99.68,
+    "uaci": 33.12
+   },
+   {
+    "table": "Table 4",
+    "size": 225,
+    "npcr": 99.63,
+    "uaci": 36.49
+   },
+   {
+    "table": "Table 4",
+    "size": 225,
+    "npcr": 99.67,
+    "uaci": 43.94
+   }
+  ],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": "the plaintext-dependent salt branch"
+  },
+  "threat_conditions": "the plaintext digest must reach the receiver as secret side information for each image",
+  "numerical_agreement": "agrees"
+ },
+ "S14": {
+  "publication": "Kareem and Pirdawood (2026)",
+  "reconstruction_level": "B",
+  "reconstruction_note": "full reconstruction; every equation and parameter given",
+  "key_space_claim": {
+   "bits": 159,
+   "variable": "initial-condition space",
+   "statement": "the 2^228 count assigns 2^159 to the three initial values"
+  },
+  "state_bound": {
+   "source": "E9:S14.hash_state_bits",
+   "kind": "exact count",
+   "variable": "initial-condition space",
+   "covers_claim": true,
+   "reason": "the three initial values are the first three digest bytes divided by 255"
+  },
+  "specification": {
+   "source_code_bitexact": false,
+   "missing_or_inconsistent": [],
+   "assumed": []
+  },
+  "published_values": [],
+  "published_counts": [],
+  "published_ablation": null,
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": null,
+   "unspecified_information": null
+  },
+  "threat_conditions": "robust plaintext sensitivity claimed",
+  "numerical_agreement": "differs"
+ }
+}

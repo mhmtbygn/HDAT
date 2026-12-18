@@ -1,0 +1,26 @@
+{
+ "note": "SHA-256 of the audit code and knowledge base for the re-run of the held-out audit after the knowledge-base revision. Relative to code_freeze_first_run.json, the knowledge base gained a premise for key spaces claimed without a size (RSC), several explanation texts were reworded, the publication facts gained a numerical-agreement field and a corrected S5 reconstruction level, evidence.py extracts the key-space claim state, revision_analysis.py adds a descriptive replacement-superiority test, and revision labels were removed from comments. No premise of HDC, LC or GDC changed.",
+ "files": {
+  "experiments/analyse.py": "1af9667d09543de6ded5e529480a1a524b6d5b66b5344724c3a9ac61a60a0b19",
+  "experiments/revision_analysis.py": "f7e74f08e02f3c25384f059d002e7418ae2acf46f03b504320b793bb2e3254ca",
+  "experiments/run_experiments.py": "97205c34dbcf432dc80bca9bbd6c52c2bffff90f957b5b7645244c04d7f538d6",
+  "hdat/__init__.py": "5e608470da81e9859c660b5d783f83577f1b0992bad30931ad50561b04259156",
+  "hdat/certificates.py": "ab6518f24aa44258f71de849503454bbb41c0173e9377386997bc658c07116c8",
+  "hdat/ciphers.py": "4432d6bfe7b60c388db7942c431198460b4c4918c86cca3ea1ea4cc86843bbfc",
+  "hdat/controls.py": "dd0a05295cd39aec6ff7a0ce8765da5500a70905a684c64a17b463d9fc757f1f",
+  "hdat/data.py": "1dbbbf1d9c339a57980bd543566f4945b61591fd175458e9630e3b975f4fd1f5",
+  "hdat/entropy_analysis.py": "2dede7c0a3056080a4aa5097fc77e26dfec5e8044f353f3be04db3a92228b076",
+  "hdat/evidence.py": "fce9260638f15684c927138aef0488203df27e76f28246497a34a9f03b8a34b4",
+  "hdat/fastmaps.py": "034a6c78316a810e5b4145e9e5392aa8be25a3094c6950ebde489fded718a4c0",
+  "hdat/graph_analysis.py": "f16e5e69782f44a1e6e1a8620c081cfd578ba77fd79418321cfcb1043b040dfb",
+  "hdat/inference.py": "85af1a656dd5583222a09df660ade4298e978461e0b834690a8a65559043197a",
+  "hdat/kb/publication_facts.json": "2b2ad14798f5ab101de73a3a3a38bcabff1ae51ad89732eb72768cdb01e12bd2",
+  "hdat/kb/rules.json": "d7255db558b6024a6e23898a00e4ffe8c7b0b5282acd4ce84f577afbbb11b057",
+  "hdat/mathematical_audit.py": "bb59daa03976491dcd8d0445e75691614c0c7a332af6c79128801484801b1f3a",
+  "hdat/metrics.py": "b06040dc91de45f628f157e5721e1a3f34b0de42560f6eff87d6bb15fe64db3d",
+  "hdat/nist80022.py": "606ae21655a08643f06a227ff2ecb07b7a52ce913de6e7d636d6266daca179ef",
+  "hdat/reversibility.py": "e89595575b485bc13aabbf2a8b37865e8d58187578dd88247a46d6bf0c8ce65a",
+  "hdat/statistical_analysis.py": "42e865e6d78582aec6a8ac6d7fc53521b3c0892c6058aabf615589c41fe56d6f"
+ },
+ "scope": "hdat/ (code and knowledge base) and the experiment scripts used for the plug-ins: run_experiments.py, analyse.py, revision_analysis.py"
+}

@@ -1,0 +1,26 @@
+{
+ "note": "SHA-256 of the audit code and knowledge base, recorded before the held-out certificates were issued. Relative to the first record (taken before the plug-ins were written), only hdat/evidence.py differs: a missing bound file in an output root raised an error; the fix is generic and names no scheme.",
+ "files": {
+  "experiments/analyse.py": "1af9667d09543de6ded5e529480a1a524b6d5b66b5344724c3a9ac61a60a0b19",
+  "experiments/revision_analysis.py": "6eb523ffb6944e0a7e2b8ae6e6cd3a0e01b50c238222106a823c1ce5a1d112fa",
+  "experiments/run_experiments.py": "a28deb25633b88f0e83408b85437d5fe5fc68976d9e17c4508de2a70479b5e5e",
+  "hdat/__init__.py": "5e608470da81e9859c660b5d783f83577f1b0992bad30931ad50561b04259156",
+  "hdat/certificates.py": "63015419b106ad5a6a830932f06a65f5a2bc5364bda7d28825411b2e6f48503d",
+  "hdat/ciphers.py": "4432d6bfe7b60c388db7942c431198460b4c4918c86cca3ea1ea4cc86843bbfc",
+  "hdat/controls.py": "dd0a05295cd39aec6ff7a0ce8765da5500a70905a684c64a17b463d9fc757f1f",
+  "hdat/data.py": "1dbbbf1d9c339a57980bd543566f4945b61591fd175458e9630e3b975f4fd1f5",
+  "hdat/entropy_analysis.py": "2dede7c0a3056080a4aa5097fc77e26dfec5e8044f353f3be04db3a92228b076",
+  "hdat/evidence.py": "08df66f093806e581d5d3549481cdea862ca362b431211b704cb9aa2b4214138",
+  "hdat/fastmaps.py": "034a6c78316a810e5b4145e9e5392aa8be25a3094c6950ebde489fded718a4c0",
+  "hdat/graph_analysis.py": "f16e5e69782f44a1e6e1a8620c081cfd578ba77fd79418321cfcb1043b040dfb",
+  "hdat/inference.py": "72abfc3cc3c539ecf2d8059ad72ea25dfe2d266f1051a2ad4d58e15beb4efcea",
+  "hdat/kb/publication_facts.json": "59e87b6b625bee5bbac2d13395488e6a731e3049d68e0970405d515b1e5c354c",
+  "hdat/kb/rules.json": "10deff8bd1242204749fdefc6f2b664e6bf15a978b726c94c7a62342ba79edd5",
+  "hdat/mathematical_audit.py": "6b3223f714fbc032fa00255d636520d270d21f25cd2da8747d55aa6771e64a9f",
+  "hdat/metrics.py": "b06040dc91de45f628f157e5721e1a3f34b0de42560f6eff87d6bb15fe64db3d",
+  "hdat/nist80022.py": "606ae21655a08643f06a227ff2ecb07b7a52ce913de6e7d636d6266daca179ef",
+  "hdat/reversibility.py": "e89595575b485bc13aabbf2a8b37865e8d58187578dd88247a46d6bf0c8ce65a",
+  "hdat/statistical_analysis.py": "42e865e6d78582aec6a8ac6d7fc53521b3c0892c6058aabf615589c41fe56d6f"
+ },
+ "scope": "hdat/ (code and knowledge base) and the experiment scripts used for the plug-ins: run_experiments.py, analyse.py, revision_analysis.py"
+}

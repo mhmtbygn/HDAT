@@ -1,0 +1,11 @@
+Certificate,Verified,Conditionally verified,Insufficient evidence,Contradicted,Not applicable
+HDC,1,0,0,11,2
+RSC,0,0,9,5,0
+LC,1,0,0,13,0
+EAC,0,0,0,14,0
+RVC,8,3,0,3,0
+SCC,6,0,1,7,0
+GDC,2,0,0,12,0
+RPC,2,9,0,3,0
+TMC,0,0,11,3,0
+Total,20,12,21,71,2

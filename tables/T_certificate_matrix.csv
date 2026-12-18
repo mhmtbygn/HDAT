@@ -1,0 +1,10 @@
+certificate,S1,S10,S11,S12,S13,S14,S2,S3,S4,S5,S6,S7,S8,S9
+HDC,Not applicable,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Not applicable,Contradicted,Contradicted,Contradicted,Not applicable
+RSC,Insufficient evidence,Contradicted,Insufficient evidence,Insufficient evidence,Not applicable,Contradicted,Insufficient evidence,Insufficient evidence,Contradicted,Contradicted,Contradicted,Insufficient evidence,Insufficient evidence,Contradicted
+LC,Verified,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+EAC,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Insufficient evidence
+RVC,Verified,Conditionally verified,Verified,Verified,Contradicted,Verified,Conditionally verified,Conditionally verified,Contradicted,Verified,Contradicted,Verified,Verified,Verified
+SCC,Verified,Verified,Verified,Insufficient evidence,Contradicted,Contradicted,Verified,Verified,Contradicted,Contradicted,Contradicted,Contradicted,Verified,Contradicted
+GDC,Verified,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted,Verified,Contradicted
+RPC,Conditionally verified,Conditionally verified,Conditionally verified,Conditionally verified,Contradicted,Verified,Contradicted,Conditionally verified,Conditionally verified,Conditionally verified,Conditionally verified,Conditionally verified,Verified,Contradicted
+TMC,Insufficient evidence,Insufficient evidence,Insufficient evidence,Insufficient evidence,Insufficient evidence,Contradicted,Insufficient evidence,Insufficient evidence,Insufficient evidence,Contradicted,Insufficient evidence,Insufficient evidence,Insufficient evidence,Contradicted

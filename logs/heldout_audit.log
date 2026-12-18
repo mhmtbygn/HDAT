@@ -1,0 +1,117 @@
+S15 full done
+S15 frozen done
+S15 hashfree done
+S15 chaosfree done
+S15 hashonly done
+S15 frozen_chaosfree done
+S15 constant done
+S15 random done
+S15 counterhash done
+E1 finished in 6.8 s
+S15 64 E4 done
+S15 128 E4 done
+S15 256 E4 done
+S15 512 E4 done
+S15 1024 E4 done
+E4 finished in 14.5 s
+S15 E5 done
+E5 finished in 4.7 s
+S16 full done
+S16 frozen done
+S16 hashfree done
+S16 chaosfree done
+S16 hashonly done
+S16 frozen_chaosfree done
+S16 constant done
+S16 random done
+S16 counterhash done
+E1 finished in 33.2 s
+S16 64 E4 done
+S16 128 E4 done
+S16 256 E4 done
+S16 512 E4 done
+S16 1024 E4 done
+E4 finished in 39.6 s
+S16 E5 done
+E5 finished in 15.9 s
+S15 E10 done
+S16 E10 done
+E10 finished in 11.2 s
+{
+ "wu_128_alpha05": {
+  "npcr_star": 0.995292169004512,
+  "uaci_lo": 0.3310121110520426,
+  "uaci_hi": 0.3382587222812908
+ },
+ "beta": {
+  "S15": 0.9999864296166693,
+  "S16": 1.0000000612748277
+ },
+ "S4_sign_pattern": {
+  "k": 18,
+  "n": 24,
+  "p_cell": 0.125,
+  "p_binom_upper": 3.5100347554829005e-12,
+  "note": "pattern (-,+,-) counted over all 24 published rows; prior selection of 14 rows withdrawn"
+ },
+ "S4_uaci_outside": {
+  "alpha05": {
+   "k": 16,
+   "n": 24,
+   "p": 7.63340563056874e-16
+  },
+  "alpha01": {
+   "k": 15,
+   "n": 24,
+   "p": 1.2012463610646174e-24
+  },
+  "npcr_below": {
+   "k": 3,
+   "n": 24,
+   "p": 0.11594458835933902
+  }
+ }
+}
+{
+  "rows": 2160,
+  "schemes": 2,
+  "images_per_scheme": 30,
+  "perturbation_label_groups": 240,
+  "groups_with_different_locations_or_bits": 0,
+  "primary_equivalence_count": 12,
+  "tests": 12,
+  "half_margin_count": 12,
+  "double_margin_count": 12,
+  "by_comparison": {
+    "('entropy', 'full-chaosfree')": 2,
+    "('entropy', 'full-hashonly')": 2,
+    "('npcr_byte', 'full-chaosfree')": 2,
+    "('npcr_byte', 'full-hashonly')": 2,
+    "('uaci', 'full-chaosfree')": 2,
+    "('uaci', 'full-hashonly')": 2
+  },
+  "eac_tests": 6,
+  "eac_noninferior": 6,
+  "eac_superior": 0,
+  "eac_replacement_superior": 0
+}
+scheme                         S15                    S16
+certificate                                              
+HDC                   Contradicted               Verified
+RSC          Insufficient evidence  Insufficient evidence
+LC                    Contradicted               Verified
+EAC                   Contradicted           Contradicted
+RVC                       Verified               Verified
+SCC                       Verified               Verified
+GDC                   Contradicted               Verified
+RPC                       Verified               Verified
+TMC          Insufficient evidence  Insufficient evidence
+{
+ "plugins": [
+  "S15",
+  "S16"
+ ],
+ "code_changed_since_freeze": [],
+ "matched": 6,
+ "n": 6
+}

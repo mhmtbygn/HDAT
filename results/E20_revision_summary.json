@@ -1,0 +1,23 @@
+{
+  "rows": 15120,
+  "schemes": 14,
+  "images_per_scheme": 30,
+  "perturbation_label_groups": 1680,
+  "groups_with_different_locations_or_bits": 0,
+  "primary_equivalence_count": 68,
+  "tests": 84,
+  "half_margin_count": 68,
+  "double_margin_count": 70,
+  "by_comparison": {
+    "('entropy', 'full-chaosfree')": 11,
+    "('entropy', 'full-hashonly')": 11,
+    "('npcr_byte', 'full-chaosfree')": 12,
+    "('npcr_byte', 'full-hashonly')": 12,
+    "('uaci', 'full-chaosfree')": 11,
+    "('uaci', 'full-hashonly')": 11
+  },
+  "eac_tests": 42,
+  "eac_noninferior": 40,
+  "eac_superior": 0,
+  "eac_replacement_superior": 3
+}

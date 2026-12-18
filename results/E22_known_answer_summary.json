@@ -1,0 +1,47 @@
+{
+ "sp800_22": {
+  "n_values": 80,
+  "max_abs_diff": 0.08967345816200531,
+  "n_within_1e-6": 63,
+  "n_within_1e-4": 63,
+  "n_within_1e-2": 74,
+  "same_decision_alpha_0.01": 80,
+  "per_test_max_abs_diff": {
+   "ApproximateEntropy(m=10)": 3.8860044204724886e-07,
+   "BlockFrequency(m=128)": 4.5629835934701823e-07,
+   "CusumForward": 5.358318576620391e-07,
+   "CusumReverse": 6.900301930956587e-07,
+   "DFT": 4.438689293895237e-07,
+   "Frequency": 4.6179503876420114e-07,
+   "LinearComplexity(M=500)": 0.008618433824974708,
+   "LongestRun": 4.008469492305933e-07,
+   "NonOverlappingTemplate(m=9,B=000000001)": 4.574552244229757e-07,
+   "OverlappingTemplate(m=9)": 0.08967345816200531,
+   "RandomExcursions(x=+1)": 2.2006565825183344e-07,
+   "RandomExcursionsVariant(x=-1)": 3.2530458304869114e-07,
+   "Rank": 0.0017564214797611832,
+   "Runs": 4.2044315495815e-07,
+   "Serial(m=16,first)": 4.1145584028789983e-07,
+   "Universal": 4.380625459043941e-07
+  }
+ },
+ "sp800_90b": {
+  "n_values": 55,
+  "per_estimator_max_abs_diff": {
+   "Lag": 0.5667063220670538,
+   "MCV": 2.4111539596027853e-05,
+   "Markov": 4.440892098500626e-16,
+   "MultiMCW": 0.041052089126654145,
+   "t-tuple": 0.04419185797269351
+  },
+  "per_estimator_max_rel_diff": {
+   "Lag": 0.08539310415809732,
+   "MCV": 3.4393691858244383e-06,
+   "Markov": 4.447623685666104e-16,
+   "MultiMCW": 0.012636493105755335,
+   "t-tuple": 0.21908772403029822
+  },
+  "n_within_1e-6": 20,
+  "n_within_rel_1pct": 49
+ }
+}

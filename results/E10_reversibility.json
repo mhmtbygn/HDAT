@@ -1,0 +1,87 @@
+{
+ "catalogue": {
+  "XOR (bytes)": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "XNOR (bits)": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "Addition mod 256": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "DNA addition (Z4)": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "DNA subtraction (Z4)": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "DNA XOR": {
+   "bijective": true,
+   "non_injective_for_fixed_second_input": []
+  },
+  "AND": {
+   "bijective": false,
+   "non_injective_for_fixed_second_input": [
+    0
+   ]
+  },
+  "OR": {
+   "bijective": false,
+   "non_injective_for_fixed_second_input": [
+    1
+   ]
+  },
+  "NAND": {
+   "bijective": false,
+   "non_injective_for_fixed_second_input": [
+    0
+   ]
+  },
+  "NOR": {
+   "bijective": false,
+   "non_injective_for_fixed_second_input": [
+    1
+   ]
+  },
+  "Byte quantisation floor(256u)": {
+   "bijective": false,
+   "witness": "many-to-one by construction"
+  },
+  "Rounding of real values": {
+   "bijective": false,
+   "witness": "many-to-one by construction"
+  },
+  "S1 cross-channel mixing (all 2^24 triples)": {
+   "bijective": true
+  },
+  "S6 modified AND equals AND": {
+   "equal": true
+  },
+  "S6 modified OR equals OR": {
+   "equal": true
+  }
+ },
+ "rounding": {
+  "values": [
+   100.25,
+   99.875
+  ],
+  "rounded": [
+   100,
+   100
+  ],
+  "collide_after_rounding": true,
+  "clip(-12.5) == clip(-3.0) == 0": true
+ },
+ "S6_collision_8x8": {
+  "pixel": 0,
+  "bit": 0,
+  "P_value": 204,
+  "Q_value": 205
+ }
+}

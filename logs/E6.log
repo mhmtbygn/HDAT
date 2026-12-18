@@ -1,0 +1,20 @@
+AES-CTR (fixed nonce)
+AES-CTR (fresh nonce)
+AES-CBC (fixed IV)
+AES-CBC (fresh IV)
+AES-GCM (fixed nonce)
+AES-GCM (fresh nonce)
+ChaCha20 (fixed nonce)
+ChaCha20 (fresh nonce)
+ChaCha20-Poly1305 (fixed nonce)
+ChaCha20-Poly1305 (fresh nonce)
+SHA-256 counter stream
+SHA-512 counter stream
+OS CSPRNG (fresh)
+PCG64 (non-cryptographic, fixed seed)
+Logistic map (fixed seed)
+Constant keystream
+Fixed permutation
+Counter-hash null cipher (no key)
+Counter-hash null cipher (keyed)
+E6 finished in 3.6 s

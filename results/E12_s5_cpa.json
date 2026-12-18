@@ -1,0 +1,30 @@
+[
+ {
+  "size": 64,
+  "L": 4096,
+  "chosen_plaintexts": 13,
+  "recovered_fraction": 1.0,
+  "bound_1_plus_ceil_log2_L": 13
+ },
+ {
+  "size": 128,
+  "L": 16384,
+  "chosen_plaintexts": 15,
+  "recovered_fraction": 1.0,
+  "bound_1_plus_ceil_log2_L": 15
+ },
+ {
+  "size": 256,
+  "L": 65536,
+  "chosen_plaintexts": 17,
+  "recovered_fraction": 1.0,
+  "bound_1_plus_ceil_log2_L": 17
+ },
+ {
+  "size": 512,
+  "L": 262144,
+  "chosen_plaintexts": 19,
+  "recovered_fraction": 1.0,
+  "bound_1_plus_ceil_log2_L": 19
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "size": 64,
+  "chosen_plaintexts": 3,
+  "recovered_fraction": 1.0
+ },
+ {
+  "size": 128,
+  "chosen_plaintexts": 3,
+  "recovered_fraction": 1.0
+ },
+ {
+  "size": 256,
+  "chosen_plaintexts": 3,
+  "recovered_fraction": 1.0
+ },
+ {
+  "size": 512,
+  "chosen_plaintexts": 5,
+  "recovered_fraction": 1.0
+ }
+]

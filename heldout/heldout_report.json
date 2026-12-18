@@ -1,0 +1,53 @@
+{
+ "plugins": [
+  "S15",
+  "S16"
+ ],
+ "code_changed_since_freeze": [],
+ "comparisons": [
+  {
+   "scheme": "S15",
+   "certificate": "HDC",
+   "issued": "Contradicted",
+   "expected": "Contradicted",
+   "match": true
+  },
+  {
+   "scheme": "S15",
+   "certificate": "LC",
+   "issued": "Contradicted",
+   "expected": "Contradicted",
+   "match": true
+  },
+  {
+   "scheme": "S15",
+   "certificate": "GDC",
+   "issued": "Contradicted",
+   "expected": "Contradicted",
+   "match": true
+  },
+  {
+   "scheme": "S16",
+   "certificate": "HDC",
+   "issued": "Verified",
+   "expected": "Verified",
+   "match": true
+  },
+  {
+   "scheme": "S16",
+   "certificate": "LC",
+   "issued": "Verified",
+   "expected": "Verified",
+   "match": true
+  },
+  {
+   "scheme": "S16",
+   "certificate": "GDC",
+   "issued": "Verified",
+   "expected": "Verified",
+   "match": true
+  }
+ ],
+ "matched": 6,
+ "n": 6
+}

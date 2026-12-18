@@ -1,0 +1,8151 @@
+[
+ {
+  "title": "S1. Reproduction assumptions",
+  "intro": "Every unspecified or ambiguous step of the published descriptions was replaced by the assumption below. The statements of the manuscript apply to the published descriptions as re-implemented with these assumptions.",
+  "tables": [
+   {
+    "caption": "Assumptions adopted in the re-implementations.",
+    "header": [
+     "ID",
+     "Assumption"
+    ],
+    "rows": [
+     [
+      "S1",
+      "Image cipher of Algorithm 3 with an unspecified key schedule; keystream drawn from the RK4 pendulum reference variant seeded by the key."
+     ],
+     [
+      "S2",
+      "Eq. (4) of the original is not legible; t_i = frac(r_i + sum of four digest bytes / 1024) was used. DNA operations as Z4 arithmetic (Lemma 5)."
+     ],
+     [
+      "S3",
+      "NCA map read as y' = (1 - b^-4) cot(a/(1+b)) (1+1/b)^b tan(a y)(1-y)^b (the printed Eq. (2) loses the parentheses; read literally it has a fixed point at 1); CML as Eq. (1); DNA operation tables replaced by isomorphic Z4 arithmetic; Eq. (25) typo BB2 read as B2."
+     ],
+     [
+      "S4",
+      "CKOA selection replaced by a fixed map triple (logistic, sine, tent); steps 1-16 from the tent map; orthonormal Haar DWT."
+     ],
+     [
+      "S5",
+      "Traversal and rule matrices drawn from the channel sequence; transient of 1000 iterations; single input image."
+     ],
+     [
+      "S6",
+      "Euler step 0.01; operation codes 1-6 = AND, OR, XOR, XNOR, NAND, NOR; X-FCSM replaced by a fixed public permutation; Z-shaped continuation CC(mn+1, j) = CC(1, j+1)."
+     ],
+     [
+      "S7",
+      "Lorenz system integrated by classical RK4, step 0.01, 1000 transient steps (the integrator is not given); key = (x0, y0, z0) offsets at 2^-48 resolution added to the printed initial values; Rule_enc = 4 and Rule_dec = 5 for every image (the values given for Lena; the per-image entropy search of Table 5 is not repeated)."
+     ],
+     [
+      "S8",
+      "Aligned with the authors' reference code (Zenodo archive v6, dnachaos.py) and checked against it bit for bit: rounds r = 0, 1 with the field bytes (r, c), degeneracy guard with reseeding, whole RGB byte array as one vector; nonce fixed per experiment; header and tag omitted (they do not touch the ciphertext body)."
+     ],
+     [
+      "S9",
+      "Eq. (2) as printed (r1 = 0.98, r2 = 0.66, s1 = 0.18, s2 = 0.15), which converges to the fixed point (0, 0); k1..k64 taken as the 64 key bytes; key image from an SHA-512 chain started at the key; duplicate coordinates rejected and, when the map yields no new value within 64 max(H, W) iterations, the missing coordinates appended in ascending order; diffusion read as one forward pass with C(1) = C_temp(1)."
+     ],
+     [
+      "S10",
+      "Six-dimensional system read from the preprint with delta = (10, 76, 3, 0.2, 0.1), classical RK4 with step 0.01; sk_j = 6 key bytes / 2^48; z4 and z5 both from x4 (z5 at scale 1e12); complement rules = the six 4-cycles on {A, C, G, T}; decryption recovers sum(P) mod 256 by trying all 256 values against the transmitted SHA-512."
+     ],
+     [
+      "S11",
+      "Base keys (x, p), (y, q), (z, r) from 48-bit key fields; digest characters coded by their ASCII codes as in the authors' MATLAB note; no transient (none is stated for encryption); MATLAB column-major reshape of the XOR key."
+     ],
+     [
+      "S12",
+      "U-Net mask replaced by an Otsu-threshold mask; statistics normalised as in the authors' supplementary check (sum / (255 |M|), logistic squashing of skewness and excess kurtosis, Kz as the mean of the two normalised values); rule, flip and key bases taken from floor(1e8 |s|) of the z, u and v channels; one key base per pixel; DNA flip = complement."
+     ],
+     [
+      "S13",
+      "Password = 32 key bytes, fixed salt and timestamp; Algorithm A1 (not printed) replaced by x1 = 0.5 v5, y1 = 0.2 v6, Ta = 1 + floor(10 v7); salt and row/column keys from a generator seeded by H512; Henon values min-max scaled; Arnold map applied with a separate output array (the in-place update printed in Algorithm 1 is not a permutation); DWT followed by its inverse as printed."
+     ],
+     [
+      "S14",
+      "Key (r, c) from 16-bit key fields in the published ranges; one chaotic sequence and one permutation shared by the three channels as in Algorithm 2; floor before the modulo of Eq. (3)."
+     ]
+    ],
+    "widths": [
+     700,
+     8372
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S2. Ablation summaries",
+  "intro": "Complete results of the factorial ablation for each scheme and configuration. Medians, minima and maxima are in tables/T_E1_ablation_summary.csv.",
+  "tables": [
+   {
+    "caption": "S1: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6107 ± 0.0269",
+      "33.4665 ± 0.1028",
+      "50.0067 ± 0.0762",
+      "[99.6055, 99.6163]",
+      "7.9963",
+      "0.0005"
+     ],
+     [
+      "Hash frozen",
+      "99.6107 ± 0.0269",
+      "33.4665 ± 0.1028",
+      "50.0067 ± 0.0762",
+      "[99.6055, 99.6163]",
+      "7.9963",
+      "0.0005"
+     ],
+     [
+      "Hash removed",
+      "99.6093 ± 0.0278",
+      "33.4510 ± 0.1179",
+      "50.0048 ± 0.0768",
+      "[99.6025, 99.6156]",
+      "7.9963",
+      "-0.0007"
+     ],
+     [
+      "Chaos replaced",
+      "99.6093 ± 0.0257",
+      "33.4584 ± 0.1063",
+      "50.0020 ± 0.0741",
+      "[99.6040, 99.6146]",
+      "7.9962",
+      "-0.0004"
+     ],
+     [
+      "Hash only",
+      "99.6113 ± 0.0256",
+      "33.4846 ± 0.1125",
+      "50.0136 ± 0.0743",
+      "[99.6058, 99.6171]",
+      "7.9963",
+      "-0.0006"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "99.6093 ± 0.0257",
+      "33.4584 ± 0.1063",
+      "50.0020 ± 0.0741",
+      "[99.6040, 99.6146]",
+      "7.9962",
+      "-0.0004"
+     ],
+     [
+      "Constant key",
+      "99.6093 ± 0.0278",
+      "33.4510 ± 0.1179",
+      "50.0048 ± 0.0768",
+      "[99.6025, 99.6156]",
+      "7.9963",
+      "-0.0007"
+     ],
+     [
+      "Random keystream",
+      "99.6107 ± 0.0268",
+      "33.4595 ± 0.1054",
+      "50.0000 ± 0.0887",
+      "[99.6047, 99.6165]",
+      "7.9963",
+      "0.0011"
+     ],
+     [
+      "Counter hash",
+      "99.6075 ± 0.0265",
+      "33.4519 ± 0.1152",
+      "49.9959 ± 0.0807",
+      "[99.6014, 99.6139]",
+      "7.9963",
+      "0.0005"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S2: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.5954 ± 0.1112",
+      "33.4586 ± 0.1879",
+      "50.0140 ± 0.1284",
+      "[99.5664, 99.6155]",
+      "7.9759",
+      "0.0019"
+     ],
+     [
+      "Hash frozen",
+      "0.4268 ± 0.2241",
+      "0.1802 ± 0.1024",
+      "0.2771 ± 0.1719",
+      "[0.3740, 0.4801]",
+      "7.9759",
+      "0.0019"
+     ],
+     [
+      "Hash removed",
+      "0.4135 ± 0.2237",
+      "0.1740 ± 0.0994",
+      "0.2568 ± 0.1527",
+      "[0.3646, 0.4654]",
+      "7.9624",
+      "0.0006"
+     ],
+     [
+      "Chaos replaced",
+      "99.6090 ± 0.0477",
+      "33.4502 ± 0.2080",
+      "50.0033 ± 0.1491",
+      "[99.5977, 99.6207]",
+      "7.9886",
+      "0.0000"
+     ],
+     [
+      "Hash only",
+      "99.6113 ± 0.0496",
+      "33.4663 ± 0.1860",
+      "49.9859 ± 0.1316",
+      "[99.5995, 99.6224]",
+      "7.9886",
+      "0.0003"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.3958 ± 0.2409",
+      "0.1675 ± 0.1096",
+      "0.2644 ± 0.1869",
+      "[0.3430, 0.4520]",
+      "7.9886",
+      "0.0000"
+     ],
+     [
+      "Constant key",
+      "0.3766 ± 0.2223",
+      "0.1682 ± 0.1075",
+      "0.2322 ± 0.1541",
+      "[0.3225, 0.4319]",
+      "7.9886",
+      "-0.0013"
+     ],
+     [
+      "Random keystream",
+      "99.6075 ± 0.0499",
+      "33.4655 ± 0.1807",
+      "50.0003 ± 0.1437",
+      "[99.5961, 99.6182]",
+      "7.9885",
+      "-0.0006"
+     ],
+     [
+      "Counter hash",
+      "0.3791 ± 0.2105",
+      "0.1669 ± 0.1008",
+      "0.2282 ± 0.1431",
+      "[0.3300, 0.4305]",
+      "7.9886",
+      "-0.0041"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S3: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6092 ± 0.0264",
+      "33.4634 ± 0.1098",
+      "50.0098 ± 0.0767",
+      "[99.6039, 99.6143]",
+      "7.9963",
+      "-0.0008"
+     ],
+     [
+      "Hash frozen",
+      "0.0049 ± 0.0014",
+      "0.0009 ± 0.0010",
+      "0.0011 ± 0.0007",
+      "[0.0046, 0.0051]",
+      "7.9963",
+      "-0.0008"
+     ],
+     [
+      "Hash removed",
+      "0.0050 ± 0.0011",
+      "0.0010 ± 0.0011",
+      "0.0012 ± 0.0006",
+      "[0.0048, 0.0053]",
+      "7.9962",
+      "0.0003"
+     ],
+     [
+      "Chaos replaced",
+      "99.6056 ± 0.0286",
+      "33.4714 ± 0.1034",
+      "49.9975 ± 0.0833",
+      "[99.5988, 99.6124]",
+      "7.9962",
+      "0.0001"
+     ],
+     [
+      "Hash only",
+      "99.6101 ± 0.0272",
+      "33.4543 ± 0.0974",
+      "49.9975 ± 0.0780",
+      "[99.6036, 99.6168]",
+      "7.9963",
+      "-0.0005"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0048 ± 0.0012",
+      "0.0008 ± 0.0010",
+      "0.0011 ± 0.0006",
+      "[0.0045, 0.0051]",
+      "7.9962",
+      "0.0001"
+     ],
+     [
+      "Constant key",
+      "0.0051 ± 0.0010",
+      "0.0009 ± 0.0010",
+      "0.0012 ± 0.0006",
+      "[0.0048, 0.0053]",
+      "7.9962",
+      "0.0003"
+     ],
+     [
+      "Random keystream",
+      "99.6097 ± 0.0267",
+      "33.4643 ± 0.1167",
+      "50.0000 ± 0.0805",
+      "[99.6030, 99.6156]",
+      "7.9962",
+      "0.0007"
+     ],
+     [
+      "Counter hash",
+      "0.0051 ± 0.0011",
+      "0.0010 ± 0.0010",
+      "0.0013 ± 0.0006",
+      "[0.0048, 0.0053]",
+      "7.9962",
+      "-0.0008"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S4: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.9760 ± 0.0117",
+      "32.9581 ± 1.3081",
+      "49.9621 ± 0.1274",
+      "[99.9731, 99.9788]",
+      "7.8514",
+      "0.0008"
+     ],
+     [
+      "Hash frozen",
+      "0.1953 ± 0.0000",
+      "0.0021 ± 0.0028",
+      "0.0268 ± 0.0204",
+      "[0.1953, 0.1953]",
+      "7.8514",
+      "0.0008"
+     ],
+     [
+      "Hash removed",
+      "0.1953 ± 0.0000",
+      "0.0021 ± 0.0028",
+      "0.0293 ± 0.0196",
+      "[0.1953, 0.1953]",
+      "7.8491",
+      "0.0085"
+     ],
+     [
+      "Chaos replaced",
+      "99.9773 ± 0.0118",
+      "33.3742 ± 0.1870",
+      "49.9842 ± 0.1392",
+      "[99.9744, 99.9801]",
+      "7.8582",
+      "-0.0003"
+     ],
+     [
+      "Hash only",
+      "99.9787 ± 0.0114",
+      "33.3667 ± 0.1823",
+      "49.9807 ± 0.1380",
+      "[99.9763, 99.9813]",
+      "7.8570",
+      "-0.0010"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.1953 ± 0.0000",
+      "0.0021 ± 0.0028",
+      "0.0292 ± 0.0200",
+      "[0.1953, 0.1953]",
+      "7.8582",
+      "-0.0003"
+     ],
+     [
+      "Constant key",
+      "0.0061 ± 0.0000",
+      "0.0007 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "5.9181",
+      "0.8883"
+     ],
+     [
+      "Random keystream",
+      "99.9768 ± 0.0124",
+      "33.3702 ± 0.1689",
+      "49.9698 ± 0.1274",
+      "[99.9740, 99.9794]",
+      "7.8566",
+      "-0.0010"
+     ],
+     [
+      "Counter hash",
+      "0.1953 ± 0.0000",
+      "0.0021 ± 0.0028",
+      "0.0277 ± 0.0190",
+      "[0.1953, 0.1953]",
+      "7.8590",
+      "-0.0051"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S5: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9962",
+      "-0.0001"
+     ],
+     [
+      "Hash frozen",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9962",
+      "-0.0001"
+     ],
+     [
+      "Hash removed",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9962",
+      "0.0007"
+     ],
+     [
+      "Chaos replaced",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.9963",
+      "0.0001"
+     ],
+     [
+      "Hash only",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9963",
+      "0.0015"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.9963",
+      "0.0001"
+     ],
+     [
+      "Constant key",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.9962",
+      "-0.0002"
+     ],
+     [
+      "Random keystream",
+      "99.6083 ± 0.0287",
+      "33.4517 ± 0.1042",
+      "50.0004 ± 0.0890",
+      "[99.6016, 99.6151]",
+      "7.9963",
+      "0.0001"
+     ],
+     [
+      "Counter hash",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9962",
+      "-0.0003"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S6: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6069 ± 0.0453",
+      "33.5041 ± 0.2015",
+      "50.0201 ± 0.1410",
+      "[99.5970, 99.6178]",
+      "7.9871",
+      "-0.0001"
+     ],
+     [
+      "Hash frozen",
+      "0.0072 ± 0.0092",
+      "0.0010 ± 0.0021",
+      "0.0014 ± 0.0019",
+      "[0.0053, 0.0093]",
+      "7.9871",
+      "-0.0001"
+     ],
+     [
+      "Hash removed",
+      "0.0080 ± 0.0095",
+      "0.0014 ± 0.0026",
+      "0.0016 ± 0.0023",
+      "[0.0061, 0.0101]",
+      "7.9871",
+      "-0.0072"
+     ],
+     [
+      "Chaos replaced",
+      "99.6067 ± 0.0487",
+      "33.5148 ± 0.1817",
+      "50.0064 ± 0.1269",
+      "[99.5946, 99.6188]",
+      "7.9865",
+      "-0.0006"
+     ],
+     [
+      "Hash only",
+      "99.6068 ± 0.0493",
+      "33.5078 ± 0.1879",
+      "49.9903 ± 0.1397",
+      "[99.5962, 99.6183]",
+      "7.9867",
+      "-0.0010"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0065 ± 0.0090",
+      "0.0011 ± 0.0019",
+      "0.0013 ± 0.0022",
+      "[0.0045, 0.0085]",
+      "7.9865",
+      "-0.0006"
+     ],
+     [
+      "Constant key",
+      "0.0066 ± 0.0095",
+      "0.0012 ± 0.0025",
+      "0.0013 ± 0.0021",
+      "[0.0046, 0.0090]",
+      "7.9870",
+      "-0.0002"
+     ],
+     [
+      "Random keystream",
+      "99.6072 ± 0.0558",
+      "33.5055 ± 0.1936",
+      "49.9980 ± 0.1235",
+      "[99.5939, 99.6193]",
+      "7.9868",
+      "-0.0018"
+     ],
+     [
+      "Counter hash",
+      "0.0065 ± 0.0085",
+      "0.0012 ± 0.0023",
+      "0.0012 ± 0.0019",
+      "[0.0046, 0.0088]",
+      "7.9872",
+      "0.0108"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S7: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6114 ± 0.0267",
+      "33.5002 ± 0.3548",
+      "50.0040 ± 0.0853",
+      "[99.6052, 99.6180]",
+      "7.9887",
+      "0.0001"
+     ],
+     [
+      "Hash frozen",
+      "0.0020 ± 0.0000",
+      "0.0003 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9887",
+      "0.0001"
+     ],
+     [
+      "Hash removed",
+      "0.0020 ± 0.0000",
+      "0.0003 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9825",
+      "-0.0007"
+     ],
+     [
+      "Chaos replaced",
+      "99.6061 ± 0.0283",
+      "33.5123 ± 0.3353",
+      "49.9968 ± 0.0904",
+      "[99.5998, 99.6126]",
+      "7.9886",
+      "-0.0002"
+     ],
+     [
+      "Hash only",
+      "99.6083 ± 0.0292",
+      "33.5111 ± 0.3565",
+      "49.9881 ± 0.0903",
+      "[99.6019, 99.6152]",
+      "7.9886",
+      "0.0004"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.9886",
+      "-0.0002"
+     ],
+     [
+      "Constant key",
+      "0.0020 ± 0.0000",
+      "0.0003 ± 0.0004",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.3479",
+      "0.0006"
+     ],
+     [
+      "Random keystream",
+      "99.6081 ± 0.0281",
+      "33.4977 ± 0.3506",
+      "49.9811 ± 0.0841",
+      "[99.6019, 99.6144]",
+      "7.9886",
+      "-0.0000"
+     ],
+     [
+      "Counter hash",
+      "0.0020 ± 0.0000",
+      "0.0003 ± 0.0004",
+      "0.0003 ± 0.0000",
+      "[0.0020, 0.0020]",
+      "7.3478",
+      "-0.0001"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S8: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6107 ± 0.0290",
+      "33.4639 ± 0.1048",
+      "49.9961 ± 0.0777",
+      "[99.6039, 99.6178]",
+      "7.9962",
+      "-0.0004"
+     ],
+     [
+      "Hash frozen",
+      "97.3621 ± 5.8163",
+      "28.2305 ± 5.6057",
+      "43.0744 ± 9.7891",
+      "[95.6859, 98.6645]",
+      "7.9962",
+      "-0.0004"
+     ],
+     [
+      "Hash removed",
+      "97.1983 ± 5.9189",
+      "29.1360 ± 5.6920",
+      "44.1701 ± 9.7672",
+      "[95.6695, 98.4293]",
+      "7.9962",
+      "0.0004"
+     ],
+     [
+      "Chaos replaced",
+      "99.6116 ± 0.0297",
+      "33.4680 ± 0.1128",
+      "50.0136 ± 0.0746",
+      "[99.6046, 99.6190]",
+      "7.9962",
+      "-0.0007"
+     ],
+     [
+      "Hash only",
+      "99.6068 ± 0.0301",
+      "33.4568 ± 0.1137",
+      "49.9915 ± 0.0855",
+      "[99.6001, 99.6138]",
+      "7.9963",
+      "0.0009"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "97.0791 ± 6.1963",
+      "28.1046 ± 5.7637",
+      "42.6083 ± 10.4677",
+      "[95.7960, 98.2256]",
+      "7.9962",
+      "-0.0007"
+     ],
+     [
+      "Constant key",
+      "97.6345 ± 5.6367",
+      "28.1923 ± 5.7842",
+      "42.5344 ± 9.7870",
+      "[96.2435, 98.7391]",
+      "7.9963",
+      "-0.0010"
+     ],
+     [
+      "Random keystream",
+      "99.6112 ± 0.0300",
+      "33.4605 ± 0.1026",
+      "49.9997 ± 0.0814",
+      "[99.6049, 99.6177]",
+      "7.9962",
+      "0.0006"
+     ],
+     [
+      "Counter hash",
+      "97.2798 ± 5.8544",
+      "28.1272 ± 5.8501",
+      "42.5628 ± 9.9697",
+      "[95.6905, 98.6046]",
+      "7.9961",
+      "0.0002"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S9: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "43.0373 ± 27.0524",
+      "15.0655 ± 9.2832",
+      "13.6114 ± 10.9378",
+      "[37.1952, 48.8596]",
+      "7.9886",
+      "0.0014"
+     ],
+     [
+      "Hash frozen",
+      "43.0373 ± 27.0524",
+      "15.0655 ± 9.2832",
+      "13.6114 ± 10.9378",
+      "[37.1952, 48.8596]",
+      "7.9886",
+      "0.0014"
+     ],
+     [
+      "Hash removed",
+      "43.0373 ± 27.0524",
+      "15.0655 ± 9.2832",
+      "13.6114 ± 10.9378",
+      "[37.1952, 48.8596]",
+      "7.9886",
+      "0.0014"
+     ],
+     [
+      "Chaos replaced",
+      "43.9780 ± 26.1139",
+      "15.4719 ± 9.0126",
+      "14.1834 ± 11.4171",
+      "[38.3313, 50.2706]",
+      "7.9886",
+      "-0.0001"
+     ],
+     [
+      "Hash only",
+      "41.2585 ± 27.4604",
+      "14.5920 ± 9.5835",
+      "13.3535 ± 11.9760",
+      "[35.0043, 47.3119]",
+      "7.9886",
+      "0.0006"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "43.9780 ± 26.1139",
+      "15.4719 ± 9.0126",
+      "14.1834 ± 11.4171",
+      "[38.3313, 50.2706]",
+      "7.9886",
+      "-0.0001"
+     ],
+     [
+      "Constant key",
+      "47.4611 ± 26.1597",
+      "16.6980 ± 9.0002",
+      "14.8962 ± 10.9522",
+      "[40.8937, 54.2616]",
+      "7.9889",
+      "-0.0012"
+     ],
+     [
+      "Random keystream",
+      "99.6099 ± 0.0508",
+      "33.4604 ± 0.1793",
+      "50.0263 ± 0.1486",
+      "[99.5976, 99.6215]",
+      "7.9889",
+      "-0.0012"
+     ],
+     [
+      "Counter hash",
+      "43.6618 ± 26.9492",
+      "15.5455 ± 9.7381",
+      "13.3757 ± 10.4167",
+      "[37.7078, 49.8486]",
+      "7.9887",
+      "0.0015"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S10: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6000 ± 0.0525",
+      "33.4347 ± 0.1928",
+      "50.0017 ± 0.1330",
+      "[99.5877, 99.6120]",
+      "7.9889",
+      "-0.0003"
+     ],
+     [
+      "Hash frozen",
+      "76.8322 ± 14.0307",
+      "15.0808 ± 13.0119",
+      "18.2524 ± 9.2825",
+      "[73.0449, 80.1695]",
+      "7.9889",
+      "-0.0003"
+     ],
+     [
+      "Hash removed",
+      "77.0855 ± 11.5860",
+      "13.9965 ± 13.3543",
+      "17.8095 ± 8.6836",
+      "[74.3395, 80.1005]",
+      "7.9888",
+      "-0.0019"
+     ],
+     [
+      "Chaos replaced",
+      "99.6072 ± 0.0533",
+      "33.4697 ± 0.1899",
+      "50.0028 ± 0.1351",
+      "[99.5960, 99.6197]",
+      "7.9887",
+      "0.0017"
+     ],
+     [
+      "Hash only",
+      "99.6162 ± 0.0526",
+      "33.4844 ± 0.1954",
+      "50.0005 ± 0.1394",
+      "[99.6027, 99.6290]",
+      "7.9887",
+      "-0.0008"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "76.2954 ± 13.2051",
+      "13.8757 ± 13.3364",
+      "17.3094 ± 9.4767",
+      "[73.1899, 79.5332]",
+      "7.9887",
+      "0.0017"
+     ],
+     [
+      "Constant key",
+      "79.3961 ± 11.6235",
+      "17.0838 ± 13.0383",
+      "20.0302 ± 9.8731",
+      "[76.9113, 82.0131]",
+      "7.8147",
+      "0.0072"
+     ],
+     [
+      "Random keystream",
+      "99.6030 ± 0.0508",
+      "33.4686 ± 0.2084",
+      "49.9773 ± 0.1258",
+      "[99.5915, 99.6149]",
+      "7.9889",
+      "-0.0004"
+     ],
+     [
+      "Counter hash",
+      "76.5987 ± 13.6241",
+      "14.2465 ± 13.6008",
+      "17.1340 ± 8.8009",
+      "[73.1340, 79.5353]",
+      "7.9889",
+      "0.0013"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S11: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6094 ± 0.0461",
+      "33.5010 ± 0.1781",
+      "50.0396 ± 0.1300",
+      "[99.5993, 99.6209]",
+      "7.9887",
+      "0.0014"
+     ],
+     [
+      "Hash frozen",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9887",
+      "0.0014"
+     ],
+     [
+      "Hash removed",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9887",
+      "-0.0027"
+     ],
+     [
+      "Chaos replaced",
+      "99.6134 ± 0.0466",
+      "33.4719 ± 0.1996",
+      "49.9978 ± 0.1426",
+      "[99.6029, 99.6240]",
+      "7.9888",
+      "0.0006"
+     ],
+     [
+      "Hash only",
+      "99.6085 ± 0.0474",
+      "33.4879 ± 0.1983",
+      "50.0069 ± 0.1405",
+      "[99.5981, 99.6199]",
+      "7.9887",
+      "0.0009"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9888",
+      "0.0006"
+     ],
+     [
+      "Constant key",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9890",
+      "0.0004"
+     ],
+     [
+      "Random keystream",
+      "99.6189 ± 0.0499",
+      "33.4670 ± 0.1799",
+      "49.9856 ± 0.1456",
+      "[99.6066, 99.6304]",
+      "7.9887",
+      "-0.0003"
+     ],
+     [
+      "Counter hash",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9886",
+      "-0.0008"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S12: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "97.1958 ± 5.2361",
+      "32.7040 ± 3.8097",
+      "49.9775 ± 0.1648",
+      "[95.1828, 98.8199]",
+      "6.9409",
+      "-0.0000"
+     ],
+     [
+      "Hash frozen",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "6.9409",
+      "-0.0000"
+     ],
+     [
+      "Hash removed",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "6.9407",
+      "0.0005"
+     ],
+     [
+      "Chaos replaced",
+      "97.2140 ± 5.1729",
+      "32.7062 ± 3.8460",
+      "50.0284 ± 0.1606",
+      "[95.2215, 98.8046]",
+      "6.9409",
+      "0.0003"
+     ],
+     [
+      "Hash only",
+      "97.2024 ± 5.2335",
+      "32.7077 ± 3.8235",
+      "49.9951 ± 0.1448",
+      "[95.1707, 98.8017]",
+      "6.9407",
+      "0.0010"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "6.9409",
+      "0.0003"
+     ],
+     [
+      "Constant key",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "6.9409",
+      "0.0022"
+     ],
+     [
+      "Random keystream",
+      "97.2072 ± 5.1966",
+      "32.7142 ± 3.7954",
+      "49.9953 ± 0.1755",
+      "[95.2085, 98.7984]",
+      "6.9408",
+      "0.0001"
+     ],
+     [
+      "Counter hash",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "6.9411",
+      "0.0054"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S13: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "99.6112 ± 0.0464",
+      "33.4545 ± 0.2071",
+      "49.9975 ± 0.1413",
+      "[99.5997, 99.6224]",
+      "7.9885",
+      "0.0051"
+     ],
+     [
+      "Hash frozen",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9885",
+      "0.0051"
+     ],
+     [
+      "Hash removed",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9879",
+      "0.0089"
+     ],
+     [
+      "Chaos replaced",
+      "99.6087 ± 0.0473",
+      "33.4533 ± 0.1863",
+      "49.9897 ± 0.1487",
+      "[99.5984, 99.6187]",
+      "7.9888",
+      "0.0006"
+     ],
+     [
+      "Hash only",
+      "99.6133 ± 0.0457",
+      "33.4638 ± 0.1717",
+      "49.9858 ± 0.1645",
+      "[99.6026, 99.6247]",
+      "7.9889",
+      "0.0014"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9888",
+      "0.0006"
+     ],
+     [
+      "Constant key",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9886",
+      "0.0047"
+     ],
+     [
+      "Random keystream",
+      "99.6131 ± 0.0470",
+      "33.4338 ± 0.1831",
+      "49.9855 ± 0.1305",
+      "[99.6028, 99.6234]",
+      "7.9891",
+      "-0.0010"
+     ],
+     [
+      "Counter hash",
+      "0.0061 ± 0.0000",
+      "0.0008 ± 0.0010",
+      "0.0008 ± 0.0000",
+      "[0.0061, 0.0061]",
+      "7.9886",
+      "0.0001"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   },
+   {
+    "caption": "S14: ablation summary at 128 × 128 (mean ± SD over 120 tests; 95% hierarchical bootstrap interval of NPCR; entropy in bits).",
+    "header": [
+     "Configuration",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "NPCR 95% CI (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "Full",
+      "96.9078 ± 8.0987",
+      "30.0485 ± 8.0750",
+      "45.7142 ± 8.3259",
+      "[94.7920, 98.5983]",
+      "7.0741",
+      "0.3507"
+     ],
+     [
+      "Hash frozen",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0005 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.0741",
+      "0.3507"
+     ],
+     [
+      "Hash removed",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0004",
+      "0.0005 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.0622",
+      "0.3625"
+     ],
+     [
+      "Chaos replaced",
+      "99.6088 ± 0.0460",
+      "33.4419 ± 0.1660",
+      "49.9951 ± 0.1072",
+      "[99.5973, 99.6195]",
+      "7.9921",
+      "-0.0003"
+     ],
+     [
+      "Hash only",
+      "99.6071 ± 0.0443",
+      "33.4345 ± 0.1692",
+      "49.9848 ± 0.1301",
+      "[99.5948, 99.6189]",
+      "7.9925",
+      "0.0009"
+     ],
+     [
+      "Frozen, chaos replaced",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0003",
+      "0.0005 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.9921",
+      "-0.0003"
+     ],
+     [
+      "Constant key",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0004",
+      "0.0005 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "6.0270",
+      "0.7728"
+     ],
+     [
+      "Random keystream",
+      "99.6083 ± 0.0414",
+      "33.4745 ± 0.1759",
+      "50.0170 ± 0.1260",
+      "[99.5986, 99.6175]",
+      "7.9922",
+      "0.0006"
+     ],
+     [
+      "Counter hash",
+      "0.0020 ± 0.0000",
+      "0.0002 ± 0.0004",
+      "0.0005 ± 0.0001",
+      "[0.0020, 0.0020]",
+      "7.9924",
+      "-0.0012"
+     ]
+    ],
+    "widths": [
+     1700,
+     1500,
+     1500,
+     1500,
+     1500,
+     700,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S3. Pass rates against the Wu et al. criteria",
+  "intro": "Share of the 120 differential tests per scheme and configuration that reached the NPCR critical value and fell inside the UACI acceptance interval for 128 × 128 images at α = 0.05, and binomial probability of at least the observed number of failures when 5% are expected.",
+  "tables": [
+   {
+    "caption": "Pass rates against the Wu et al. criteria.",
+    "header": [
+     "ID",
+     "Configuration",
+     "NPCR pass (%)",
+     "UACI pass (%)",
+     "p (NPCR failures)",
+     "p (UACI failures)"
+    ],
+    "rows": [
+     [
+      "S1",
+      "Chaos replaced",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Constant key",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Counter hash",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Hash frozen",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Frozen, chaos replaced",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Full",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Hash removed",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Hash only",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "Random keystream",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S10",
+      "Chaos replaced",
+      "95.0",
+      "95.8",
+      "0.558",
+      "0.722"
+     ],
+     [
+      "S10",
+      "Constant key",
+      "0.0",
+      "10.0",
+      "7.52e-157",
+      "1.77e-125"
+     ],
+     [
+      "S10",
+      "Counter hash",
+      "2.5",
+      "13.3",
+      "1.45e-147",
+      "6.79e-117"
+     ],
+     [
+      "S10",
+      "Hash frozen",
+      "0.8",
+      "19.2",
+      "1.72e-153",
+      "5.28e-103"
+     ],
+     [
+      "S10",
+      "Frozen, chaos replaced",
+      "1.7",
+      "14.2",
+      "1.94e-150",
+      "7.9e-115"
+     ],
+     [
+      "S10",
+      "Full",
+      "91.7",
+      "93.3",
+      "0.0786",
+      "0.252"
+     ],
+     [
+      "S10",
+      "Hash removed",
+      "0.8",
+      "14.2",
+      "1.72e-153",
+      "7.9e-115"
+     ],
+     [
+      "S10",
+      "Hash only",
+      "95.0",
+      "95.0",
+      "0.558",
+      "0.558"
+     ],
+     [
+      "S10",
+      "Random keystream",
+      "93.3",
+      "91.7",
+      "0.252",
+      "0.0786"
+     ],
+     [
+      "S11",
+      "Chaos replaced",
+      "97.5",
+      "94.2",
+      "0.942",
+      "0.394"
+     ],
+     [
+      "S11",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S11",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S11",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S11",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S11",
+      "Full",
+      "95.8",
+      "95.8",
+      "0.722",
+      "0.722"
+     ],
+     [
+      "S11",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S11",
+      "Hash only",
+      "96.7",
+      "91.7",
+      "0.856",
+      "0.0786"
+     ],
+     [
+      "S11",
+      "Random keystream",
+      "95.8",
+      "95.0",
+      "0.722",
+      "0.558"
+     ],
+     [
+      "S12",
+      "Chaos replaced",
+      "29.2",
+      "13.3",
+      "1.01e-81",
+      "6.79e-117"
+     ],
+     [
+      "S12",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S12",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S12",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S12",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S12",
+      "Full",
+      "26.7",
+      "12.5",
+      "8.74e-87",
+      "5.44e-119"
+     ],
+     [
+      "S12",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S12",
+      "Hash only",
+      "25.8",
+      "11.7",
+      "1.65e-88",
+      "4.05e-121"
+     ],
+     [
+      "S12",
+      "Random keystream",
+      "26.7",
+      "11.7",
+      "8.74e-87",
+      "4.05e-121"
+     ],
+     [
+      "S13",
+      "Chaos replaced",
+      "96.7",
+      "94.2",
+      "0.856",
+      "0.394"
+     ],
+     [
+      "S13",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S13",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S13",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S13",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S13",
+      "Full",
+      "97.5",
+      "92.5",
+      "0.942",
+      "0.147"
+     ],
+     [
+      "S13",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S13",
+      "Hash only",
+      "94.2",
+      "96.7",
+      "0.394",
+      "0.856"
+     ],
+     [
+      "S13",
+      "Random keystream",
+      "98.3",
+      "92.5",
+      "0.984",
+      "0.147"
+     ],
+     [
+      "S14",
+      "Chaos replaced",
+      "95.8",
+      "95.8",
+      "0.722",
+      "0.722"
+     ],
+     [
+      "S14",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S14",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S14",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S14",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S14",
+      "Full",
+      "66.7",
+      "35.8",
+      "1.92e-22",
+      "5.73e-69"
+     ],
+     [
+      "S14",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S14",
+      "Hash only",
+      "95.0",
+      "95.8",
+      "0.558",
+      "0.722"
+     ],
+     [
+      "S14",
+      "Random keystream",
+      "97.5",
+      "95.8",
+      "0.942",
+      "0.722"
+     ],
+     [
+      "S2",
+      "Chaos replaced",
+      "93.3",
+      "90.8",
+      "0.252",
+      "0.0384"
+     ],
+     [
+      "S2",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S2",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S2",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S2",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S2",
+      "Full",
+      "93.3",
+      "95.0",
+      "0.252",
+      "0.558"
+     ],
+     [
+      "S2",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S2",
+      "Hash only",
+      "95.8",
+      "94.2",
+      "0.722",
+      "0.394"
+     ],
+     [
+      "S2",
+      "Random keystream",
+      "94.2",
+      "97.5",
+      "0.394",
+      "0.942"
+     ],
+     [
+      "S3",
+      "Chaos replaced",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S3",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S3",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S3",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S3",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S3",
+      "Full",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S3",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S3",
+      "Hash only",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S3",
+      "Random keystream",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S4",
+      "Chaos replaced",
+      "100.0",
+      "93.3",
+      "1",
+      "0.252"
+     ],
+     [
+      "S4",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S4",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S4",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S4",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S4",
+      "Full",
+      "100.0",
+      "15.0",
+      "1",
+      "8.59e-113"
+     ],
+     [
+      "S4",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S4",
+      "Hash only",
+      "100.0",
+      "93.3",
+      "1",
+      "0.252"
+     ],
+     [
+      "S4",
+      "Random keystream",
+      "100.0",
+      "95.8",
+      "1",
+      "0.722"
+     ],
+     [
+      "S5",
+      "Chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Full",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Hash only",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S5",
+      "Random keystream",
+      "99.2",
+      "100.0",
+      "0.998",
+      "1"
+     ],
+     [
+      "S6",
+      "Chaos replaced",
+      "95.0",
+      "93.3",
+      "0.558",
+      "0.252"
+     ],
+     [
+      "S6",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S6",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S6",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S6",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S6",
+      "Full",
+      "97.5",
+      "93.3",
+      "0.942",
+      "0.252"
+     ],
+     [
+      "S6",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S6",
+      "Hash only",
+      "94.2",
+      "92.5",
+      "0.394",
+      "0.147"
+     ],
+     [
+      "S6",
+      "Random keystream",
+      "91.7",
+      "95.8",
+      "0.0786",
+      "0.722"
+     ],
+     [
+      "S7",
+      "Chaos replaced",
+      "100.0",
+      "78.3",
+      "1",
+      "2.24e-10"
+     ],
+     [
+      "S7",
+      "Constant key",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S7",
+      "Counter hash",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S7",
+      "Hash frozen",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S7",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S7",
+      "Full",
+      "100.0",
+      "75.8",
+      "1",
+      "1.16e-12"
+     ],
+     [
+      "S7",
+      "Hash removed",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S7",
+      "Hash only",
+      "100.0",
+      "73.3",
+      "1",
+      "4.06e-15"
+     ],
+     [
+      "S7",
+      "Random keystream",
+      "99.2",
+      "75.0",
+      "0.998",
+      "1.84e-13"
+     ],
+     [
+      "S8",
+      "Chaos replaced",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S8",
+      "Constant key",
+      "72.5",
+      "47.5",
+      "5.67e-16",
+      "5.09e-49"
+     ],
+     [
+      "S8",
+      "Counter hash",
+      "71.7",
+      "45.0",
+      "7.58e-17",
+      "4.72e-53"
+     ],
+     [
+      "S8",
+      "Hash frozen",
+      "70.0",
+      "48.3",
+      "1.21e-18",
+      "1.05e-47"
+     ],
+     [
+      "S8",
+      "Frozen, chaos replaced",
+      "70.8",
+      "45.0",
+      "9.75e-18",
+      "4.72e-53"
+     ],
+     [
+      "S8",
+      "Full",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S8",
+      "Hash removed",
+      "69.2",
+      "55.0",
+      "1.43e-19",
+      "1.07e-37"
+     ],
+     [
+      "S8",
+      "Hash only",
+      "99.2",
+      "100.0",
+      "0.998",
+      "1"
+     ],
+     [
+      "S8",
+      "Random keystream",
+      "100.0",
+      "100.0",
+      "1",
+      "1"
+     ],
+     [
+      "S9",
+      "Chaos replaced",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Constant key",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Counter hash",
+      "0.0",
+      "1.7",
+      "7.52e-157",
+      "1.94e-150"
+     ],
+     [
+      "S9",
+      "Hash frozen",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Frozen, chaos replaced",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Full",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Hash removed",
+      "0.0",
+      "0.8",
+      "7.52e-157",
+      "1.72e-153"
+     ],
+     [
+      "S9",
+      "Hash only",
+      "0.0",
+      "0.0",
+      "7.52e-157",
+      "7.52e-157"
+     ],
+     [
+      "S9",
+      "Random keystream",
+      "93.3",
+      "97.5",
+      "0.252",
+      "0.942"
+     ]
+    ],
+    "widths": [
+     600,
+     2200,
+     1500,
+     1500,
+     1636,
+     1636
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S4. Statistical tests",
+  "intro": "Image-level paired sign-flip permutation tests (20,000 permutations) with Holm adjustment within each family, effect sizes, and the hash × chaos interaction contrast of Eq. (12) of the manuscript.",
+  "tables": [
+   {
+    "caption": "Full against hash-frozen configuration (difference in percentage points).",
+    "header": [
+     "ID",
+     "Metric",
+     "Mean difference",
+     "p",
+     "Holm p",
+     "Cohen dz",
+     "Cliff δ"
+    ],
+    "rows": [
+     [
+      "S1",
+      "NPCR",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ],
+     [
+      "S1",
+      "UACI",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ],
+     [
+      "S10",
+      "NPCR",
+      "22.7678",
+      "5e-05",
+      "0.0014",
+      "2.70",
+      "1.000"
+     ],
+     [
+      "S10",
+      "UACI",
+      "18.3540",
+      "5e-05",
+      "0.0014",
+      "2.71",
+      "1.000"
+     ],
+     [
+      "S11",
+      "NPCR",
+      "99.6033",
+      "5e-05",
+      "0.0014",
+      "4594.00",
+      "1.000"
+     ],
+     [
+      "S11",
+      "UACI",
+      "33.5002",
+      "5e-05",
+      "0.0014",
+      "365.31",
+      "1.000"
+     ],
+     [
+      "S12",
+      "NPCR",
+      "97.1897",
+      "5e-05",
+      "0.0014",
+      "18.33",
+      "1.000"
+     ],
+     [
+      "S12",
+      "UACI",
+      "32.7031",
+      "5e-05",
+      "0.0014",
+      "8.48",
+      "1.000"
+     ],
+     [
+      "S13",
+      "NPCR",
+      "99.6051",
+      "5e-05",
+      "0.0014",
+      "3715.61",
+      "1.000"
+     ],
+     [
+      "S13",
+      "UACI",
+      "33.4537",
+      "5e-05",
+      "0.0014",
+      "258.95",
+      "1.000"
+     ],
+     [
+      "S14",
+      "NPCR",
+      "96.9057",
+      "5e-05",
+      "0.0014",
+      "21.41",
+      "1.000"
+     ],
+     [
+      "S14",
+      "UACI",
+      "30.0483",
+      "5e-05",
+      "0.0014",
+      "5.93",
+      "1.000"
+     ],
+     [
+      "S2",
+      "NPCR",
+      "99.1686",
+      "5e-05",
+      "0.0014",
+      "770.41",
+      "1.000"
+     ],
+     [
+      "S2",
+      "UACI",
+      "33.2785",
+      "5e-05",
+      "0.0014",
+      "355.58",
+      "1.000"
+     ],
+     [
+      "S3",
+      "NPCR",
+      "99.6043",
+      "5e-05",
+      "0.0014",
+      "11786.11",
+      "1.000"
+     ],
+     [
+      "S3",
+      "UACI",
+      "33.4625",
+      "5e-05",
+      "0.0014",
+      "599.39",
+      "1.000"
+     ],
+     [
+      "S4",
+      "NPCR",
+      "99.7807",
+      "5e-05",
+      "0.0014",
+      "15943.18",
+      "1.000"
+     ],
+     [
+      "S4",
+      "UACI",
+      "32.9560",
+      "5e-05",
+      "0.0014",
+      "25.22",
+      "1.000"
+     ],
+     [
+      "S5",
+      "NPCR",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ],
+     [
+      "S5",
+      "UACI",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ],
+     [
+      "S6",
+      "NPCR",
+      "99.5997",
+      "5e-05",
+      "0.0014",
+      "4554.44",
+      "1.000"
+     ],
+     [
+      "S6",
+      "UACI",
+      "33.5031",
+      "5e-05",
+      "0.0014",
+      "321.39",
+      "1.000"
+     ],
+     [
+      "S7",
+      "NPCR",
+      "99.6094",
+      "5e-05",
+      "0.0014",
+      "7168.25",
+      "1.000"
+     ],
+     [
+      "S7",
+      "UACI",
+      "33.5000",
+      "5e-05",
+      "0.0014",
+      "132.60",
+      "1.000"
+     ],
+     [
+      "S8",
+      "NPCR",
+      "2.2487",
+      "0.00015",
+      "0.0014",
+      "0.71",
+      "0.467"
+     ],
+     [
+      "S8",
+      "UACI",
+      "5.2334",
+      "5e-05",
+      "0.0014",
+      "1.69",
+      "0.909"
+     ],
+     [
+      "S9",
+      "NPCR",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ],
+     [
+      "S9",
+      "UACI",
+      "0.0000",
+      "1",
+      "1",
+      "0.00",
+      "0.000"
+     ]
+    ],
+    "widths": [
+     600,
+     900,
+     1700,
+     1300,
+     1300,
+     1600,
+     1672
+    ]
+   },
+   {
+    "caption": "Hash × chaos interaction contrast (percentage points).",
+    "header": [
+     "ID",
+     "Metric",
+     "Interaction",
+     "Chaos effect, full",
+     "Chaos effect, frozen",
+     "p",
+     "Holm p"
+    ],
+    "rows": [
+     [
+      "S1",
+      "NPCR",
+      "0.0000",
+      "0.0014",
+      "0.0014",
+      "1",
+      "1"
+     ],
+     [
+      "S1",
+      "UACI",
+      "0.0000",
+      "0.0082",
+      "0.0082",
+      "1",
+      "1"
+     ],
+     [
+      "S10",
+      "NPCR",
+      "-0.5440",
+      "-0.0073",
+      "0.5368",
+      "0.8",
+      "1"
+     ],
+     [
+      "S10",
+      "UACI",
+      "-1.2400",
+      "-0.0349",
+      "1.2050",
+      "0.12",
+      "1"
+     ],
+     [
+      "S11",
+      "NPCR",
+      "-0.0040",
+      "-0.0040",
+      "0.0000",
+      "0.43",
+      "1"
+     ],
+     [
+      "S11",
+      "UACI",
+      "0.0290",
+      "0.0290",
+      "0.0000",
+      "0.25",
+      "1"
+     ],
+     [
+      "S12",
+      "NPCR",
+      "-0.0182",
+      "-0.0182",
+      "0.0000",
+      "0.25",
+      "1"
+     ],
+     [
+      "S12",
+      "UACI",
+      "-0.0022",
+      "-0.0022",
+      "0.0000",
+      "0.93",
+      "1"
+     ],
+     [
+      "S13",
+      "NPCR",
+      "0.0025",
+      "0.0025",
+      "0.0000",
+      "0.71",
+      "1"
+     ],
+     [
+      "S13",
+      "UACI",
+      "0.0013",
+      "0.0013",
+      "0.0000",
+      "0.96",
+      "1"
+     ],
+     [
+      "S14",
+      "NPCR",
+      "-2.7011",
+      "-2.7011",
+      "0.0000",
+      "5e-05",
+      "0.0014"
+     ],
+     [
+      "S14",
+      "UACI",
+      "-3.3935",
+      "-3.3935",
+      "0.0000",
+      "0.0006",
+      "0.016"
+     ],
+     [
+      "S2",
+      "NPCR",
+      "-0.0446",
+      "-0.0136",
+      "0.0310",
+      "0.17",
+      "1"
+     ],
+     [
+      "S2",
+      "UACI",
+      "-0.0042",
+      "0.0084",
+      "0.0126",
+      "0.88",
+      "1"
+     ],
+     [
+      "S3",
+      "NPCR",
+      "0.0035",
+      "0.0036",
+      "0.0001",
+      "0.27",
+      "1"
+     ],
+     [
+      "S3",
+      "UACI",
+      "-0.0081",
+      "-0.0080",
+      "0.0001",
+      "0.57",
+      "1"
+     ],
+     [
+      "S4",
+      "NPCR",
+      "-0.0013",
+      "-0.0013",
+      "0.0000",
+      "0.46",
+      "1"
+     ],
+     [
+      "S4",
+      "UACI",
+      "-0.4161",
+      "-0.4161",
+      "0.0000",
+      "0.088",
+      "1"
+     ],
+     [
+      "S5",
+      "NPCR",
+      "0.0000",
+      "0.0000",
+      "0.0000",
+      "1",
+      "1"
+     ],
+     [
+      "S5",
+      "UACI",
+      "0.0000",
+      "0.0000",
+      "0.0000",
+      "1",
+      "1"
+     ],
+     [
+      "S6",
+      "NPCR",
+      "-0.0005",
+      "0.0002",
+      "0.0007",
+      "0.93",
+      "1"
+     ],
+     [
+      "S6",
+      "UACI",
+      "-0.0106",
+      "-0.0106",
+      "-0.0001",
+      "0.73",
+      "1"
+     ],
+     [
+      "S7",
+      "NPCR",
+      "0.0054",
+      "0.0054",
+      "0.0000",
+      "0.18",
+      "1"
+     ],
+     [
+      "S7",
+      "UACI",
+      "-0.0121",
+      "-0.0120",
+      "0.0000",
+      "0.43",
+      "1"
+     ],
+     [
+      "S8",
+      "NPCR",
+      "-0.2839",
+      "-0.0009",
+      "0.2830",
+      "0.72",
+      "1"
+     ],
+     [
+      "S8",
+      "UACI",
+      "-0.1300",
+      "-0.0041",
+      "0.1259",
+      "0.86",
+      "1"
+     ],
+     [
+      "S9",
+      "NPCR",
+      "0.0000",
+      "-0.9407",
+      "-0.9407",
+      "1",
+      "1"
+     ],
+     [
+      "S9",
+      "UACI",
+      "0.0000",
+      "-0.4064",
+      "-0.4064",
+      "1",
+      "1"
+     ]
+    ],
+    "widths": [
+     600,
+     900,
+     1500,
+     1700,
+     1700,
+     1300,
+     1372
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S5. Perturbation seeds and key sensitivity",
+  "intro": "Variability of mean NPCR across five seeds of 20 perturbations, and NPCR between ciphertexts obtained with keys that differ in one bit within the key bytes read by each key schedule (30 keys).",
+  "tables": [
+   {
+    "caption": "NPCR (%) of seed means.",
+    "header": [
+     "ID",
+     "Configuration",
+     "Mean",
+     "SD",
+     "Minimum",
+     "Maximum"
+    ],
+    "rows": [
+     [
+      "S1",
+      "Hash frozen",
+      "99.6069",
+      "0.0073",
+      "99.6012",
+      "99.6160"
+     ],
+     [
+      "S1",
+      "Full",
+      "99.6069",
+      "0.0073",
+      "99.6012",
+      "99.6160"
+     ],
+     [
+      "S10",
+      "Hash frozen",
+      "76.9356",
+      "4.0931",
+      "70.9616",
+      "81.4484"
+     ],
+     [
+      "S10",
+      "Full",
+      "99.6022",
+      "0.0076",
+      "99.5905",
+      "99.6082"
+     ],
+     [
+      "S11",
+      "Hash frozen",
+      "0.0061",
+      "0.0000",
+      "0.0061",
+      "0.0061"
+     ],
+     [
+      "S11",
+      "Full",
+      "99.6168",
+      "0.0087",
+      "99.6048",
+      "99.6292"
+     ],
+     [
+      "S12",
+      "Hash frozen",
+      "0.0061",
+      "0.0000",
+      "0.0061",
+      "0.0061"
+     ],
+     [
+      "S12",
+      "Full",
+      "99.4853",
+      "0.0169",
+      "99.4662",
+      "99.5111"
+     ],
+     [
+      "S13",
+      "Hash frozen",
+      "0.0061",
+      "0.0000",
+      "0.0061",
+      "0.0061"
+     ],
+     [
+      "S13",
+      "Full",
+      "99.6171",
+      "0.0152",
+      "99.6045",
+      "99.6426"
+     ],
+     [
+      "S14",
+      "Hash frozen",
+      "0.0020",
+      "0.0000",
+      "0.0020",
+      "0.0020"
+     ],
+     [
+      "S14",
+      "Full",
+      "97.1292",
+      "0.4879",
+      "96.5325",
+      "97.6803"
+     ],
+     [
+      "S2",
+      "Hash frozen",
+      "0.3806",
+      "0.0764",
+      "0.3012",
+      "0.4715"
+     ],
+     [
+      "S2",
+      "Full",
+      "99.6132",
+      "0.0164",
+      "99.5953",
+      "99.6295"
+     ],
+     [
+      "S3",
+      "Hash frozen",
+      "0.0050",
+      "0.0003",
+      "0.0048",
+      "0.0054"
+     ],
+     [
+      "S3",
+      "Full",
+      "99.6131",
+      "0.0057",
+      "99.6058",
+      "99.6200"
+     ],
+     [
+      "S4",
+      "Hash frozen",
+      "0.1953",
+      "0.0000",
+      "0.1953",
+      "0.1953"
+     ],
+     [
+      "S4",
+      "Full",
+      "99.9757",
+      "0.0036",
+      "99.9707",
+      "99.9799"
+     ],
+     [
+      "S5",
+      "Hash frozen",
+      "0.0020",
+      "0.0000",
+      "0.0020",
+      "0.0020"
+     ],
+     [
+      "S5",
+      "Full",
+      "0.0020",
+      "0.0000",
+      "0.0020",
+      "0.0020"
+     ],
+     [
+      "S6",
+      "Hash frozen",
+      "0.0092",
+      "0.0013",
+      "0.0079",
+      "0.0110"
+     ],
+     [
+      "S6",
+      "Full",
+      "99.6086",
+      "0.0144",
+      "99.5850",
+      "99.6219"
+     ],
+     [
+      "S7",
+      "Hash frozen",
+      "0.0020",
+      "0.0000",
+      "0.0020",
+      "0.0020"
+     ],
+     [
+      "S7",
+      "Full",
+      "99.6088",
+      "0.0031",
+      "99.6045",
+      "99.6129"
+     ],
+     [
+      "S8",
+      "Hash frozen",
+      "97.3978",
+      "1.5406",
+      "94.8129",
+      "98.5014"
+     ],
+     [
+      "S8",
+      "Full",
+      "99.6106",
+      "0.0085",
+      "99.6024",
+      "99.6234"
+     ],
+     [
+      "S9",
+      "Hash frozen",
+      "44.8553",
+      "7.7417",
+      "32.2992",
+      "52.0502"
+     ],
+     [
+      "S9",
+      "Full",
+      "44.8553",
+      "7.7417",
+      "32.2992",
+      "52.0502"
+     ]
+    ],
+    "widths": [
+     700,
+     2000,
+     1600,
+     1600,
+     1586,
+     1586
+    ]
+   },
+   {
+    "caption": "Key sensitivity, NPCR (%).",
+    "header": [
+     "ID",
+     "Mean",
+     "SD",
+     "Median",
+     "Minimum",
+     "Maximum",
+     "95% CI"
+    ],
+    "rows": [
+     [
+      "S1",
+      "99.6145",
+      "0.0198",
+      "99.6134",
+      "99.5728",
+      "99.6602",
+      "[99.6080, 99.6219]"
+     ],
+     [
+      "S10",
+      "99.6128",
+      "0.0452",
+      "99.6216",
+      "99.5239",
+      "99.6887",
+      "[99.5965, 99.6281]"
+     ],
+     [
+      "S11",
+      "98.2011",
+      "1.4384",
+      "98.7671",
+      "94.9219",
+      "99.6460",
+      "[97.6485, 98.6977]"
+     ],
+     [
+      "S12",
+      "99.5013",
+      "0.0483",
+      "99.4965",
+      "99.3774",
+      "99.5972",
+      "[99.4840, 99.5178]"
+     ],
+     [
+      "S13",
+      "99.5978",
+      "0.0538",
+      "99.6033",
+      "99.5117",
+      "99.7131",
+      "[99.5795, 99.6159]"
+     ],
+     [
+      "S14",
+      "88.5868",
+      "30.1288",
+      "99.5962",
+      "0.0916",
+      "99.7131",
+      "[75.7088, 98.4617]"
+     ],
+     [
+      "S2",
+      "99.6051",
+      "0.0515",
+      "99.6002",
+      "99.4995",
+      "99.7070",
+      "[99.5860, 99.6242]"
+     ],
+     [
+      "S3",
+      "99.6103",
+      "0.0297",
+      "99.6084",
+      "99.5524",
+      "99.6704",
+      "[99.5997, 99.6210]"
+     ],
+     [
+      "S4",
+      "99.9776",
+      "0.0134",
+      "99.9756",
+      "99.9451",
+      "100.0000",
+      "[99.9725, 99.9825]"
+     ],
+     [
+      "S5",
+      "99.6122",
+      "0.0207",
+      "99.6124",
+      "99.5524",
+      "99.6602",
+      "[99.6049, 99.6191]"
+     ],
+     [
+      "S7",
+      "99.6029",
+      "0.0288",
+      "99.6043",
+      "99.5544",
+      "99.6602",
+      "[99.5927, 99.6128]"
+     ],
+     [
+      "S8",
+      "99.6135",
+      "0.0247",
+      "99.6114",
+      "99.5524",
+      "99.6745",
+      "[99.6041, 99.6218]"
+     ],
+     [
+      "S9",
+      "99.6269",
+      "0.0410",
+      "99.6338",
+      "99.5056",
+      "99.6887",
+      "[99.6130, 99.6403]"
+     ],
+     [
+      "S6",
+      "No user key in the published key schedule",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "widths": [
+     600,
+     1200,
+     1100,
+     1200,
+     1200,
+     1200,
+     2572
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S6. Size sweep",
+  "intro": "Bytes changed by a one-bit plaintext change with the hash frozen (3 images × 5 perturbations per size); IDImax and IDImin are the largest and smallest changed fractions; β is the diffusion exponent.",
+  "tables": [
+   {
+    "caption": "Hash-frozen size sweep.",
+    "header": [
+     "ID",
+     "Side",
+     "Bytes",
+     "Changed (mean)",
+     "Changed (min)",
+     "Changed (max)",
+     "Changed fraction (%)",
+     "Encryption time (s)",
+     "β"
+    ],
+    "rows": [
+     [
+      "S1",
+      "64",
+      "12,288",
+      "12237.7",
+      "12227",
+      "12247",
+      "99.59093",
+      "0.081",
+      "1.00"
+     ],
+     [
+      "S1",
+      "128",
+      "49,152",
+      "48960.1",
+      "48934",
+      "48984",
+      "99.60951",
+      "0.129",
+      "1.00"
+     ],
+     [
+      "S1",
+      "256",
+      "196,608",
+      "195842.5",
+      "195801",
+      "195938",
+      "99.61063",
+      "0.324",
+      "1.00"
+     ],
+     [
+      "S10",
+      "64",
+      "4,096",
+      "3022.7",
+      "40",
+      "3851",
+      "73.79557",
+      "0.005",
+      "1.02"
+     ],
+     [
+      "S10",
+      "128",
+      "16,384",
+      "12293.9",
+      "10923",
+      "16209",
+      "75.03581",
+      "0.019",
+      "1.02"
+     ],
+     [
+      "S10",
+      "256",
+      "65,536",
+      "50073.9",
+      "43691",
+      "64656",
+      "76.40666",
+      "0.083",
+      "1.02"
+     ],
+     [
+      "S10",
+      "512",
+      "262,144",
+      "210555.3",
+      "174763",
+      "247052",
+      "80.32046",
+      "0.414",
+      "1.02"
+     ],
+     [
+      "S10",
+      "1024",
+      "1,048,576",
+      "851481.6",
+      "699051",
+      "1044356",
+      "81.20361",
+      "1.833",
+      "1.02"
+     ],
+     [
+      "S11",
+      "64",
+      "4,096",
+      "1.0",
+      "1",
+      "1",
+      "0.02441",
+      "0.001",
+      "0.00"
+     ],
+     [
+      "S11",
+      "128",
+      "16,384",
+      "1.0",
+      "1",
+      "1",
+      "0.00610",
+      "0.003",
+      "0.00"
+     ],
+     [
+      "S11",
+      "256",
+      "65,536",
+      "1.0",
+      "1",
+      "1",
+      "0.00153",
+      "0.011",
+      "0.00"
+     ],
+     [
+      "S11",
+      "512",
+      "262,144",
+      "1.0",
+      "1",
+      "1",
+      "0.00038",
+      "0.064",
+      "0.00"
+     ],
+     [
+      "S11",
+      "1024",
+      "1,048,576",
+      "1.0",
+      "1",
+      "1",
+      "0.00010",
+      "0.199",
+      "0.00"
+     ],
+     [
+      "S12",
+      "64",
+      "4,096",
+      "1.0",
+      "1",
+      "1",
+      "0.02441",
+      "0.003",
+      "0.00"
+     ],
+     [
+      "S12",
+      "128",
+      "16,384",
+      "1.0",
+      "1",
+      "1",
+      "0.00610",
+      "0.014",
+      "0.00"
+     ],
+     [
+      "S12",
+      "256",
+      "65,536",
+      "1.0",
+      "1",
+      "1",
+      "0.00153",
+      "0.068",
+      "0.00"
+     ],
+     [
+      "S12",
+      "512",
+      "262,144",
+      "1.0",
+      "1",
+      "1",
+      "0.00038",
+      "0.309",
+      "0.00"
+     ],
+     [
+      "S12",
+      "1024",
+      "1,048,576",
+      "1.0",
+      "1",
+      "1",
+      "0.00010",
+      "1.149",
+      "0.00"
+     ],
+     [
+      "S13",
+      "64",
+      "4,096",
+      "1.0",
+      "1",
+      "1",
+      "0.02441",
+      "0.002",
+      "0.00"
+     ],
+     [
+      "S13",
+      "128",
+      "16,384",
+      "1.0",
+      "1",
+      "1",
+      "0.00610",
+      "0.006",
+      "0.00"
+     ],
+     [
+      "S13",
+      "256",
+      "65,536",
+      "1.0",
+      "1",
+      "1",
+      "0.00153",
+      "0.022",
+      "0.00"
+     ],
+     [
+      "S13",
+      "512",
+      "262,144",
+      "1.0",
+      "1",
+      "1",
+      "0.00038",
+      "0.104",
+      "0.00"
+     ],
+     [
+      "S13",
+      "1024",
+      "1,048,576",
+      "1.0",
+      "1",
+      "1",
+      "0.00010",
+      "0.435",
+      "0.00"
+     ],
+     [
+      "S14",
+      "64",
+      "12,288",
+      "1.0",
+      "1",
+      "1",
+      "0.00814",
+      "0.002",
+      "0.00"
+     ],
+     [
+      "S14",
+      "128",
+      "49,152",
+      "1.0",
+      "1",
+      "1",
+      "0.00203",
+      "0.008",
+      "0.00"
+     ],
+     [
+      "S14",
+      "256",
+      "196,608",
+      "1.0",
+      "1",
+      "1",
+      "0.00051",
+      "0.033",
+      "0.00"
+     ],
+     [
+      "S14",
+      "512",
+      "786,432",
+      "1.0",
+      "1",
+      "1",
+      "0.00013",
+      "0.145",
+      "0.00"
+     ],
+     [
+      "S14",
+      "1024",
+      "3,145,728",
+      "1.0",
+      "1",
+      "1",
+      "0.00003",
+      "0.619",
+      "0.00"
+     ],
+     [
+      "S2",
+      "64",
+      "4,096",
+      "27.3",
+      "4",
+      "62",
+      "0.66569",
+      "0.019",
+      "0.54"
+     ],
+     [
+      "S2",
+      "128",
+      "16,384",
+      "40.1",
+      "4",
+      "72",
+      "0.24455",
+      "0.041",
+      "0.54"
+     ],
+     [
+      "S2",
+      "256",
+      "65,536",
+      "124.7",
+      "42",
+      "246",
+      "0.19023",
+      "0.114",
+      "0.54"
+     ],
+     [
+      "S2",
+      "512",
+      "262,144",
+      "239.3",
+      "57",
+      "465",
+      "0.09127",
+      "0.339",
+      "0.54"
+     ],
+     [
+      "S2",
+      "1024",
+      "1,048,576",
+      "455.1",
+      "10",
+      "881",
+      "0.04340",
+      "1.949",
+      "0.54"
+     ],
+     [
+      "S3",
+      "64",
+      "12,288",
+      "2.8",
+      "2",
+      "3",
+      "0.02279",
+      "0.029",
+      "-0.02"
+     ],
+     [
+      "S3",
+      "128",
+      "49,152",
+      "2.4",
+      "2",
+      "3",
+      "0.00488",
+      "0.097",
+      "-0.02"
+     ],
+     [
+      "S3",
+      "256",
+      "196,608",
+      "2.3",
+      "2",
+      "3",
+      "0.00115",
+      "0.407",
+      "-0.02"
+     ],
+     [
+      "S3",
+      "512",
+      "786,432",
+      "2.5",
+      "2",
+      "3",
+      "0.00031",
+      "1.670",
+      "-0.02"
+     ],
+     [
+      "S3",
+      "1024",
+      "3,145,728",
+      "2.4",
+      "1",
+      "3",
+      "0.00008",
+      "7.159",
+      "-0.02"
+     ],
+     [
+      "S4",
+      "64",
+      "4,096",
+      "32.0",
+      "32",
+      "32",
+      "0.78125",
+      "0.002",
+      "-0.00"
+     ],
+     [
+      "S4",
+      "128",
+      "16,384",
+      "32.0",
+      "32",
+      "32",
+      "0.19531",
+      "0.007",
+      "-0.00"
+     ],
+     [
+      "S4",
+      "256",
+      "65,536",
+      "32.0",
+      "32",
+      "32",
+      "0.04883",
+      "0.027",
+      "-0.00"
+     ],
+     [
+      "S4",
+      "512",
+      "262,144",
+      "32.0",
+      "32",
+      "32",
+      "0.01221",
+      "0.113",
+      "-0.00"
+     ],
+     [
+      "S4",
+      "1024",
+      "1,048,576",
+      "32.0",
+      "32",
+      "32",
+      "0.00305",
+      "0.630",
+      "-0.00"
+     ],
+     [
+      "S5",
+      "64",
+      "12,288",
+      "1.0",
+      "1",
+      "1",
+      "0.00814",
+      "0.058",
+      "0.00"
+     ],
+     [
+      "S5",
+      "128",
+      "49,152",
+      "1.0",
+      "1",
+      "1",
+      "0.00203",
+      "0.043",
+      "0.00"
+     ],
+     [
+      "S5",
+      "256",
+      "196,608",
+      "1.0",
+      "1",
+      "1",
+      "0.00051",
+      "0.093",
+      "0.00"
+     ],
+     [
+      "S5",
+      "512",
+      "786,432",
+      "1.0",
+      "1",
+      "1",
+      "0.00013",
+      "0.462",
+      "0.00"
+     ],
+     [
+      "S5",
+      "1024",
+      "3,145,728",
+      "1.0",
+      "1",
+      "1",
+      "0.00003",
+      "1.745",
+      "0.00"
+     ],
+     [
+      "S6",
+      "64",
+      "4,096",
+      "0.9",
+      "0",
+      "4",
+      "0.02279",
+      "0.042",
+      "-0.06"
+     ],
+     [
+      "S6",
+      "128",
+      "16,384",
+      "1.5",
+      "0",
+      "5",
+      "0.00895",
+      "0.157",
+      "-0.06"
+     ],
+     [
+      "S6",
+      "256",
+      "65,536",
+      "0.8",
+      "0",
+      "4",
+      "0.00122",
+      "0.615",
+      "-0.06"
+     ],
+     [
+      "S7",
+      "64",
+      "12,288",
+      "1.0",
+      "1",
+      "1",
+      "0.00814",
+      "0.004",
+      "0.00"
+     ],
+     [
+      "S7",
+      "128",
+      "49,152",
+      "1.0",
+      "1",
+      "1",
+      "0.00203",
+      "0.022",
+      "0.00"
+     ],
+     [
+      "S7",
+      "256",
+      "196,608",
+      "1.0",
+      "1",
+      "1",
+      "0.00051",
+      "0.111",
+      "0.00"
+     ],
+     [
+      "S7",
+      "512",
+      "786,432",
+      "1.0",
+      "1",
+      "1",
+      "0.00013",
+      "0.531",
+      "0.00"
+     ],
+     [
+      "S7",
+      "1024",
+      "3,145,728",
+      "1.0",
+      "1",
+      "1",
+      "0.00003",
+      "2.458",
+      "0.00"
+     ],
+     [
+      "S8",
+      "64",
+      "12,288",
+      "11558.4",
+      "9469",
+      "12288",
+      "94.06250",
+      "0.008",
+      "1.00"
+     ],
+     [
+      "S8",
+      "128",
+      "49,152",
+      "48241.0",
+      "45434",
+      "49152",
+      "98.14657",
+      "0.042",
+      "1.00"
+     ],
+     [
+      "S8",
+      "256",
+      "196,608",
+      "183761.3",
+      "150083",
+      "196608",
+      "93.46585",
+      "0.152",
+      "1.00"
+     ],
+     [
+      "S8",
+      "512",
+      "786,432",
+      "747065.9",
+      "629510",
+      "786432",
+      "94.99435",
+      "0.799",
+      "1.00"
+     ],
+     [
+      "S8",
+      "1024",
+      "3,145,728",
+      "3029057.1",
+      "2512807",
+      "3145728",
+      "96.29113",
+      "3.691",
+      "1.00"
+     ],
+     [
+      "S9",
+      "64",
+      "4,096",
+      "1862.4",
+      "352",
+      "3527",
+      "45.46875",
+      "0.002",
+      "1.07"
+     ],
+     [
+      "S9",
+      "128",
+      "16,384",
+      "5315.4",
+      "252",
+      "13233",
+      "32.44263",
+      "0.003",
+      "1.07"
+     ],
+     [
+      "S9",
+      "256",
+      "65,536",
+      "34272.9",
+      "674",
+      "64084",
+      "52.29624",
+      "0.015",
+      "1.07"
+     ],
+     [
+      "S9",
+      "512",
+      "262,144",
+      "129113.7",
+      "19252",
+      "218536",
+      "49.25296",
+      "0.079",
+      "1.07"
+     ],
+     [
+      "S9",
+      "1024",
+      "1,048,576",
+      "608839.3",
+      "83484",
+      "1039141",
+      "58.06344",
+      "0.232",
+      "1.07"
+     ]
+    ],
+    "widths": [
+     500,
+     700,
+     1300,
+     1100,
+     1000,
+     1000,
+     1400,
+     1200,
+     872
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S7. Differential dependency graph metrics",
+  "intro": "All metrics of the functional and envelope DDGs (16 × 16 images, byte units, bits 0 and 7; envelope over three base images for the frozen configuration, one for the full configuration).",
+  "tables": [
+   {
+    "caption": "DDG metrics.",
+    "header": [
+     "ID",
+     "Config.",
+     "Graph",
+     "Edges",
+     "Density",
+     "Mean out-degree",
+     "Max out-degree",
+     "Max in-degree",
+     "Weak comp.",
+     "Strong comp.",
+     "Largest SCC",
+     "Diam.",
+     "ASPL",
+     "ρ/n",
+     "Out-degree entropy",
+     "Closure depth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "Full",
+      "functional",
+      "589814",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S1",
+      "Full",
+      "envelope",
+      "589814",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S1",
+      "Hash frozen",
+      "functional",
+      "589814",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S1",
+      "Hash frozen",
+      "envelope",
+      "589824",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "1",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "1"
+     ],
+     [
+      "S2",
+      "Full",
+      "functional",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S2",
+      "Full",
+      "envelope",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S2",
+      "Hash frozen",
+      "functional",
+      "4342",
+      "0.0663",
+      "17.0",
+      "32",
+      "39",
+      "1",
+      "3",
+      "254",
+      "5",
+      "2.42",
+      "0.0641",
+      "7.79",
+      "5"
+     ],
+     [
+      "S2",
+      "Hash frozen",
+      "envelope",
+      "11563",
+      "0.1764",
+      "45.2",
+      "76",
+      "90",
+      "1",
+      "1",
+      "256",
+      "3",
+      "1.86",
+      "0.1779",
+      "7.94",
+      "3"
+     ],
+     [
+      "S3",
+      "Full",
+      "functional",
+      "589816",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S3",
+      "Full",
+      "envelope",
+      "589816",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S3",
+      "Hash frozen",
+      "functional",
+      "3722",
+      "0.0063",
+      "4.8",
+      "6",
+      "12",
+      "1",
+      "49",
+      "720",
+      "7",
+      "4.40",
+      "0.0063",
+      "9.56",
+      "7"
+     ],
+     [
+      "S3",
+      "Hash frozen",
+      "envelope",
+      "10304",
+      "0.0175",
+      "13.4",
+      "18",
+      "23",
+      "1",
+      "1",
+      "768",
+      "6",
+      "3.51",
+      "0.0177",
+      "9.56",
+      "6"
+     ],
+     [
+      "S4",
+      "Full",
+      "functional",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S4",
+      "Full",
+      "envelope",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S4",
+      "Hash frozen",
+      "functional",
+      "7200",
+      "0.1099",
+      "28.1",
+      "32",
+      "32",
+      "35",
+      "35",
+      "96",
+      "5",
+      "2.68",
+      "0.1250",
+      "7.84",
+      "5"
+     ],
+     [
+      "S4",
+      "Hash frozen",
+      "envelope",
+      "13312",
+      "0.2031",
+      "52.0",
+      "64",
+      "64",
+      "1",
+      "1",
+      "256",
+      "5",
+      "2.62",
+      "0.2060",
+      "7.97",
+      "5"
+     ],
+     [
+      "S5",
+      "Full",
+      "functional",
+      "768",
+      "0.0013",
+      "1.0",
+      "1",
+      "1",
+      "8",
+      "8",
+      "235",
+      "234",
+      "117.50",
+      "0.0013",
+      "9.58",
+      "64"
+     ],
+     [
+      "S5",
+      "Full",
+      "envelope",
+      "768",
+      "0.0013",
+      "1.0",
+      "1",
+      "1",
+      "8",
+      "8",
+      "235",
+      "234",
+      "117.50",
+      "0.0013",
+      "9.58",
+      "64"
+     ],
+     [
+      "S5",
+      "Hash frozen",
+      "functional",
+      "768",
+      "0.0013",
+      "1.0",
+      "1",
+      "1",
+      "8",
+      "8",
+      "235",
+      "234",
+      "117.50",
+      "0.0013",
+      "9.58",
+      "64"
+     ],
+     [
+      "S5",
+      "Hash frozen",
+      "envelope",
+      "768",
+      "0.0013",
+      "1.0",
+      "1",
+      "1",
+      "8",
+      "8",
+      "235",
+      "234",
+      "117.50",
+      "0.0013",
+      "9.58",
+      "64"
+     ],
+     [
+      "S6",
+      "Full",
+      "functional",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S6",
+      "Full",
+      "envelope",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S6",
+      "Hash frozen",
+      "functional",
+      "439",
+      "0.0067",
+      "1.7",
+      "7",
+      "6",
+      "21",
+      "171",
+      "86",
+      "19",
+      "7.59",
+      "0.0068",
+      "7.22",
+      "21"
+     ],
+     [
+      "S6",
+      "Hash frozen",
+      "envelope",
+      "881",
+      "0.0134",
+      "3.4",
+      "8",
+      "7",
+      "1",
+      "9",
+      "248",
+      "10",
+      "4.43",
+      "0.0136",
+      "7.83",
+      "10"
+     ],
+     [
+      "S7",
+      "Full",
+      "functional",
+      "589818",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S7",
+      "Full",
+      "envelope",
+      "589818",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S7",
+      "Hash frozen",
+      "functional",
+      "1527",
+      "0.0026",
+      "2.0",
+      "2",
+      "4",
+      "3",
+      "76",
+      "234",
+      "15",
+      "6.94",
+      "0.0026",
+      "9.58",
+      "16"
+     ],
+     [
+      "S7",
+      "Hash frozen",
+      "envelope",
+      "4541",
+      "0.0077",
+      "5.9",
+      "6",
+      "11",
+      "3",
+      "3",
+      "256",
+      "6",
+      "3.23",
+      "0.0077",
+      "9.58",
+      "6"
+     ],
+     [
+      "S8",
+      "Full",
+      "functional",
+      "589819",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S8",
+      "Full",
+      "envelope",
+      "589819",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "2"
+     ],
+     [
+      "S8",
+      "Hash frozen",
+      "functional",
+      "589824",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "1",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "1"
+     ],
+     [
+      "S8",
+      "Hash frozen",
+      "envelope",
+      "589824",
+      "1.0000",
+      "768.0",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "1",
+      "1.00",
+      "1.0000",
+      "9.58",
+      "1"
+     ],
+     [
+      "S9",
+      "Full",
+      "functional",
+      "32830",
+      "0.5009",
+      "128.2",
+      "255",
+      "255",
+      "1",
+      "1",
+      "256",
+      "4",
+      "1.63",
+      "0.4841",
+      "7.73",
+      "4"
+     ],
+     [
+      "S9",
+      "Full",
+      "envelope",
+      "32830",
+      "0.5009",
+      "128.2",
+      "255",
+      "255",
+      "1",
+      "1",
+      "256",
+      "4",
+      "1.63",
+      "0.4841",
+      "7.73",
+      "4"
+     ],
+     [
+      "S9",
+      "Hash frozen",
+      "functional",
+      "32830",
+      "0.5009",
+      "128.2",
+      "255",
+      "255",
+      "1",
+      "1",
+      "256",
+      "4",
+      "1.63",
+      "0.4841",
+      "7.73",
+      "4"
+     ],
+     [
+      "S9",
+      "Hash frozen",
+      "envelope",
+      "32830",
+      "0.5009",
+      "128.2",
+      "255",
+      "255",
+      "1",
+      "1",
+      "256",
+      "4",
+      "1.63",
+      "0.4841",
+      "7.73",
+      "4"
+     ],
+     [
+      "S10",
+      "Full",
+      "functional",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S10",
+      "Full",
+      "envelope",
+      "65536",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "1",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "1"
+     ],
+     [
+      "S10",
+      "Hash frozen",
+      "functional",
+      "55015",
+      "0.8395",
+      "214.9",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.16",
+      "0.8395",
+      "7.99",
+      "2"
+     ],
+     [
+      "S10",
+      "Hash frozen",
+      "envelope",
+      "61057",
+      "0.9317",
+      "238.5",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.07",
+      "0.9323",
+      "8.00",
+      "2"
+     ],
+     [
+      "S11",
+      "Full",
+      "functional",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S11",
+      "Full",
+      "envelope",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S11",
+      "Hash frozen",
+      "functional",
+      "256",
+      "0.0039",
+      "1.0",
+      "1",
+      "1",
+      "12",
+      "12",
+      "56",
+      "55",
+      "28.00",
+      "0.0039",
+      "8.00",
+      "56"
+     ],
+     [
+      "S11",
+      "Hash frozen",
+      "envelope",
+      "766",
+      "0.0117",
+      "3.0",
+      "3",
+      "3",
+      "1",
+      "1",
+      "256",
+      "7",
+      "4.69",
+      "0.0117",
+      "8.00",
+      "7"
+     ],
+     [
+      "S12",
+      "Full",
+      "functional",
+      "65532",
+      "0.9999",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "0.9999",
+      "8.00",
+      "2"
+     ],
+     [
+      "S12",
+      "Full",
+      "envelope",
+      "65532",
+      "0.9999",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "0.9999",
+      "8.00",
+      "2"
+     ],
+     [
+      "S12",
+      "Hash frozen",
+      "functional",
+      "256",
+      "0.0039",
+      "1.0",
+      "1",
+      "1",
+      "7",
+      "7",
+      "106",
+      "105",
+      "53.00",
+      "0.0039",
+      "8.00",
+      "64"
+     ],
+     [
+      "S12",
+      "Hash frozen",
+      "envelope",
+      "763",
+      "0.0116",
+      "3.0",
+      "3",
+      "3",
+      "1",
+      "1",
+      "256",
+      "8",
+      "4.69",
+      "0.0116",
+      "8.00",
+      "8"
+     ],
+     [
+      "S13",
+      "Full",
+      "functional",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S13",
+      "Full",
+      "envelope",
+      "65535",
+      "1.0000",
+      "256.0",
+      "256",
+      "256",
+      "1",
+      "1",
+      "256",
+      "2",
+      "1.00",
+      "1.0000",
+      "8.00",
+      "2"
+     ],
+     [
+      "S13",
+      "Hash frozen",
+      "functional",
+      "256",
+      "0.0039",
+      "1.0",
+      "1",
+      "1",
+      "4",
+      "4",
+      "201",
+      "200",
+      "100.50",
+      "0.0039",
+      "8.00",
+      "64"
+     ],
+     [
+      "S13",
+      "Hash frozen",
+      "envelope",
+      "766",
+      "0.0117",
+      "3.0",
+      "3",
+      "3",
+      "1",
+      "1",
+      "256",
+      "8",
+      "4.68",
+      "0.0117",
+      "8.00",
+      "8"
+     ],
+     [
+      "S14",
+      "Full",
+      "functional",
+      "560303",
+      "0.9499",
+      "729.6",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.05",
+      "0.9497",
+      "9.58",
+      "2"
+     ],
+     [
+      "S14",
+      "Full",
+      "envelope",
+      "560303",
+      "0.9499",
+      "729.6",
+      "768",
+      "768",
+      "1",
+      "1",
+      "768",
+      "2",
+      "1.05",
+      "0.9497",
+      "9.58",
+      "2"
+     ],
+     [
+      "S14",
+      "Hash frozen",
+      "functional",
+      "768",
+      "0.0013",
+      "1.0",
+      "1",
+      "1",
+      "126",
+      "126",
+      "96",
+      "95",
+      "48.00",
+      "0.0013",
+      "9.58",
+      "64"
+     ],
+     [
+      "S14",
+      "Hash frozen",
+      "envelope",
+      "1800",
+      "0.0031",
+      "2.3",
+      "3",
+      "3",
+      "3",
+      "3",
+      "256",
+      "12",
+      "6.61",
+      "0.0030",
+      "9.56",
+      "12"
+     ]
+    ],
+    "widths": [
+     420,
+     700,
+     750,
+     550,
+     600,
+     550,
+     550,
+     550,
+     500,
+     550,
+     550,
+     450,
+     500,
+     600,
+     650,
+     600
+    ],
+    "small": true
+   }
+  ]
+ },
+ {
+  "title": "S8. Control ciphers",
+  "intro": "Differential statistics of the control ciphers (128 × 128 colour images; 30 images × 2 perturbations). Low NPCR under a fixed nonce, IV or keystream is the expected behaviour of a correct stream cipher and is not a vulnerability.",
+  "tables": [
+   {
+    "caption": "Control ciphers (means).",
+    "header": [
+     "Control",
+     "NPCR (%)",
+     "UACI (%)",
+     "Bit Hamming distance (%)",
+     "Entropy",
+     "Horizontal correlation"
+    ],
+    "rows": [
+     [
+      "AES-CBC (fixed IV)",
+      "48.1696",
+      "16.1852",
+      "24.1796",
+      "7.9962",
+      "0.0006"
+     ],
+     [
+      "AES-CBC (fresh IV)",
+      "99.6086",
+      "33.4688",
+      "50.0130",
+      "7.9963",
+      "0.0000"
+     ],
+     [
+      "AES-CTR (fixed nonce)",
+      "0.0020",
+      "0.0003",
+      "0.0003",
+      "7.9962",
+      "-0.0020"
+     ],
+     [
+      "AES-CTR (fresh nonce)",
+      "99.6043",
+      "33.4732",
+      "50.0154",
+      "7.9963",
+      "-0.0008"
+     ],
+     [
+      "AES-GCM (fixed nonce)",
+      "0.0020",
+      "0.0002",
+      "0.0003",
+      "7.9961",
+      "-0.0033"
+     ],
+     [
+      "AES-GCM (fresh nonce)",
+      "99.6052",
+      "33.4607",
+      "49.9901",
+      "7.9964",
+      "0.0005"
+     ],
+     [
+      "ChaCha20 (fixed nonce)",
+      "0.0020",
+      "0.0003",
+      "0.0003",
+      "7.9962",
+      "-0.0005"
+     ],
+     [
+      "ChaCha20 (fresh nonce)",
+      "99.6112",
+      "33.4642",
+      "50.0108",
+      "7.9962",
+      "-0.0006"
+     ],
+     [
+      "ChaCha20-Poly1305 (fixed nonce)",
+      "0.0020",
+      "0.0003",
+      "0.0003",
+      "7.9963",
+      "0.0006"
+     ],
+     [
+      "ChaCha20-Poly1305 (fresh nonce)",
+      "99.6084",
+      "33.4512",
+      "50.0106",
+      "7.9962",
+      "-0.0009"
+     ],
+     [
+      "Constant keystream",
+      "0.0020",
+      "0.0002",
+      "0.0003",
+      "6.0270",
+      "0.8888"
+     ],
+     [
+      "Counter-hash null cipher (keyed)",
+      "99.6086",
+      "33.4814",
+      "50.0058",
+      "7.9962",
+      "0.0016"
+     ],
+     [
+      "Counter-hash null cipher (no key)",
+      "99.6131",
+      "33.4539",
+      "50.0077",
+      "7.9963",
+      "-0.0005"
+     ],
+     [
+      "Fixed permutation",
+      "0.0020",
+      "0.0002",
+      "0.0003",
+      "6.0270",
+      "0.0002"
+     ],
+     [
+      "Logistic map (fixed seed)",
+      "0.0020",
+      "0.0003",
+      "0.0003",
+      "7.9397",
+      "-0.0342"
+     ],
+     [
+      "OS CSPRNG (fresh)",
+      "99.6106",
+      "33.4728",
+      "49.9979",
+      "7.9963",
+      "0.0002"
+     ],
+     [
+      "PCG64 (non-cryptographic, fixed seed)",
+      "0.0020",
+      "0.0002",
+      "0.0003",
+      "7.9962",
+      "-0.0021"
+     ],
+     [
+      "SHA-256 counter stream",
+      "0.0020",
+      "0.0003",
+      "0.0003",
+      "7.9962",
+      "0.0039"
+     ],
+     [
+      "SHA-512 counter stream",
+      "0.0020",
+      "0.0002",
+      "0.0003",
+      "7.9963",
+      "-0.0006"
+     ]
+    ],
+    "widths": [
+     3200,
+     1200,
+     1200,
+     1400,
+     900,
+     1172
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S9. NIST SP 800-22 results per test",
+  "intro": "Lowest pass proportion over the sub-tests of each test (30 sequences of 262,144 bits per stream; α = 0.01); ✗ marks a test that failed the multi-sequence criterion. n/a: test not applicable to any sequence.",
+  "tables": [
+   {
+    "caption": "Lowest pass proportion per test and stream.",
+    "header": [
+     "Test",
+     "Raw 11-bit",
+     "Raw mod 256",
+     "Raw LSB",
+     "Raw sign",
+     "SHA-512 cond.",
+     "SHA-256 ctr",
+     "SHA-512 ctr",
+     "OS",
+     "PCG64",
+     "Logistic"
+    ],
+    "rows": [
+     [
+      "Frequency",
+      "0.07 ✗",
+      "0.07 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.00 ✗"
+     ],
+     [
+      "BlockFrequency",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "0.97",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.00 ✗"
+     ],
+     [
+      "Runs",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "0.97",
+      "1.00",
+      "1.00",
+      "0.00 ✗"
+     ],
+     [
+      "LongestRun",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.80 ✗"
+     ],
+     [
+      "Rank",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.97",
+      "0.97",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "DFT",
+      "0.00 ✗",
+      "0.70 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.97",
+      "1.00",
+      "0.00 ✗"
+     ],
+     [
+      "NonOverlappingTemplate",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.90",
+      "0.90",
+      "0.90",
+      "0.90",
+      "0.93",
+      "0.00 ✗"
+     ],
+     [
+      "OverlappingTemplate",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.97",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.90 ✗"
+     ],
+     [
+      "Universal",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a",
+      "n/a"
+     ],
+     [
+      "LinearComplexity",
+      "0.97",
+      "1.00",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.97",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.97",
+      "0.97"
+     ],
+     [
+      "Serial",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.90 ✗",
+      "0.00 ✗"
+     ],
+     [
+      "ApproximateEntropy",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.97",
+      "1.00",
+      "0.00 ✗"
+     ],
+     [
+      "CumulativeSums",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "1.00",
+      "0.97",
+      "0.00 ✗"
+     ],
+     [
+      "RandomExcursions",
+      "n/a",
+      "n/a",
+      "0.00 ✗",
+      "0.00 ✗",
+      "0.90",
+      "0.93",
+      "0.71",
+      "0.90",
+      "1.00",
+      "n/a"
+     ],
+     [
+      "RandomExcursionsVariant",
+      "n/a",
+      "n/a",
+      "0.00 ✗",
+      "0.00 ✗",
+      "1.00",
+      "0.93",
+      "0.86",
+      "0.90",
+      "1.00",
+      "n/a"
+     ]
+    ],
+    "widths": [
+     2000,
+     707,
+     707,
+     707,
+     707,
+     707,
+     707,
+     707,
+     707,
+     707,
+     707
+    ],
+    "small": true
+   }
+  ]
+ },
+ {
+  "title": "S10. Entropy-source assessment of the S1 camera model",
+  "intro": "Sample counts and min-entropy estimates (bits per sample; coordinates reduced modulo 256 except the marginal estimate on raw coordinates) under one-factor-at-a-time variations of the calibrated camera model, and the IID permutation screen (200 shuffles) of the baseline.",
+  "tables": [
+   {
+    "caption": "Camera-model sensitivity.",
+    "header": [
+     "Variant",
+     "Coordinates",
+     "Red",
+     "Green",
+     "Marginal MCV, raw",
+     "MCV",
+     "t-tuple",
+     "Lag predictor",
+     "Budget (bits)",
+     "ESC"
+    ],
+    "rows": [
+     [
+      "baseline",
+      "361,376",
+      "109,156",
+      "71,532",
+      "6.49",
+      "6.31",
+      "3.92",
+      "1.36",
+      "490,806",
+      "0.45"
+     ],
+     [
+      "noise 0.03",
+      "359,776",
+      "109,000",
+      "70,888",
+      "6.49",
+      "6.32",
+      "2.99",
+      "1.35",
+      "487,034",
+      "0.45"
+     ],
+     [
+      "noise 0.12",
+      "368,432",
+      "110,320",
+      "73,896",
+      "6.51",
+      "6.36",
+      "3.95",
+      "1.37",
+      "504,374",
+      "0.47"
+     ],
+     [
+      "marker x0.75",
+      "144,232",
+      "47,840",
+      "24,276",
+      "6.37",
+      "6.22",
+      "2.34",
+      "1.50",
+      "216,224",
+      "0.20"
+     ],
+     [
+      "marker x1.5",
+      "1,073,976",
+      "290,084",
+      "246,904",
+      "6.90",
+      "6.87",
+      "5.96",
+      "1.21",
+      "1,298,840",
+      "1.20"
+     ],
+     [
+      "30 fps",
+      "182,872",
+      "54,284",
+      "37,152",
+      "6.58",
+      "6.37",
+      "3.93",
+      "1.36",
+      "248,532",
+      "0.23"
+     ],
+     [
+      "120 fps",
+      "725,784",
+      "216,724",
+      "146,168",
+      "6.67",
+      "6.56",
+      "3.90",
+      "1.36",
+      "985,442",
+      "0.91"
+     ],
+     [
+      "exposure 1/60 s",
+      "171,480",
+      "61,012",
+      "24,728",
+      "6.67",
+      "6.35",
+      "2.92",
+      "1.37",
+      "234,543",
+      "0.22"
+     ],
+     [
+      "exposure 1/250 s",
+      "488,696",
+      "128,540",
+      "115,808",
+      "6.65",
+      "6.60",
+      "5.92",
+      "1.32",
+      "647,100",
+      "0.60"
+     ]
+    ],
+    "widths": [
+     1500,
+     1000,
+     850,
+     850,
+     900,
+     700,
+     700,
+     800,
+     1072,
+     700
+    ]
+   },
+   {
+    "caption": "IID permutation screen of the baseline stream (number of shuffles with a smaller or larger statistic).",
+    "header": [
+     "Statistic",
+     "Below",
+     "Above",
+     "Decision"
+    ],
+    "rows": [
+     [
+      "excursion",
+      "200",
+      "0",
+      "rejected"
+     ],
+     [
+      "directional runs",
+      "200",
+      "0",
+      "rejected"
+     ],
+     [
+      "longest directional run",
+      "0",
+      "200",
+      "rejected"
+     ],
+     [
+      "increases decreases",
+      "0",
+      "200",
+      "rejected"
+     ],
+     [
+      "covariance",
+      "0",
+      "200",
+      "rejected"
+     ],
+     [
+      "compression",
+      "0",
+      "200",
+      "rejected"
+     ]
+    ],
+    "widths": [
+     3500,
+     1500,
+     1500,
+     2572
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S11. Runtime, memory and lattice synchronisation",
+  "intro": "Encryption time and peak Python memory of the re-implementations at 128 × 128 (three repetitions; pure Python, not optimised), and synchronisation of the S3 lattice sites over 2,000 iterations after the 1,000-step transient (synchronised: largest difference below 10^−12).",
+  "tables": [
+   {
+    "caption": "Runtime and memory.",
+    "header": [
+     "ID",
+     "Median time (s)",
+     "Largest time (s)",
+     "Peak memory (MB)"
+    ],
+    "rows": [
+     [
+      "S1",
+      "0.524",
+      "0.533",
+      "4.2"
+     ],
+     [
+      "S10",
+      "0.078",
+      "0.081",
+      "10.0"
+     ],
+     [
+      "S11",
+      "0.022",
+      "0.024",
+      "0.6"
+     ],
+     [
+      "S12",
+      "0.053",
+      "0.054",
+      "3.6"
+     ],
+     [
+      "S13",
+      "0.031",
+      "0.032",
+      "1.8"
+     ],
+     [
+      "S14",
+      "0.043",
+      "0.044",
+      "1.0"
+     ],
+     [
+      "S2",
+      "0.318",
+      "0.330",
+      "2.6"
+     ],
+     [
+      "S3",
+      "0.273",
+      "0.298",
+      "10.6"
+     ],
+     [
+      "S4",
+      "0.034",
+      "0.035",
+      "0.9"
+     ],
+     [
+      "S5",
+      "0.159",
+      "2.768",
+      "4.9"
+     ],
+     [
+      "S6",
+      "1.857",
+      "1.865",
+      "10.6"
+     ],
+     [
+      "S7",
+      "0.022",
+      "0.026",
+      "5.2"
+     ],
+     [
+      "S8",
+      "0.033",
+      "0.034",
+      "10.9"
+     ],
+     [
+      "S9",
+      "0.048",
+      "0.049",
+      "0.5"
+     ]
+    ],
+    "widths": [
+     1000,
+     2700,
+     2700,
+     2672
+    ]
+   },
+   {
+    "caption": "Synchronisation of the S3 coupled map lattice.",
+    "header": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Parameter sets",
+      "200"
+     ],
+     [
+      "Any pair synchronised",
+      "72"
+     ],
+     [
+      "Sites 1 and 2",
+      "26"
+     ],
+     [
+      "Sites 1 and 3",
+      "21"
+     ],
+     [
+      "Sites 2 and 3",
+      "25"
+     ],
+     [
+      "Published parameters: largest |x1 − x2|",
+      "0"
+     ],
+     [
+      "Published parameters: largest |x1 − x3|",
+      "0.505"
+     ]
+    ],
+    "widths": [
+     6000,
+     3072
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S12. Certificate evidence",
+  "intro": "Every certificate with its status, the premise of the knowledge base that decided it, the generated explanation and the reconstruction level of the scheme. The complete evidence and provenance are in results/certificates.json.",
+  "tables": [
+   {
+    "caption": "Certificates.",
+    "header": [
+     "ID",
+     "Certificate",
+     "Status",
+     "Premise",
+     "Explanation",
+     "Level"
+    ],
+    "rows": [
+     [
+      "S1",
+      "Hash dependency",
+      "Not applicable",
+      "HDC.1",
+      "no plaintext-dependent derivation enters the key schedule, so there is no digest to freeze; intrinsic diffusion is assessed by LC and GDC",
+      "C"
+     ],
+     [
+      "S1",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.5",
+      "no lower bound on the claimed variable is established; no bound on the reachable state was computed",
+      "C"
+     ],
+     [
+      "S1",
+      "Locality",
+      "Verified",
+      "LC.1",
+      "with the derivation frozen, the smallest per-size mean changed fraction (99.5909% over sizes 64-128-256) reached the decision constant",
+      "C"
+     ],
+     [
+      "S1",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.1",
+      "the raw source stream passed 1 of 12 multi-sequence NIST tests while the conditioned stream passed 14 of 14; the tested statistics were reached only after conditioning (simulated source; SP 800-90B estimators are exploratory: the lag estimate exceeded the official reference by up to 0.567 bits per sample on one file (E22))",
+      "C"
+     ],
+     [
+      "S1",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "C"
+     ],
+     [
+      "S1",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 1.000)",
+      "C"
+     ],
+     [
+      "S1",
+      "Graph dependency coverage",
+      "Verified",
+      "GDC.1",
+      "the empirical envelope covered 1.0000 of the possible edges (closure depth 1); this is observed coverage, not full functional dependency",
+      "C"
+     ],
+     [
+      "S1",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: image-cipher key schedule; bit extraction; cited S-box construction",
+      "C"
+     ],
+     [
+      "S1",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (secure only if each SHA-512 key is used once and kept secret)",
+      "C"
+     ],
+     [
+      "S2",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.5954% to 0.4268%, below the decision constant 99.5292%",
+      "C"
+     ],
+     [
+      "S2",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.2",
+      "a key space is claimed but its size is not stated (key space claimed; the digest-to-state map (Eq. 4) is illegible), so no bound can be compared with it",
+      "C"
+     ],
+     [
+      "S2",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0434% (sizes 64-128-256-512-1024; diffusion exponent 0.54), below the decision constant",
+      "C"
+     ],
+     [
+      "S2",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S2",
+      "Reversibility",
+      "Conditionally verified",
+      "RVC.7",
+      "every component operation is a bijection in its plaintext argument (operation catalogue, Lemma 5); end-to-end decryption not re-implemented",
+      "C"
+     ],
+     [
+      "S2",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 0.252)",
+      "C"
+     ],
+     [
+      "S2",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.1764 of the possible edges (full configuration 1.0000)",
+      "C"
+     ],
+     [
+      "S2",
+      "Reproducibility",
+      "Contradicted",
+      "RPC.2",
+      "missing, illegible or inconsistent specification: Eq. (4) illegible",
+      "C"
+     ],
+     [
+      "S2",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "C"
+     ],
+     [
+      "S3",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6092% to 0.0049%, below the decision constant 99.5292%",
+      "B"
+     ],
+     [
+      "S3",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.5",
+      "no lower bound on the claimed variable is established; the available exact count (58.0 bits) concerns the digest-to-state space and does not bound the claimed variable",
+      "B"
+     ],
+     [
+      "S3",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0001% (sizes 64-128-256-512-1024; diffusion exponent -0.02), below the decision constant",
+      "B"
+     ],
+     [
+      "S3",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "B"
+     ],
+     [
+      "S3",
+      "Reversibility",
+      "Conditionally verified",
+      "RVC.7",
+      "every component operation is a bijection in its plaintext argument (operation catalogue, Lemma 5); end-to-end decryption not re-implemented",
+      "B"
+     ],
+     [
+      "S3",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 1.000)",
+      "B"
+     ],
+     [
+      "S3",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0175 of the possible edges (full configuration 1.0000)",
+      "B"
+     ],
+     [
+      "S3",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: DNA operation tables (isomorphic Z4 arithmetic); one equation typo",
+      "B"
+     ],
+     [
+      "S3",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "B"
+     ],
+     [
+      "S4",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.9760% to 0.1953%, below the decision constant 99.5292%",
+      "C"
+     ],
+     [
+      "S4",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the upper bound of 53.9 bits on the initial-condition space with map selection is below the claimed 256 bits on the complete secret-key space; the key reaches the generator only through the digest, three initial values and the map selection",
+      "C"
+     ],
+     [
+      "S4",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0031% (sizes 64-128-256-512-1024; diffusion exponent -0.00), below the decision constant",
+      "C"
+     ],
+     [
+      "S4",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S4",
+      "Reversibility",
+      "Contradicted",
+      "RVC.3",
+      "decryption from the stored 8-bit ciphertext was exact in 0% of images (mean pixel error 62.0%)",
+      "C"
+     ],
+     [
+      "S4",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.1",
+      "16 of 24 published UACI values lie outside the size-specific Wu interval (binomial p = 7.6e-16)",
+      "C"
+     ],
+     [
+      "S4",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.2031 of the possible edges (full configuration 1.0000)",
+      "C"
+     ],
+     [
+      "S4",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: optimiser-based map selection; wavelet normalisation",
+      "C"
+     ],
+     [
+      "S4",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "C"
+     ],
+     [
+      "S5",
+      "Hash dependency",
+      "Not applicable",
+      "HDC.1",
+      "no plaintext-dependent derivation enters the key schedule, so there is no digest to freeze; intrinsic diffusion is assessed by LC and GDC",
+      "C"
+     ],
+     [
+      "S5",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the upper bound of 161.9 bits on the initial-condition space is below the claimed 384 bits on the complete secret-key space; the key enters only through SHA-384 and three initial values quantised to multiples of 1e-15",
+      "C"
+     ],
+     [
+      "S5",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0000% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "C"
+     ],
+     [
+      "S5",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S5",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "C"
+     ],
+     [
+      "S5",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.6",
+      "the re-implemented full scheme failed the Wu criteria more often than alpha = 0.05 allows (binomial p = 7.5e-157), so the described algorithm does not produce the published statistics",
+      "C"
+     ],
+     [
+      "S5",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0013 of the possible edges (full configuration 0.0013)",
+      "C"
+     ],
+     [
+      "S5",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: traversal and rule matrices",
+      "C"
+     ],
+     [
+      "S5",
+      "Threat-model consistency",
+      "Contradicted",
+      "TMC.1",
+      "chosen-plaintext attack (E12) recovered 100.0% of an unseen plaintext with at most 19 chosen plaintexts",
+      "C"
+     ],
+     [
+      "S6",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6069% to 0.0072%, below the decision constant 99.5292%",
+      "D"
+     ],
+     [
+      "S6",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the exact count of 57.4 bits on the initial-condition space is below the claimed 249 bits on the initial-condition space; the scheme has no user key; the four initial values are derived from the digest alone",
+      "D"
+     ],
+     [
+      "S6",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0012% (sizes 64-128-256; diffusion exponent -0.06), below the decision constant",
+      "D"
+     ],
+     [
+      "S6",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "D"
+     ],
+     [
+      "S6",
+      "Reversibility",
+      "Contradicted",
+      "RVC.1",
+      "two plaintexts with the same frozen digest gave identical ciphertexts (collision exhibited); round trips exact in 0% of images",
+      "D"
+     ],
+     [
+      "S6",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.3",
+      "under the uniform-marginal assumption of Lemma 2, the published UACI 50.1439% would require the most significant bits to disagree with probability at least 86.7%, against 50% for independent uniform ciphertexts",
+      "D"
+     ],
+     [
+      "S6",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0134 of the possible edges (full configuration 1.0000)",
+      "D"
+     ],
+     [
+      "S6",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: operation-code mapping; fractal sorting matrix; integration step",
+      "D"
+     ],
+     [
+      "S6",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "D"
+     ],
+     [
+      "S7",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6114% to 0.0020%, below the decision constant 99.5292%",
+      "B"
+     ],
+     [
+      "S7",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.5",
+      "no lower bound on the claimed variable is established; the available exact count (24.0 bits) concerns the digest-to-state space and does not bound the claimed variable",
+      "B"
+     ],
+     [
+      "S7",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0000% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "B"
+     ],
+     [
+      "S7",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "B"
+     ],
+     [
+      "S7",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "B"
+     ],
+     [
+      "S7",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.1",
+      "7 of 9 published UACI values lie outside the size-specific Wu interval (binomial p = 2.6e-08)",
+      "B"
+     ],
+     [
+      "S7",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0077 of the possible edges (full configuration 1.0000)",
+      "B"
+     ],
+     [
+      "S7",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: Lorenz integrator and step; per-image encoding rules",
+      "B"
+     ],
+     [
+      "S7",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "B"
+     ],
+     [
+      "S8",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6107% to 97.3621%, below the decision constant 99.5292%",
+      "A"
+     ],
+     [
+      "S8",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.5",
+      "no lower bound on the claimed variable is established; no bound on the reachable state was computed",
+      "A"
+     ],
+     [
+      "S8",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 93.4658% (sizes 64-128-256-512-1024; diffusion exponent 1.00), below the decision constant",
+      "A"
+     ],
+     [
+      "S8",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "A"
+     ],
+     [
+      "S8",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "A"
+     ],
+     [
+      "S8",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 1.000)",
+      "A"
+     ],
+     [
+      "S8",
+      "Graph dependency coverage",
+      "Verified",
+      "GDC.1",
+      "the empirical envelope covered 1.0000 of the possible edges (closure depth 1); this is observed coverage, not full functional dependency",
+      "A"
+     ],
+     [
+      "S8",
+      "Reproducibility",
+      "Verified",
+      "RPC.1",
+      "the re-implementation reproduces the authors' code bit for bit",
+      "A"
+     ],
+     [
+      "S8",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (nonce-based; ciphertexts are distinct per message only while the nonce or the image digest differs)",
+      "A"
+     ],
+     [
+      "S9",
+      "Hash dependency",
+      "Not applicable",
+      "HDC.1",
+      "no plaintext-dependent derivation enters the key schedule, so there is no digest to freeze; intrinsic diffusion is assessed by LC and GDC",
+      "C"
+     ],
+     [
+      "S9",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the exact count of 28.7 bits on the initial-condition space is below the claimed 116 bits on the initial-condition space; the printed equations fix both initial values by three byte sums of the key",
+      "C"
+     ],
+     [
+      "S9",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 32.4426% (sizes 64-128-256-512-1024; diffusion exponent 1.07), below the decision constant",
+      "C"
+     ],
+     [
+      "S9",
+      "Entropy attribution",
+      "Insufficient evidence",
+      "EAC.4",
+      "neither non-inferiority of PCG64 nor a degradation beyond the margins was established (npcr_byte, uaci_deviation unresolved)",
+      "C"
+     ],
+     [
+      "S9",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "C"
+     ],
+     [
+      "S9",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.1",
+      "10 of 13 published UACI values lie outside the size-specific Wu interval (binomial p = 2.4e-11)",
+      "C"
+     ],
+     [
+      "S9",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.5009 of the possible edges (full configuration 0.5009)",
+      "C"
+     ],
+     [
+      "S9",
+      "Reproducibility",
+      "Contradicted",
+      "RPC.2",
+      "missing, illegible or inconsistent specification: map of Eq. (2) not chaotic as printed; source of k1-k64 not given; diffusion equations mutually inconsistent",
+      "C"
+     ],
+     [
+      "S9",
+      "Threat-model consistency",
+      "Contradicted",
+      "TMC.1",
+      "chosen-plaintext attack (E15) recovered 100.0% of an unseen plaintext with at most 5 chosen plaintexts",
+      "C"
+     ],
+     [
+      "S10",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6000% to 76.8322%, below the decision constant 99.5292%",
+      "C"
+     ],
+     [
+      "S10",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the upper bound of 380.0 bits on the initial-condition space with the digest-sum constant is below the claimed 555 bits on the complete secret-key space; the key and the digest reach the generator only through six double-precision initial values and one byte sum of the digest",
+      "C"
+     ],
+     [
+      "S10",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 73.7956% (sizes 64-128-256-512-1024; diffusion exponent 1.02), below the decision constant",
+      "C"
+     ],
+     [
+      "S10",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S10",
+      "Reversibility",
+      "Conditionally verified",
+      "RVC.5",
+      "exact on all 30 tested images only with information the publication does not provide: the pixel sum of the plain image modulo 256, recovered only by a search against the transmitted digest",
+      "C"
+     ],
+     [
+      "S10",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 0.079)",
+      "C"
+     ],
+     [
+      "S10",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.9317 of the possible edges (full configuration 1.0000)",
+      "C"
+     ],
+     [
+      "S10",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: two keystream definitions; integration step; decryption procedure",
+      "C"
+     ],
+     [
+      "S10",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "C"
+     ],
+     [
+      "S11",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6094% to 0.0061%, below the decision constant 99.5292%",
+      "B"
+     ],
+     [
+      "S11",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.2",
+      "a key space is claimed but its size is not stated (six secret base parameters), so no bound can be compared with it",
+      "B"
+     ],
+     [
+      "S11",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0001% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "B"
+     ],
+     [
+      "S11",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "B"
+     ],
+     [
+      "S11",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "B"
+     ],
+     [
+      "S11",
+      "Statistical consistency",
+      "Verified",
+      "SCC.5",
+      "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 0.722)",
+      "B"
+     ],
+     [
+      "S11",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0117 of the possible edges (full configuration 1.0000)",
+      "B"
+     ],
+     [
+      "S11",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: base-key values; transient",
+      "B"
+     ],
+     [
+      "S11",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "B"
+     ],
+     [
+      "S12",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 97.1958% to 0.0061%, below the decision constant 99.5292%",
+      "C"
+     ],
+     [
+      "S12",
+      "Reachable state",
+      "Insufficient evidence",
+      "RSC.5",
+      "no lower bound on the claimed variable is established; the upper bound (315.0 bits) does not fall below the claim",
+      "C"
+     ],
+     [
+      "S12",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0001% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "C"
+     ],
+     [
+      "S12",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S12",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "C"
+     ],
+     [
+      "S12",
+      "Statistical consistency",
+      "Insufficient evidence",
+      "SCC.4",
+      "the re-implemented statistics depend on a reading the publication does not settle (Eq. (2) draws one key base per pixel; one key base per nucleotide would remove the gap to the published entropy and UACI)",
+      "C"
+     ],
+     [
+      "S12",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0116 of the possible edges (full configuration 0.9999)",
+      "C"
+     ],
+     [
+      "S12",
+      "Reproducibility",
+      "Conditionally verified",
+      "RPC.3",
+      "choices had to be assumed: U-Net mask; normalisation of the statistics; DNA flip operation",
+      "C"
+     ],
+     [
+      "S12",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest and mask statistics must reach the receiver as secret side information for each image)",
+      "C"
+     ],
+     [
+      "S13",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 99.6112% to 0.0061%, below the decision constant 99.5292%",
+      "C"
+     ],
+     [
+      "S13",
+      "Reachable state",
+      "Not applicable",
+      "RSC.1",
+      "the publication states no key space (no fixed key space is claimed; the reachable keys are bounded by the entropy of the user password)",
+      "C"
+     ],
+     [
+      "S13",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0001% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "C"
+     ],
+     [
+      "S13",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "C"
+     ],
+     [
+      "S13",
+      "Reversibility",
+      "Contradicted",
+      "RVC.2",
+      "the step as printed is not injective (2079 of the labelled pixels overwritten); round trips exact in 0% of images as printed, 73% with the corrected step and no side information, and 100% with the true side information",
+      "C"
+     ],
+     [
+      "S13",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.1",
+      "5 of 5 published UACI values lie outside the size-specific Wu interval (binomial p = 3.1e-07)",
+      "C"
+     ],
+     [
+      "S13",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0117 of the possible edges (full configuration 1.0000)",
+      "C"
+     ],
+     [
+      "S13",
+      "Reproducibility",
+      "Contradicted",
+      "RPC.2",
+      "missing, illegible or inconsistent specification: Algorithm A1 not printed; Arnold update of Algorithm 1 not a permutation as written",
+      "C"
+     ],
+     [
+      "S13",
+      "Threat-model consistency",
+      "Insufficient evidence",
+      "TMC.3",
+      "no attack was tested; untested conditions are not verification (the plaintext digest must reach the receiver as secret side information for each image)",
+      "C"
+     ],
+     [
+      "S14",
+      "Hash dependency",
+      "Contradicted",
+      "HDC.4",
+      "with the derivation frozen, mean NPCR fell from 96.9078% to 0.0020%, below the decision constant 99.5292%",
+      "B"
+     ],
+     [
+      "S14",
+      "Reachable state",
+      "Contradicted",
+      "RSC.3",
+      "the exact count of 24.0 bits on the initial-condition space is below the claimed 159 bits on the initial-condition space; the three initial values are the first three digest bytes divided by 255",
+      "B"
+     ],
+     [
+      "S14",
+      "Locality",
+      "Contradicted",
+      "LC.2",
+      "with the derivation frozen, the smallest per-size mean changed fraction was 0.0000% (sizes 64-128-256-512-1024; diffusion exponent 0.00), below the decision constant",
+      "B"
+     ],
+     [
+      "S14",
+      "Entropy attribution",
+      "Contradicted",
+      "EAC.3",
+      "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+      "B"
+     ],
+     [
+      "S14",
+      "Reversibility",
+      "Verified",
+      "RVC.4",
+      "exact decryption on all 30 tested images",
+      "B"
+     ],
+     [
+      "S14",
+      "Statistical consistency",
+      "Contradicted",
+      "SCC.6",
+      "the re-implemented full scheme failed the Wu criteria more often than alpha = 0.05 allows (binomial p = 5.7e-69), so the described algorithm does not produce the published statistics",
+      "B"
+     ],
+     [
+      "S14",
+      "Graph dependency coverage",
+      "Contradicted",
+      "GDC.2",
+      "the empirical envelope covered 0.0031 of the possible edges (full configuration 0.9499)",
+      "B"
+     ],
+     [
+      "S14",
+      "Reproducibility",
+      "Verified",
+      "RPC.4",
+      "every equation and parameter needed for the re-implementation is given",
+      "B"
+     ],
+     [
+      "S14",
+      "Threat-model consistency",
+      "Contradicted",
+      "TMC.2",
+      "a key-independent relation between cipher channels exposes plaintext structure from one ciphertext",
+      "B"
+     ]
+    ],
+    "widths": [
+     450,
+     1200,
+     1100,
+     700,
+     4822,
+     800
+    ],
+    "small": true
+   }
+  ]
+ },
+ {
+  "title": "S13. Mechanisms of S7–S10",
+  "intro": "Supporting data for Propositions 6–9 of the manuscript: coordinates of the S9 permutation that the printed map could not supply (filled in ascending order), the published S7 differential values against the Wu et al. criteria for 256 × 256 images, the chosen-plaintext attack on S9 and the XOR-chain differential of S10 with the hash frozen.",
+  "tables": [
+   {
+    "caption": "S9: coordinates supplied by the ordered fill (rows, columns) per image side and key.",
+    "header": [
+     "Side",
+     "Key",
+     "Rows filled",
+     "Columns filled"
+    ],
+    "rows": [
+     [
+      "64",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "64",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "64",
+      "2",
+      "0",
+      "0"
+     ],
+     [
+      "64",
+      "3",
+      "0",
+      "0"
+     ],
+     [
+      "64",
+      "4",
+      "0",
+      "0"
+     ],
+     [
+      "64",
+      "published x0, y0",
+      "0",
+      "0"
+     ],
+     [
+      "128",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "128",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "128",
+      "2",
+      "0",
+      "1"
+     ],
+     [
+      "128",
+      "3",
+      "0",
+      "4"
+     ],
+     [
+      "128",
+      "4",
+      "0",
+      "2"
+     ],
+     [
+      "128",
+      "published x0, y0",
+      "0",
+      "3"
+     ],
+     [
+      "256",
+      "0",
+      "0",
+      "21"
+     ],
+     [
+      "256",
+      "1",
+      "1",
+      "30"
+     ],
+     [
+      "256",
+      "2",
+      "1",
+      "31"
+     ],
+     [
+      "256",
+      "3",
+      "1",
+      "34"
+     ],
+     [
+      "256",
+      "4",
+      "0",
+      "32"
+     ],
+     [
+      "256",
+      "published x0, y0",
+      "1",
+      "44"
+     ],
+     [
+      "512",
+      "0",
+      "12",
+      "160"
+     ],
+     [
+      "512",
+      "1",
+      "17",
+      "169"
+     ],
+     [
+      "512",
+      "2",
+      "16",
+      "173"
+     ],
+     [
+      "512",
+      "3",
+      "21",
+      "186"
+     ],
+     [
+      "512",
+      "4",
+      "19",
+      "181"
+     ],
+     [
+      "512",
+      "published x0, y0",
+      "22",
+      "218"
+     ],
+     [
+      "1024",
+      "0",
+      "185",
+      "595"
+     ],
+     [
+      "1024",
+      "1",
+      "194",
+      "598"
+     ],
+     [
+      "1024",
+      "2",
+      "179",
+      "598"
+     ],
+     [
+      "1024",
+      "3",
+      "206",
+      "610"
+     ],
+     [
+      "1024",
+      "4",
+      "184",
+      "611"
+     ],
+     [
+      "1024",
+      "published x0, y0",
+      "212",
+      "678"
+     ],
+     [
+      "2048",
+      "0",
+      "866",
+      "1572"
+     ],
+     [
+      "2048",
+      "1",
+      "896",
+      "1569"
+     ],
+     [
+      "2048",
+      "2",
+      "866",
+      "1574"
+     ],
+     [
+      "2048",
+      "3",
+      "906",
+      "1570"
+     ],
+     [
+      "2048",
+      "4",
+      "880",
+      "1574"
+     ],
+     [
+      "2048",
+      "published x0, y0",
+      "928",
+      "1669"
+     ]
+    ],
+    "widths": [
+     1500,
+     3000,
+     2286,
+     2286
+    ]
+   },
+   {
+    "caption": "S7: published NPCR and UACI (%) of Table 6 of Guesmi et al. against the Wu et al. criteria (256 × 256, α = 0.05).",
+    "header": [
+     "Image",
+     "Channel",
+     "NPCR",
+     "NPCR passes",
+     "UACI",
+     "UACI inside interval"
+    ],
+    "rows": [
+     [
+      "Lena",
+      "R",
+      "99.5926",
+      "yes",
+      "33.3386",
+      "yes"
+     ],
+     [
+      "Lena",
+      "G",
+      "99.6216",
+      "yes",
+      "33.3595",
+      "yes"
+     ],
+     [
+      "Lena",
+      "B",
+      "99.6323",
+      "yes",
+      "33.1250",
+      "no"
+     ],
+     [
+      "Peppers",
+      "R",
+      "99.6216",
+      "yes",
+      "34.2633",
+      "no"
+     ],
+     [
+      "Peppers",
+      "G",
+      "99.6307",
+      "yes",
+      "34.0188",
+      "no"
+     ],
+     [
+      "Peppers",
+      "B",
+      "99.6017",
+      "yes",
+      "34.1718",
+      "no"
+     ],
+     [
+      "Baboon",
+      "R",
+      "99.5956",
+      "yes",
+      "33.7037",
+      "no"
+     ],
+     [
+      "Baboon",
+      "G",
+      "99.6017",
+      "yes",
+      "33.9495",
+      "no"
+     ],
+     [
+      "Baboon",
+      "B",
+      "99.5712",
+      "yes",
+      "33.8044",
+      "no"
+     ]
+    ],
+    "widths": [
+     1500,
+     1000,
+     1500,
+     1500,
+     1500,
+     2072
+    ]
+   },
+   {
+    "caption": "S9: chosen-plaintext attack.",
+    "header": [
+     "Side",
+     "Chosen plaintexts",
+     "Recovered values (%)"
+    ],
+    "rows": [
+     [
+      "64",
+      "3",
+      "100.0"
+     ],
+     [
+      "128",
+      "3",
+      "100.0"
+     ],
+     [
+      "256",
+      "3",
+      "100.0"
+     ],
+     [
+      "512",
+      "5",
+      "100.0"
+     ]
+    ],
+    "widths": [
+     3000,
+     3000,
+     3072
+    ]
+   },
+   {
+    "caption": "S10: hash-frozen differential of the XOR chain (128 × 128).",
+    "header": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Tests",
+      "200"
+     ],
+     [
+      "NPCR, minimum (%)",
+      "1.82"
+     ],
+     [
+      "NPCR, mean (%)",
+      "76.40"
+     ],
+     [
+      "NPCR, maximum (%)",
+      "99.92"
+     ],
+     [
+      "Share of positions obeying d(l) = d(l−1) ⊕ d(l−2), minimum (%)",
+      "99.99"
+     ],
+     [
+      "Distinct nonzero differences, maximum",
+      "3"
+     ]
+    ],
+    "widths": [
+     6000,
+     3072
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S14. Test of the hash-removal theorem",
+  "intro": "Ten one-bit changes of one 64 × 64 image (colour for colour schemes) encrypted with the hash frozen under ten keys, with the scheme's chaotic generator and with PCG64 (Theorem 4 of the manuscript).",
+  "tables": [
+   {
+    "caption": "Bytes changed with the hash frozen.",
+    "header": [
+     "ID",
+     "Class",
+     "Bytes",
+     "Changed, min",
+     "Changed, max",
+     "Range over keys",
+     "Changes invariant over keys (%)",
+     "Generator gap",
+     "NPCR chaotic (%)",
+     "NPCR PCG64 (%)"
+    ],
+    "rows": [
+     [
+      "S11",
+      "point-wise",
+      "4096",
+      "1",
+      "1",
+      "0",
+      "100",
+      "0.0",
+      "0.0244",
+      "0.0244"
+     ],
+     [
+      "S12",
+      "point-wise",
+      "4096",
+      "1",
+      "1",
+      "0",
+      "100",
+      "0.0",
+      "0.0244",
+      "0.0244"
+     ],
+     [
+      "S13",
+      "point-wise",
+      "4096",
+      "1",
+      "1",
+      "0",
+      "100",
+      "409.4",
+      "0.0244",
+      "1.0239"
+     ],
+     [
+      "S14",
+      "point-wise",
+      "12288",
+      "1",
+      "1",
+      "0",
+      "100",
+      "0.0",
+      "0.0081",
+      "0.0081"
+     ],
+     [
+      "S1",
+      "mixing",
+      "12288",
+      "12,219",
+      "12,257",
+      "27",
+      "0",
+      "4.7",
+      "99.6070",
+      "99.6077"
+     ],
+     [
+      "S2",
+      "chained",
+      "4096",
+      "1",
+      "64",
+      "62",
+      "0",
+      "8.9",
+      "0.8101",
+      "0.7207"
+     ],
+     [
+      "S3",
+      "chained",
+      "12288",
+      "1",
+      "3",
+      "1",
+      "40",
+      "0.3",
+      "0.0206",
+      "0.0199"
+     ],
+     [
+      "S4",
+      "block",
+      "4096",
+      "1",
+      "32",
+      "31",
+      "90",
+      "3.1",
+      "0.7737",
+      "0.7812"
+     ],
+     [
+      "S5",
+      "point-wise",
+      "12288",
+      "1",
+      "1",
+      "0",
+      "100",
+      "0.0",
+      "0.0081",
+      "0.0081"
+     ],
+     [
+      "S6",
+      "chained",
+      "4096",
+      "0",
+      "6",
+      "0",
+      "100",
+      "4.0",
+      "0.0342",
+      "0.0366"
+     ],
+     [
+      "S7",
+      "point-wise",
+      "12288",
+      "1",
+      "1",
+      "0",
+      "100",
+      "0.0",
+      "0.0081",
+      "0.0081"
+     ],
+     [
+      "S8",
+      "mixing",
+      "12288",
+      "9,386",
+      "12,288",
+      "2756",
+      "40",
+      "844.9",
+      "96.0061",
+      "97.7015"
+     ],
+     [
+      "S9",
+      "chained",
+      "4096",
+      "1",
+      "4,033",
+      "3124",
+      "0",
+      "1552.4",
+      "43.2507",
+      "44.8130"
+     ],
+     [
+      "S10",
+      "chained",
+      "4096",
+      "2,731",
+      "4,090",
+      "1359",
+      "0",
+      "471.8",
+      "80.8254",
+      "76.4736"
+     ]
+    ],
+    "widths": [
+     500,
+     950,
+     700,
+     900,
+     900,
+     900,
+     1100,
+     900,
+     1100,
+     1122
+    ]
+   }
+  ]
+ },
+ {
+  "title": "S15. Counter-hash null cipher",
+  "intro": "C = P xor (h1 || h2 || ...), h_t = SHA-512(SHA-256(P) || k || t), t = 1, 2, 3, ...; no chaotic system, no permutation, no diffusion; k empty in the keyless variant. 30 grey and 30 colour images per size, two one-bit changes each.",
+  "tables": [
+   {
+    "caption": "Null cipher against the standard battery.",
+    "header": [
+     "Variant",
+     "Side",
+     "Tests",
+     "NPCR (%)",
+     "UACI (%)",
+     "Entropy",
+     "Entropy, min",
+     "Largest |r|",
+     "χ²",
+     "NPCR pass (%)",
+     "UACI pass (%)",
+     "Exact decryption (%)"
+    ],
+    "rows": [
+     [
+      "keyed",
+      "128",
+      "120",
+      "99.6145 ± 0.0447",
+      "33.4669 ± 0.1611",
+      "7.9926",
+      "7.9866",
+      "0.0174",
+      "254.5",
+      "97.5",
+      "98.3",
+      "100"
+     ],
+     [
+      "keyed",
+      "256",
+      "120",
+      "99.6114 ± 0.0182",
+      "33.4532 ± 0.0680",
+      "7.9981",
+      "7.9965",
+      "0.0088",
+      "254.7",
+      "99.2",
+      "99.2",
+      "100"
+     ],
+     [
+      "keyed",
+      "512",
+      "120",
+      "99.6089 ± 0.0106",
+      "33.4657 ± 0.0361",
+      "7.9995",
+      "7.9992",
+      "0.0048",
+      "258.0",
+      "95.0",
+      "100.0",
+      "100"
+     ],
+     [
+      "no key",
+      "128",
+      "120",
+      "99.6125 ± 0.0398",
+      "33.4631 ± 0.1642",
+      "7.9925",
+      "7.9860",
+      "0.0209",
+      "254.3",
+      "97.5",
+      "94.2",
+      "100"
+     ],
+     [
+      "no key",
+      "256",
+      "120",
+      "99.6106 ± 0.0175",
+      "33.4718 ± 0.0861",
+      "7.9981",
+      "7.9968",
+      "0.0094",
+      "256.2",
+      "99.2",
+      "94.2",
+      "100"
+     ],
+     [
+      "no key",
+      "512",
+      "120",
+      "99.6086 ± 0.0115",
+      "33.4604 ± 0.0413",
+      "7.9995",
+      "7.9992",
+      "0.0034",
+      "253.1",
+      "91.7",
+      "96.7",
+      "100"
+     ]
+    ],
+    "widths": [
+     700,
+     500,
+     550,
+     1150,
+     1150,
+     650,
+     650,
+     650,
+     600,
+     650,
+     650,
+     772
+    ],
+    "small": true
+   }
+  ]
+ },
+ {
+  "title": "S16. Mechanisms of S11–S14 and published values of S9 and S13",
+  "intro": "The unbounded state variable u of the S12 system and its effect on the flip decision (256 × 256 runs); the in-place Arnold update of S13 executed as printed (64 × 64); published plaintext-sensitivity values of S9 (Table 8 of the publication) and S13 (Table 4) against the Wu et al. criteria; z: standard deviations from the random-cipher expectation.",
+  "tables": [
+   {
+    "caption": "S12: the u component.",
+    "header": [
+     "Run",
+     "Final |u|",
+     "Step where 1e8 |u| > 2^53",
+     "Flip ones, first 1000 (%)",
+     "Flip ones afterwards (%)",
+     "x, y, z bounded"
+    ],
+    "rows": [
+     [
+      "0",
+      "7.33e+289",
+      "623",
+      "31.5",
+      "0.00",
+      "yes"
+     ],
+     [
+      "1",
+      "7.56e+289",
+      "620",
+      "31.2",
+      "0.00",
+      "yes"
+     ],
+     [
+      "2",
+      "7.66e+289",
+      "619",
+      "30.0",
+      "0.00",
+      "yes"
+     ],
+     [
+      "3",
+      "7.65e+289",
+      "619",
+      "30.8",
+      "0.00",
+      "yes"
+     ],
+     [
+      "4",
+      "8.26e+289",
+      "611",
+      "30.1",
+      "0.00",
+      "yes"
+     ]
+    ],
+    "widths": [
+     700,
+     1500,
+     1800,
+     1700,
+     1700,
+     1672
+    ]
+   },
+   {
+    "caption": "S13: Arnold update as printed (S(x′, y′) = S(x, y) in place).",
+    "header": [
+     "Iterations",
+     "Pixels",
+     "Original pixels surviving",
+     "Original pixels lost",
+     "Positions differing from the true permutation"
+    ],
+    "rows": [
+     [
+      "1",
+      "4096",
+      "2017",
+      "2079",
+      "2079"
+     ],
+     [
+      "2",
+      "4096",
+      "2017",
+      "2079",
+      "3440"
+     ],
+     [
+      "5",
+      "4096",
+      "2017",
+      "2079",
+      "4081"
+     ]
+    ],
+    "widths": [
+     1300,
+     1300,
+     2000,
+     2000,
+     2472
+    ]
+   },
+   {
+    "caption": "Published values of S9 and S13.",
+    "header": [
+     "Image",
+     "Side",
+     "NPCR (%)",
+     "NPCR z",
+     "UACI (%)",
+     "UACI z",
+     "UACI inside interval"
+    ],
+    "rows": [
+     [
+      "AirplaneU2",
+      "2048",
+      "99.6095",
+      "0.0",
+      "33.4500",
+      "-1.2",
+      "yes"
+     ],
+     [
+      "Female",
+      "2048",
+      "99.8610",
+      "82.6",
+      "39.3147",
+      "506.4",
+      "no"
+     ],
+     [
+      "Airport",
+      "1024",
+      "99.6920",
+      "13.6",
+      "36.8885",
+      "148.2",
+      "no"
+     ],
+     [
+      "Man",
+      "1024",
+      "99.6493",
+      "6.6",
+      "34.7860",
+      "57.2",
+      "no"
+     ],
+     [
+      "Mandrill",
+      "512",
+      "99.7601",
+      "12.4",
+      "38.0586",
+      "99.4",
+      "no"
+     ],
+     [
+      "cameraman",
+      "512",
+      "99.6296",
+      "1.7",
+      "34.1451",
+      "14.7",
+      "no"
+     ],
+     [
+      "Boat",
+      "512",
+      "99.6098",
+      "0.0",
+      "33.4669",
+      "0.1",
+      "yes"
+     ],
+     [
+      "Aerial",
+      "256",
+      "99.6094",
+      "0.0",
+      "33.4586",
+      "-0.1",
+      "yes"
+     ],
+     [
+      "Cameraman",
+      "256",
+      "99.7070",
+      "4.0",
+      "35.3329",
+      "20.2",
+      "no"
+     ],
+     [
+      "Couple",
+      "256",
+      "99.6979",
+      "3.6",
+      "36.8697",
+      "36.9",
+      "no"
+     ],
+     [
+      "House",
+      "256",
+      "99.6994",
+      "3.7",
+      "34.8045",
+      "14.5",
+      "no"
+     ],
+     [
+      "Pentagon",
+      "256",
+      "99.6948",
+      "3.5",
+      "35.1047",
+      "17.8",
+      "no"
+     ],
+     [
+      "S13 image 1",
+      "225",
+      "99.63",
+      "–",
+      "37.18",
+      "35.3",
+      "no"
+     ],
+     [
+      "S13 image 2",
+      "225",
+      "99.60",
+      "–",
+      "39.79",
+      "60.2",
+      "no"
+     ],
+     [
+      "S13 image 3",
+      "225",
+      "99.68",
+      "–",
+      "33.12",
+      "-3.3",
+      "no"
+     ],
+     [
+      "S13 image 4",
+      "225",
+      "99.63",
+      "–",
+      "36.49",
+      "28.8",
+      "no"
+     ],
+     [
+      "S13 image 5",
+      "225",
+      "99.67",
+      "–",
+      "43.94",
+      "99.6",
+      "no"
+     ]
+    ],
+    "widths": [
+     1800,
+     700,
+     1200,
+     1000,
+     1200,
+     1100,
+     2072
+    ]
+   }
+  ]
+ }
+]

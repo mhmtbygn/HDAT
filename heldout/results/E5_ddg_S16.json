@@ -1,0 +1,84 @@
+{
+ "S16": {
+  "frozen": {
+   "functional": {
+    "nodes": 768,
+    "edges": 589819,
+    "density": 0.9999915228949653,
+    "out_degree_mean": 767.9934895833334,
+    "out_degree_max": 768,
+    "out_degree_min": 767,
+    "in_degree_mean": 767.9934895833334,
+    "in_degree_max": 768,
+    "weak_components": 1,
+    "strong_components": 1,
+    "largest_scc": 768,
+    "diameter_largest_scc": 2,
+    "avg_shortest_path_largest_scc": 1.0000084881573228,
+    "spectral_radius_over_n": 0.9999915228231124,
+    "outdegree_entropy_bits": 9.584962492807307,
+    "closure_depth": 2,
+    "closure_density": 1.0
+   },
+   "envelope": {
+    "nodes": 768,
+    "edges": 589824,
+    "density": 1.0,
+    "out_degree_mean": 768.0,
+    "out_degree_max": 768,
+    "out_degree_min": 768,
+    "in_degree_mean": 768.0,
+    "in_degree_max": 768,
+    "weak_components": 1,
+    "strong_components": 1,
+    "largest_scc": 768,
+    "diameter_largest_scc": 1,
+    "avg_shortest_path_largest_scc": 1.0,
+    "spectral_radius_over_n": 1.0000000000000098,
+    "outdegree_entropy_bits": 9.584962500721158,
+    "closure_depth": 1,
+    "closure_density": 1.0
+   }
+  },
+  "full": {
+   "functional": {
+    "nodes": 768,
+    "edges": 589811,
+    "density": 0.9999779595269097,
+    "out_degree_mean": 767.9830729166666,
+    "out_degree_max": 768,
+    "out_degree_min": 767,
+    "in_degree_mean": 767.9830729166666,
+    "in_degree_max": 768,
+    "weak_components": 1,
+    "strong_components": 1,
+    "largest_scc": 768,
+    "diameter_largest_scc": 2,
+    "avg_shortest_path_largest_scc": 1.0000220692090396,
+    "spectral_radius_over_n": 0.9999779590411153,
+    "outdegree_entropy_bits": 9.584962480360526,
+    "closure_depth": 2,
+    "closure_density": 1.0
+   },
+   "envelope": {
+    "nodes": 768,
+    "edges": 589811,
+    "density": 0.9999779595269097,
+    "out_degree_mean": 767.9830729166666,
+    "out_degree_max": 768,
+    "out_degree_min": 767,
+    "in_degree_mean": 767.9830729166666,
+    "in_degree_max": 768,
+    "weak_components": 1,
+    "strong_components": 1,
+    "largest_scc": 768,
+    "diameter_largest_scc": 2,
+    "avg_shortest_path_largest_scc": 1.0000220692090396,
+    "spectral_radius_over_n": 0.9999779590411153,
+    "outdegree_entropy_bits": 9.584962480360526,
+    "closure_depth": 2,
+    "closure_density": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "S9_map": {
+  "jacobian_at_origin": [
+   0.98,
+   0.66
+  ],
+  "spectral_radius": 0.98,
+  "x_after": {
+   "100": 3.0061710152172926e-05,
+   "1000": 3.8091625408442143e-13,
+   "3000": 1.0788992465944297e-30,
+   "6000": 5.142898667204007e-57
+  },
+  "y_after": {
+   "100": 4.513925062445623e-10,
+   "1000": 7.245199365493424e-26,
+   "3000": 5.812368097380301e-61,
+   "6000": 1.3207093892041651e-113
+  },
+  "first_step_x1e19_below_1": 1750,
+  "first_step_y1e16_below_1": 479
+ },
+ "S9_suffix": {
+  "n": 400,
+  "max_excess_over_bound": 0.0,
+  "corr_npcr_bound": 0.9666148072641331,
+  "mean_npcr": 0.46207443237304685,
+  "share_above_wu": 0.0
+ },
+ "S10_chain": {
+  "n": 200,
+  "npcr_min": 0.0181884765625,
+  "npcr_mean": 0.7640109252929688,
+  "npcr_max": 0.99920654296875,
+  "fibonacci_share_min": 0.9999389573922598,
+  "distinct_differences_max": 3
+ },
+ "S7_published": {
+  "wu_256": [
+   0.995692959502256,
+   [
+    0.33282376385935464,
+    0.33644706947397873
+   ]
+  ],
+  "rows": [
+   {
+    "image": "Lena",
+    "channel": "R",
+    "npcr": 99.5926,
+    "uaci": 33.3386,
+    "npcr_pass": true,
+    "uaci_pass": true
+   },
+   {
+    "image": "Lena",
+    "channel": "G",
+    "npcr": 99.6216,
+    "uaci": 33.3595,
+    "npcr_pass": true,
+    "uaci_pass": true
+   },
+   {
+    "image": "Lena",
+    "channel": "B",
+    "npcr": 99.6323,
+    "uaci": 33.125,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Peppers",
+    "channel": "R",
+    "npcr": 99.6216,
+    "uaci": 34.2633,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Peppers",
+    "channel": "G",
+    "npcr": 99.6307,
+    "uaci": 34.0188,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Peppers",
+    "channel": "B",
+    "npcr": 99.6017,
+    "uaci": 34.1718,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Baboon",
+    "channel": "R",
+    "npcr": 99.5956,
+    "uaci": 33.7037,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Baboon",
+    "channel": "G",
+    "npcr": 99.6017,
+    "uaci": 33.9495,
+    "npcr_pass": true,
+    "uaci_pass": false
+   },
+   {
+    "image": "Baboon",
+    "channel": "B",
+    "npcr": 99.5712,
+    "uaci": 33.8044,
+    "npcr_pass": true,
+    "uaci_pass": false
+   }
+  ],
+  "uaci_fail": 7,
+  "npcr_fail": 0
+ },
+ "S9_published": {
+  "wu_2048": [
+   0.996043651187782,
+   [
+    0.33440896006575266,
+    0.3348618732675807
+   ]
+  ],
+  "npcr": 99.86,
+  "uaci": 39.31,
+  "npcr_pass": true,
+  "uaci_pass": false,
+  "npcr_z": 82.28567145681691,
+  "uaci_z": 506.00634842164305
+ },
+ "S8_published": {
+  "wu_512": [
+   0.995893354751128,
+   [
+    0.33372959026301063,
+    0.33554124307032274
+   ]
+  ],
+  "npcr_key": 99.6092,
+  "uaci_key": 33.4865,
+  "npcr_pass": true,
+  "uaci_pass": true
+ }
+}

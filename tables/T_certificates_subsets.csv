@@ -1,0 +1,5 @@
+subset,n_schemes,n_records,Contradicted,Insufficient evidence,Verified,Conditionally verified,Not applicable
+all,14,126,71,20,19,12,4.0
+without_S6,13,117,64,19,19,11,4.0
+levels_A_B,5,45,23,8,10,4,0.0
+levels_A_B_numerical_agreement,4,36,16,8,8,4,0.0

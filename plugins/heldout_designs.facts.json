@@ -1,0 +1,53 @@
+{
+ "_note": "Transcribed facts for the held-out plug-ins, in the same schema as hdat/kb/publication_facts.json.",
+ "S15": {
+  "publication": "Held-out design constructed for the generalisation check (no publication)",
+  "reconstruction_level": "A",
+  "reconstruction_note": "The plug-in code is the specification.",
+  "key_space_claim": {
+   "bits": 96,
+   "variable": "complete secret-key space",
+   "statement": "96 key bits enter the state map (64 in the initial value, 32 in the control parameter)."
+  },
+  "state_bound": null,
+  "specification": {
+   "source_code_bitexact": true,
+   "missing_or_inconsistent": [],
+   "assumed": []
+  },
+  "published_values": [],
+  "published_counts": [],
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": true,
+   "unspecified_information": null
+  },
+  "threat_conditions": "no threat model stated",
+  "design": "digest-keyed logistic keystream; single forward additive chain"
+ },
+ "S16": {
+  "publication": "Held-out design constructed for the generalisation check (no publication)",
+  "reconstruction_level": "A",
+  "reconstruction_note": "The plug-in code is the specification.",
+  "key_space_claim": {
+   "bits": 96,
+   "variable": "complete secret-key space",
+   "statement": "96 key bits enter the state map (64 in the initial value, 32 in the control parameter)."
+  },
+  "state_bound": null,
+  "specification": {
+   "source_code_bitexact": true,
+   "missing_or_inconsistent": [],
+   "assumed": []
+  },
+  "published_values": [],
+  "published_counts": [],
+  "reading_dependent_statistics": false,
+  "decryption": {
+   "components_bijective": true,
+   "unspecified_information": null
+  },
+  "threat_conditions": "no threat model stated",
+  "design": "digest-keyed logistic keystream; keyed S-box chain forward and backward"
+ }
+}

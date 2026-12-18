@@ -1,0 +1,35 @@
+{
+ "wu_128_alpha05": {
+  "npcr_star": 0.995292169004512,
+  "uaci_lo": 0.3310121110520426,
+  "uaci_hi": 0.3382587222812908
+ },
+ "beta": {
+  "S15": 0.9999864296166693,
+  "S16": 1.0000000612748277
+ },
+ "S4_sign_pattern": {
+  "k": 18,
+  "n": 24,
+  "p_cell": 0.125,
+  "p_binom_upper": 3.5100347554829005e-12,
+  "note": "pattern (-,+,-) counted over all 24 published rows; prior selection of 14 rows withdrawn"
+ },
+ "S4_uaci_outside": {
+  "alpha05": {
+   "k": 16,
+   "n": 24,
+   "p": 7.63340563056874e-16
+  },
+  "alpha01": {
+   "k": 15,
+   "n": 24,
+   "p": 1.2012463610646174e-24
+  },
+  "npcr_below": {
+   "k": 3,
+   "n": 24,
+   "p": 0.11594458835933902
+  }
+ }
+}

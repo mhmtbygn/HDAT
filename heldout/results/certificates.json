@@ -1,0 +1,574 @@
+[
+ {
+  "certificate": "HDC",
+  "name": "Hash dependency",
+  "scheme": "S15",
+  "question": "Is the plaintext sensitivity produced by the cipher structure when every plaintext-dependent derivation is frozen?",
+  "status": "Contradicted",
+  "premise": "HDC.4",
+  "explanation": "with the derivation frozen, mean NPCR fell from 99.6088% to 48.8121%, below the decision constant 99.5292%",
+  "evidence": {
+   "full_npcr_mean": 0.996087646484375,
+   "frozen_npcr_mean": 0.4881210327148437,
+   "T_tau_npcr": 0.9952924506334734
+  },
+  "trace": [
+   [
+    "HDC.1",
+    false
+   ],
+   [
+    "HDC.2",
+    false
+   ],
+   [
+    "HDC.3",
+    false
+   ],
+   [
+    "HDC.4",
+    true
+   ]
+  ],
+  "provenance": {
+   "full_npcr_mean": "tables/T_HDI.csv (E1, image means)",
+   "frozen_npcr_mean": "tables/T_HDI.csv (E1, image means)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RSC",
+  "name": "Reachable state",
+  "scheme": "S15",
+  "question": "Does the reachable state support the key space claimed for the scheme?",
+  "status": "Insufficient evidence",
+  "premise": "RSC.5",
+  "explanation": "no lower bound on the claimed variable is established; no bound on the reachable state was computed",
+  "evidence": {
+   "state_bound_summary": "no bound on the reachable state was computed"
+  },
+  "trace": [
+   [
+    "RSC.1",
+    false
+   ],
+   [
+    "RSC.2",
+    false
+   ],
+   [
+    "RSC.3",
+    false
+   ],
+   [
+    "RSC.4",
+    false
+   ],
+   [
+    "RSC.5",
+    true
+   ]
+  ],
+  "provenance": {
+   "state_bound_summary": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "LC",
+  "name": "Locality",
+  "scheme": "S15",
+  "question": "Does a one-bit plaintext change reach the whole ciphertext through the structure alone, at every tested image size?",
+  "status": "Contradicted",
+  "premise": "LC.2",
+  "explanation": "with the derivation frozen, the smallest per-size mean changed fraction was 48.9071% (sizes 64-128-256-512-1024; diffusion exponent 1.00), below the decision constant",
+  "evidence": {
+   "lc_sizes": "64-128-256-512-1024",
+   "beta": 0.9999864296166692,
+   "lc_min_size_mean": 0.4890706380208333,
+   "T_tau_npcr": 0.9952924506334734
+  },
+  "trace": [
+   [
+    "LC.1",
+    false
+   ],
+   [
+    "LC.2",
+    true
+   ]
+  ],
+  "provenance": {
+   "lc_sizes": "tables/T_E4_size_sweep.csv",
+   "beta": "tables/T_E4_size_sweep.csv",
+   "lc_min_size_mean": "tables/T_E4_size_sweep.csv: min over sizes of the per-size mean changed fraction"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "EAC",
+  "name": "Entropy attribution",
+  "scheme": "S15",
+  "question": "Are the ciphertext statistics attributable to the chaotic source rather than to hashing, conditioning or key expansion?",
+  "status": "Contradicted",
+  "premise": "EAC.3",
+  "explanation": "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+  "evidence": {
+   "eac_noninferior_all": true
+  },
+  "trace": [
+   [
+    "EAC.1",
+    false
+   ],
+   [
+    "EAC.2",
+    false
+   ],
+   [
+    "EAC.3",
+    true
+   ]
+  ],
+  "provenance": {
+   "eac_noninferior_all": "tables/T_E20_eac.csv: one-sided non-inferiority of PCG64, Holm"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RVC",
+  "name": "Reversibility",
+  "scheme": "S15",
+  "question": "Is decryption exact for every plaintext under the stated operations, number formats and transmitted information?",
+  "status": "Verified",
+  "premise": "RVC.4",
+  "explanation": "exact decryption on all 30 tested images",
+  "evidence": {
+   "decryption_reimplemented": true,
+   "roundtrip_n": 30,
+   "roundtrip_exact_fraction": 1.0
+  },
+  "trace": [
+   [
+    "RVC.1",
+    false
+   ],
+   [
+    "RVC.2",
+    false
+   ],
+   [
+    "RVC.3",
+    false
+   ],
+   [
+    "RVC.4",
+    true
+   ]
+  ],
+  "provenance": {
+   "decryption_reimplemented": "results/E10_roundtrip.csv",
+   "roundtrip_n": "results/E10_roundtrip.csv",
+   "roundtrip_exact_fraction": "results/E10_roundtrip.csv: as described or printed"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "SCC",
+  "name": "Statistical consistency",
+  "scheme": "S15",
+  "question": "Are the reported differential statistics consistent with their sampling distributions under the random-cipher hypothesis?",
+  "status": "Verified",
+  "premise": "SCC.5",
+  "explanation": "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 0.722)",
+  "evidence": {
+   "reimpl_full_fail_p": 0.7218087289280497,
+   "T_scc_p": 0.01
+  },
+  "trace": [
+   [
+    "SCC.1",
+    false
+   ],
+   [
+    "SCC.2",
+    false
+   ],
+   [
+    "SCC.3",
+    false
+   ],
+   [
+    "SCC.4",
+    false
+   ],
+   [
+    "SCC.5",
+    true
+   ]
+  ],
+  "provenance": {
+   "reimpl_full_fail_p": "tables/T_E1_wu_pass_rates.csv (full configuration)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "GDC",
+  "name": "Graph dependency coverage",
+  "scheme": "S15",
+  "question": "Does the empirical frozen-derivation envelope DDG cover at least 99% of the possible edges on the tested bases and bits?",
+  "status": "Contradicted",
+  "premise": "GDC.2",
+  "explanation": "the empirical envelope covered 0.5020 of the possible edges (full configuration 1.0000)",
+  "evidence": {
+   "gdc_full_density": 1.0,
+   "gdc_envelope_density": 0.501953125,
+   "T_gdc_density": 0.99
+  },
+  "trace": [
+   [
+    "GDC.1",
+    false
+   ],
+   [
+    "GDC.2",
+    true
+   ]
+  ],
+  "provenance": {
+   "gdc_full_density": "E5_ddg_S15.json: full functional",
+   "gdc_envelope_density": "E5_ddg_S15.json: frozen envelope"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RPC",
+  "name": "Reproducibility",
+  "scheme": "S15",
+  "question": "Can the algorithm be re-implemented from the publication without unstated choices?",
+  "status": "Verified",
+  "premise": "RPC.1",
+  "explanation": "the re-implementation reproduces the authors' code bit for bit",
+  "evidence": {
+   "source_code_bitexact": true
+  },
+  "trace": [
+   [
+    "RPC.1",
+    true
+   ]
+  ],
+  "provenance": {
+   "source_code_bitexact": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "TMC",
+  "name": "Threat-model consistency",
+  "scheme": "S15",
+  "question": "Do the security claims hold under the threat model that the scheme adopts?",
+  "status": "Insufficient evidence",
+  "premise": "TMC.3",
+  "explanation": "no attack was tested; untested conditions are not verification (no threat model stated)",
+  "evidence": {
+   "threat_conditions": "no threat model stated"
+  },
+  "trace": [
+   [
+    "TMC.1",
+    false
+   ],
+   [
+    "TMC.2",
+    false
+   ],
+   [
+    "TMC.3",
+    true
+   ]
+  ],
+  "provenance": {
+   "threat_conditions": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "HDC",
+  "name": "Hash dependency",
+  "scheme": "S16",
+  "question": "Is the plaintext sensitivity produced by the cipher structure when every plaintext-dependent derivation is frozen?",
+  "status": "Verified",
+  "premise": "HDC.2",
+  "explanation": "with the derivation frozen, mean NPCR 99.8080% reached the decision constant 99.5292% and mean UACI 33.5193% lay inside [33.1012%, 33.8259%]",
+  "evidence": {
+   "frozen_uaci_mean": 0.3351930565927542,
+   "frozen_npcr_mean": 0.9980799357096356,
+   "T_tau_npcr": 0.9952924506334734,
+   "T_uaci_hi": 0.33825901560268445,
+   "T_uaci_lo": 0.33101233337046426
+  },
+  "trace": [
+   [
+    "HDC.1",
+    false
+   ],
+   [
+    "HDC.2",
+    true
+   ]
+  ],
+  "provenance": {
+   "frozen_uaci_mean": "tables/T_HDI.csv (E1, image means)",
+   "frozen_npcr_mean": "tables/T_HDI.csv (E1, image means)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RSC",
+  "name": "Reachable state",
+  "scheme": "S16",
+  "question": "Does the reachable state support the key space claimed for the scheme?",
+  "status": "Insufficient evidence",
+  "premise": "RSC.5",
+  "explanation": "no lower bound on the claimed variable is established; no bound on the reachable state was computed",
+  "evidence": {
+   "state_bound_summary": "no bound on the reachable state was computed"
+  },
+  "trace": [
+   [
+    "RSC.1",
+    false
+   ],
+   [
+    "RSC.2",
+    false
+   ],
+   [
+    "RSC.3",
+    false
+   ],
+   [
+    "RSC.4",
+    false
+   ],
+   [
+    "RSC.5",
+    true
+   ]
+  ],
+  "provenance": {
+   "state_bound_summary": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "LC",
+  "name": "Locality",
+  "scheme": "S16",
+  "question": "Does a one-bit plaintext change reach the whole ciphertext through the structure alone, at every tested image size?",
+  "status": "Verified",
+  "premise": "LC.1",
+  "explanation": "with the derivation frozen, the smallest per-size mean changed fraction (99.7917% over sizes 64-128-256-512-1024) reached the decision constant",
+  "evidence": {
+   "lc_min_size_mean": 0.9979174296061196,
+   "lc_sizes": "64-128-256-512-1024",
+   "T_tau_npcr": 0.9952924506334734
+  },
+  "trace": [
+   [
+    "LC.1",
+    true
+   ]
+  ],
+  "provenance": {
+   "lc_min_size_mean": "tables/T_E4_size_sweep.csv: min over sizes of the per-size mean changed fraction",
+   "lc_sizes": "tables/T_E4_size_sweep.csv"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "EAC",
+  "name": "Entropy attribution",
+  "scheme": "S16",
+  "question": "Are the ciphertext statistics attributable to the chaotic source rather than to hashing, conditioning or key expansion?",
+  "status": "Contradicted",
+  "premise": "EAC.3",
+  "explanation": "PCG64 in place of the chaotic generator was non-inferior for NPCR, UACI deviation and entropy (margins 0.2 pp, 0.5 pp and 0.01 bit; one-sided tests over 30 images, Holm); the tested statistics did not require the chaotic generator under this replacement protocol",
+  "evidence": {
+   "eac_noninferior_all": true
+  },
+  "trace": [
+   [
+    "EAC.1",
+    false
+   ],
+   [
+    "EAC.2",
+    false
+   ],
+   [
+    "EAC.3",
+    true
+   ]
+  ],
+  "provenance": {
+   "eac_noninferior_all": "tables/T_E20_eac.csv: one-sided non-inferiority of PCG64, Holm"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RVC",
+  "name": "Reversibility",
+  "scheme": "S16",
+  "question": "Is decryption exact for every plaintext under the stated operations, number formats and transmitted information?",
+  "status": "Verified",
+  "premise": "RVC.4",
+  "explanation": "exact decryption on all 30 tested images",
+  "evidence": {
+   "decryption_reimplemented": true,
+   "roundtrip_n": 30,
+   "roundtrip_exact_fraction": 1.0
+  },
+  "trace": [
+   [
+    "RVC.1",
+    false
+   ],
+   [
+    "RVC.2",
+    false
+   ],
+   [
+    "RVC.3",
+    false
+   ],
+   [
+    "RVC.4",
+    true
+   ]
+  ],
+  "provenance": {
+   "decryption_reimplemented": "results/E10_roundtrip.csv",
+   "roundtrip_n": "results/E10_roundtrip.csv",
+   "roundtrip_exact_fraction": "results/E10_roundtrip.csv: as described or printed"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "SCC",
+  "name": "Statistical consistency",
+  "scheme": "S16",
+  "question": "Are the reported differential statistics consistent with their sampling distributions under the random-cipher hypothesis?",
+  "status": "Verified",
+  "premise": "SCC.5",
+  "explanation": "the re-implemented full scheme failed the Wu criteria no more often than alpha = 0.05 allows (binomial p = 1.000)",
+  "evidence": {
+   "reimpl_full_fail_p": 1.0,
+   "T_scc_p": 0.01
+  },
+  "trace": [
+   [
+    "SCC.1",
+    false
+   ],
+   [
+    "SCC.2",
+    false
+   ],
+   [
+    "SCC.3",
+    false
+   ],
+   [
+    "SCC.4",
+    false
+   ],
+   [
+    "SCC.5",
+    true
+   ]
+  ],
+  "provenance": {
+   "reimpl_full_fail_p": "tables/T_E1_wu_pass_rates.csv (full configuration)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "GDC",
+  "name": "Graph dependency coverage",
+  "scheme": "S16",
+  "question": "Does the empirical frozen-derivation envelope DDG cover at least 99% of the possible edges on the tested bases and bits?",
+  "status": "Verified",
+  "premise": "GDC.1",
+  "explanation": "the empirical envelope covered 1.0000 of the possible edges (closure depth 1); this is observed coverage, not full functional dependency",
+  "evidence": {
+   "gdc_closure_depth": 1,
+   "gdc_envelope_density": 1.0,
+   "T_gdc_density": 0.99
+  },
+  "trace": [
+   [
+    "GDC.1",
+    true
+   ]
+  ],
+  "provenance": {
+   "gdc_closure_depth": "E5_ddg_S16.json",
+   "gdc_envelope_density": "E5_ddg_S16.json: frozen envelope"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "RPC",
+  "name": "Reproducibility",
+  "scheme": "S16",
+  "question": "Can the algorithm be re-implemented from the publication without unstated choices?",
+  "status": "Verified",
+  "premise": "RPC.1",
+  "explanation": "the re-implementation reproduces the authors' code bit for bit",
+  "evidence": {
+   "source_code_bitexact": true
+  },
+  "trace": [
+   [
+    "RPC.1",
+    true
+   ]
+  ],
+  "provenance": {
+   "source_code_bitexact": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ },
+ {
+  "certificate": "TMC",
+  "name": "Threat-model consistency",
+  "scheme": "S16",
+  "question": "Do the security claims hold under the threat model that the scheme adopts?",
+  "status": "Insufficient evidence",
+  "premise": "TMC.3",
+  "explanation": "no attack was tested; untested conditions are not verification (no threat model stated)",
+  "evidence": {
+   "threat_conditions": "no threat model stated"
+  },
+  "trace": [
+   [
+    "TMC.1",
+    false
+   ],
+   [
+    "TMC.2",
+    false
+   ],
+   [
+    "TMC.3",
+    true
+   ]
+  ],
+  "provenance": {
+   "threat_conditions": "publication facts (hdat/kb or plugins)"
+  },
+  "reconstruction_level": "A"
+ }
+]

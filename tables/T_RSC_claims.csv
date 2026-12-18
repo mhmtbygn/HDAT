@@ -1,0 +1,15 @@
+scheme,claim_state,claimed_bits,claimed_variable,bound_kind,bound_variable,bound_bits,bound_covers_claim,RSC
+S1,measurable,512.0,complete secret-key space,,,,,Insufficient evidence
+S2,underspecified,,complete secret-key space,,,,,Insufficient evidence
+S3,measurable,203.0,complete secret-key space,exact count,digest-to-state space,57.99435896187524,False,Insufficient evidence
+S4,measurable,256.0,complete secret-key space,upper bound,initial-condition space with map selection,53.89735285398626,True,Contradicted
+S5,measurable,384.0,complete secret-key space,upper bound,initial-condition space,161.91563813145743,True,Contradicted
+S6,measurable,249.0,initial-condition space,exact count,initial-condition space,57.368540773577706,True,Contradicted
+S7,measurable,266.0,complete secret-key space,exact count,digest-to-state space,24.0,False,Insufficient evidence
+S8,measurable,256.0,complete secret-key space,,,,,Insufficient evidence
+S9,measurable,116.0,initial-condition space,exact count,initial-condition space,28.737199023456046,True,Contradicted
+S10,measurable,555.0,complete secret-key space,upper bound,initial-condition space with the digest-sum constant,380.0149543108955,True,Contradicted
+S11,underspecified,,complete secret-key space,exact count,digest-to-state space,54.4769087029609,False,Insufficient evidence
+S12,measurable,256.0,complete secret-key space,upper bound,initial-condition space,314.99295214872666,True,Insufficient evidence
+S13,absent,,,,,,,Not applicable
+S14,measurable,159.0,initial-condition space,exact count,initial-condition space,24.0,True,Contradicted
